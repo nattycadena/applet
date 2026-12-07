@@ -1,0 +1,282 @@
+<!doctype html><html><head><script>/* Descarga directa fuera de Claude (GitHub Pages) */
+(function(){if(window.claude&&typeof window.claude.use==='function')return;
+function save(o){o=o||{};var n=o.filename||'archivo.pdf',d=o.data,t=/\.pdf$/i.test(n)?'application/pdf':(/\.txt$/i.test(n)?'text/plain':'application/octet-stream');
+var b=(d instanceof Blob)?d:new Blob([d],{type:t});var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;a.rel='noopener';
+document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},60000);return Promise.resolve({status:'delivered'})}
+window.claude={use:function(x){return Promise.resolve(x==='downloads'?{save:save}:null)}};})();
+</script>
+<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="claude:viewport-fit-sides" content="cover">
+<title>Multiplicador monetario</title>
+<style>
+/* Diseño: una columna de trabajo (gráfico + controles) con pestañas por pasos; mismo sistema azul de los demás applets del curso. */
+:root{--bg:#f6f8fc;--fg:#1b1b1b;--mut:#595959;--card:#fff;--bd:#d5dcec;--ac:#1f3a8a;--acfg:#fff;--soft:#eef2fb;--ok:#2e7d32;--bad:#b3261e;--warn:#c05a00;--grid:#dde3f0;--line2:#c05a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141d;--fg:#e8ebf3;--mut:#a7afc2;--card:#181e2b;--bd:#2c3550;--ac:#8fb0ff;--acfg:#10141d;--soft:#1e2640;--ok:#7bd88f;--bad:#ff8a80;--warn:#ffb067;--grid:#2c3550;--line2:#ffb067;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10141d;--fg:#e8ebf3;--mut:#a7afc2;--card:#181e2b;--bd:#2c3550;--ac:#8fb0ff;--acfg:#10141d;--soft:#1e2640;--ok:#7bd88f;--bad:#ff8a80;--warn:#ffb067;--grid:#2c3550;--line2:#ffb067;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1000px;margin:0 auto;padding-block:16px}
+h1{font-size:1.5rem;margin:.2rem 0;text-wrap:balance}h2{font-size:1.15rem;margin:.2rem 0 .6rem}h3{font-size:1rem;margin:.8rem 0 .3rem}
+.sub{color:var(--mut);margin:0 0 .8rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:12px 0;min-width:0}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.two{display:grid;gap:12px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-size:.85rem;color:var(--mut);margin-bottom:2px}
+label.in{display:inline-flex;gap:6px;align-items:center;font-size:1rem;color:var(--fg);margin:2px 12px 2px 0}
+input,select,textarea{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px}
+input[type=radio],input[type=checkbox]{width:auto;accent-color:var(--ac)}
+input[type=range]{padding:0;accent-color:var(--ac)}
+textarea{min-height:84px;resize:vertical}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--ac);background:var(--ac);color:var(--acfg);padding:8px 14px}
+button.sec{background:transparent;color:var(--ac)}button.sm{padding:4px 10px;font-size:.85rem}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.tabs button{background:transparent;color:var(--ac)}.tabs button.on{background:var(--ac);color:var(--acfg)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{border:1px solid var(--bd);padding:6px 8px;text-align:right}
+th{background:var(--soft)}td:first-child,th:first-child{text-align:left}
+.tw{overflow-x:auto}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}.note{font-size:.85rem;color:var(--mut)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ac);color:var(--acfg);padding:8px 14px;border-radius:8px;z-index:9}
+.fx{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--soft);border:1px solid var(--bd);padding:2px 8px;border-radius:6px;display:inline-block;margin:2px 0}
+.res{background:var(--soft);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;min-height:48px}
+.q{border-left:4px solid var(--ac);padding-left:10px;margin:10px 0}
+.pr{border:1px solid var(--bd);border-radius:10px;padding:12px;margin:12px 0}
+.pr .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.pr .row input{width:140px}
+.fl td:first-child{width:36%}.fl td,.fl th{text-align:left}
+svg text{fill:var(--fg);font-family:inherit}
+svg .m{fill:var(--mut)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sl{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:4px 0}
+.sl output{min-width:3.2rem;text-align:right;font-weight:600}
+[hidden]{display:none!important}
+ol,ul{padding-left:22px}
+.ib{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;min-height:22px;padding:0;margin-left:6px;border-radius:50%;border:1.5px solid var(--ac);background:transparent;color:var(--ac);font:700 .8rem/1 Georgia,serif;font-style:italic;vertical-align:middle;cursor:pointer}.ib[aria-expanded=true]{background:var(--ac);color:var(--acfg)}
+.tip{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--warn);border-radius:8px;padding:8px 10px;margin:6px 0;font-size:.88rem;font-weight:400}
+.mem{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.chk li{margin:4px 0}.warnb{border-left:4px solid var(--warn);background:var(--soft);padding:8px 10px;border-radius:8px;margin:8px 0}
+a{color:var(--ac)}
+</style>
+<div class="wrap">
+<h1>Multiplicador monetario</h1>
+<p class="sub">Macroeconomía · Actividad de clase en equipos (sin nota) · Predigan, muevan los controles, comprueben y expliquen. El progreso se guarda en este navegador.</p>
+<div class="tabs" id="tabs" role="tablist"></div>
+
+<section id="t0"><div class="card"><h2>Instrucciones</h2>
+<p><b>Para qué sirve.</b> Entender cuánto dinero crea un sistema bancario a partir de la base monetaria, y cómo cambia ese dinero si el banco central cambia el coeficiente de reservas o si el público guarda más efectivo.</p>
+<ol>
+<li><b>Fórmulas:</b> lean las fórmulas y el ejemplo resuelto.</li>
+<li><b>Paso 1 · Explorar:</b> muevan la base monetaria, el efectivo y las reservas, y miren cómo cambia el dinero.</li>
+<li><b>Paso 2 · Predecir y comprobar:</b> elijan un cambio, escriban su predicción en equipo, pulsen «Ver resultado» y comparen.</li>
+<li><b>Práctica:</b> resuelvan tres ejercicios con calculadora y comprueben sus respuestas.</li>
+<li><b>Mi registro:</b> escriban los datos del equipo y su conclusión, y descarguen el PDF.</li>
+</ol>
+<p><b>Cómo leer el gráfico.</b> El eje horizontal es el coeficiente de reservas obligatorias (r) y el vertical, el multiplicador monetario. La curva baja: más reservas obligatorias, menos dinero por cada dólar de base. El punto marca la situación actual.</p>
+<p class="note"><b>Guardado.</b> Los datos quedan solo en este navegador. Descarguen el PDF antes de cerrar la página. Esta actividad no tiene nota. No se pide ningún código ni número de identificación. Los valores son ilustrativos.</p>
+</div></section>
+
+<section id="t1" hidden><div class="card"><h2>Fórmulas que van a usar</h2>
+<div class="tw"><table class="fl"><tr><th>Qué calculan</th><th>Fórmula</th><th>Símbolos</th></tr>
+<tr><td>Cantidad de dinero</td><td><span class="fx">M = E + D = (1 + e) D</span></td><td>E: efectivo en poder del público · D: depósitos · e = E / D</td></tr>
+<tr><td>Base monetaria</td><td><span class="fx">B = R + E = (r + e) D</span></td><td>R: reservas de los bancos · r = R / D: coeficiente de reservas obligatorias</td></tr>
+<tr><td>Multiplicador monetario</td><td><span class="fx">m = M / B = (1 + e) / (r + e)</span></td><td>Cuántos dólares de dinero hay por cada dólar de base monetaria.</td></tr>
+<tr><td>Dinero</td><td><span class="fx">M = m × B</span></td><td>Si la base cambia en ΔB, el dinero cambia en m × ΔB.</td></tr>
+<tr><td>Caso sin efectivo (e = 0)</td><td><span class="fx">m = 1 / r</span></td><td>Es el multiplicador simple de los depósitos.</td></tr></table></div>
+<h3>Ejemplo resuelto</h3>
+<p>B = 200, e = 0,25 y r = 0,15.</p>
+<p><span class="fx">m = (1 + 0,25) / (0,15 + 0,25) = 1,25 / 0,40 = 3,125</span> · <span class="fx">M = 3,125 × 200 = 625</span></p>
+<p><span class="fx">D = B / (r + e) = 200 / 0,40 = 500</span> · <span class="fx">E = 0,25 × 500 = 125</span> · <span class="fx">R = 0,15 × 500 = 75</span> · R + E = 200 = B</p>
+</div></section>
+
+<section id="ctl" hidden><div class="card"><h2>Economía</h2>
+<div class="sl"><label for="B" style="margin:0">Base monetaria (millones)</label><input id="B" type="range" min="50" max="500" step="10"><output id="Bo"></output></div>
+<div class="sl"><label for="e" style="margin:0">Efectivo sobre depósitos (e)</label><input id="e" type="range" min="0.05" max="0.6" step="0.05"><output id="eo"></output></div>
+<div class="sl"><label for="r" style="margin:0">Coeficiente de reservas (r)</label><input id="r" type="range" min="0.05" max="0.4" step="0.05"><output id="ro"></output></div>
+<div class="row"><button class="sec sm" id="reset">Valores iniciales</button></div></div></section>
+
+<section id="t2" hidden><div class="two">
+<div class="card"><svg id="ch" viewBox="0 0 640 400" role="img" aria-label="Multiplicador monetario según el coeficiente de reservas" style="width:100%;height:auto"></svg></div>
+<div class="card"><h2>Paso 1 · Explorar</h2>
+<p class="note">Antes de mover: si r sube y lo demás no cambia, ¿el dinero sube, baja o queda igual?</p>
+<div class="res" id="res" aria-live="polite"></div></div></div></section>
+
+<section id="t3" hidden><div class="two">
+<div class="card"><h2>Paso 2 · Predecir y comprobar</h2>
+<p class="note">Situación inicial fija: base monetaria 200, e = 0,25 y r = 0,15. Dinero inicial: 625.</p>
+<p><b>1. Elijan un cambio</b></p>
+<div role="radiogroup" aria-label="Cambio">
+<label class="in"><input type="radio" name="sh" value="0"> El banco central sube r a 0,20</label><br>
+<label class="in"><input type="radio" name="sh" value="1"> El banco central baja r a 0,10</label><br>
+<label class="in"><input type="radio" name="sh" value="2"> El público guarda más efectivo: e sube a 0,40</label><br>
+<label class="in"><input type="radio" name="sh" value="3"> El banco central compra bonos y la base sube 40</label></div>
+<p><b>2. Predicción del equipo</b></p>
+<div role="radiogroup" aria-label="Dirección"><label class="in"><input type="radio" name="dir" value="up"> Aumenta</label><label class="in"><input type="radio" name="dir" value="down"> Disminuye</label><label class="in"><input type="radio" name="dir" value="same"> No cambia</label></div>
+<label for="pred">¿Cuánto cambia la cantidad de dinero (ΔM)? Usen signo menos si baja.</label>
+<input id="pred" inputmode="decimal" placeholder="Ej.: 100" autocomplete="off">
+<div class="row" style="margin-top:8px"><button id="rev">Ver resultado</button><button class="sec" id="again" hidden>Nueva predicción</button></div></div>
+<div class="card"><h2>Resultado</h2><div class="res" id="res3" aria-live="polite">Elijan un cambio, escriban su predicción y pulsen «Ver resultado».</div></div></div></section>
+
+<section id="t4" hidden><div class="card"><h2>Práctica en equipo</h2>
+<p class="note">Resuelvan con calculadora y procedimiento en el cuaderno. Escriban solo el resultado. Se acepta un margen de ±0,5 %.</p><div id="prac"></div></div></section>
+
+<section id="t5" hidden>
+<div class="card"><h2>Datos del equipo</h2>
+<div class="grid"><div><label for="equipo">Nombre del equipo</label><input id="equipo" autocomplete="off"></div>
+<div><label for="nombre">Quién descarga (nombre completo)</label><input id="nombre" autocomplete="name"></div></div>
+<h3>Integrantes (mínimo 2)</h3><div class="mem" id="mem"></div>
+<p class="note">Estos datos aparecen en el PDF. No se envían a ningún servidor.</p></div>
+<div class="card"><h2>Conclusión del equipo</h2>
+<div class="q"><label for="r1">1. Con sus palabras: ¿por qué sube el multiplicador cuando baja r, y por qué baja cuando el público guarda más efectivo?</label><textarea id="r1"></textarea></div>
+<div class="q"><label for="r2">2. Ecuador está dolarizado. ¿Qué instrumentos de los vistos en clase conserva el banco central y cuáles no puede usar? ¿Cómo afecta eso al crédito de una empresa exportadora?</label><textarea id="r2"></textarea></div></div>
+<div class="card"><h2>Resumen de su trabajo</h2><div id="sum"></div>
+<p><button id="pdf">Descargar registro (PDF)</button> <button class="sec" id="del">Borrar mis datos</button></p>
+<p class="note" id="delq" hidden>¿Seguro? Se borran datos y respuestas de este navegador. <button class="sm" id="delok">Sí, borrar</button> <button class="sm sec" id="delno">Cancelar</button></p></div>
+</section></div>
+<div class="toast" id="toast" hidden></div><div id="printDoc" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+"use strict";
+var CURSO="Macroeconomía · Cuarto nivel · Negocios Internacionales · Universidad Indoamérica";
+var LS="multiplicador_monetario_v1",NSV="http://www.w3.org/2000/svg";
+var DEF=function(){return {B:200,e:0.25,r:0.15};};
+var INFO={
+ m:"<b>Multiplicador monetario</b> m = (1 + e) ÷ (r + e). Dólares de dinero por cada dólar de base monetaria.",
+ M:"<b>Cantidad de dinero</b> M = m × B = efectivo + depósitos.",
+ D:"<b>Depósitos</b> D = B ÷ (r + e).",
+ E:"<b>Efectivo en poder del público</b> E = e × D.",
+ R:"<b>Reservas de los bancos</b> R = r × D. Comprobación: R + E = B.",
+ pred:"Si cambia la base: <b>ΔM = m × ΔB</b>. Si cambia r o e: calculen m nuevo y luego M = m × B."
+};
+var NS={datos:{nombre:"",equipo:"",m:["","","","",""]},p:DEF(),sh:0,log:[],prac:{},refl:{r1:"",r2:""},tab:0};
+var S=JSON.parse(JSON.stringify(NS)),REV=null;
+function $(i){return document.getElementById(i);}
+function load(){try{var v=localStorage.getItem(LS);if(v){var o=JSON.parse(v);if(o&&o.datos&&o.p)S=Object.assign(JSON.parse(JSON.stringify(NS)),o);}}catch(e){}}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function f(x,d){if(d===undefined)d=0;var s=Number(x).toFixed(d),neg=s[0]==="-"?"-":"",p=s.replace("-","").split("."),i=p[0].replace(/\B(?=(\d{3})+(?!\d))/g," ");var r=neg+i+(p[1]?","+p[1]:"");return r.replace(/^-(0(,0+)?)$/,"$1");}
+function parseNum(s){s=String(s).trim().replace(/\s/g,"").replace(",",".").replace("−","-");if(s===""||isNaN(Number(s)))return null;return Number(s);}
+function toast(m){var t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(function(){t.hidden=true;},2600);}
+function today(){return new Date().toLocaleDateString("es-EC",{day:"numeric",month:"long",year:"numeric"});}
+function ib(k){return "<button type='button' class='ib' data-info='"+k+"' aria-expanded='false' aria-label='Ver la fórmula'>i</button>";}
+function mod(B,e,r){var m=(1+e)/(r+e),D=B/(r+e);return {m:m,M:m*B,D:D,E:e*D,R:r*D,B:B};}
+/* gráfico */
+function el(n,a,t){var e=document.createElementNS(NSV,n);for(var k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;return e;}
+function draw(){
+ var svg=$("ch");while(svg.firstChild)svg.removeChild(svg.firstChild);
+ var W=640,H=400,ML=64,MR=16,MT=20,MB=52,PW=W-ML-MR,PH=H-MT-MB,p=S.p,ymax=Math.ceil((1+p.e)/(0.05+p.e));
+ function sx(v){return ML+(v/0.4)*PW;}function sy(v){return MT+PH-(v/ymax)*PH;}
+ var g=el("g",{});svg.appendChild(g);
+ var st=ymax>12?2:1;for(var y=0;y<=ymax;y+=st){g.appendChild(el("line",{x1:sx(0),y1:sy(y),x2:sx(0.4),y2:sy(y),stroke:"var(--grid)"}));g.appendChild(el("text",{x:ML-8,y:sy(y)+5,"text-anchor":"end","font-size":14},String(y)));}
+ [0,0.1,0.2,0.3,0.4].forEach(function(x){g.appendChild(el("text",{x:sx(x),y:H-MB+20,"text-anchor":"middle","font-size":14},f(x,2)));});
+ g.appendChild(el("line",{x1:sx(0),y1:sy(0),x2:sx(0.4),y2:sy(0),stroke:"var(--fg)","stroke-width":2}));g.appendChild(el("line",{x1:sx(0),y1:sy(0),x2:sx(0),y2:sy(ymax),stroke:"var(--fg)","stroke-width":2}));
+ g.appendChild(el("text",{x:ML+PW/2,y:H-10,"text-anchor":"middle","font-size":15},"Coeficiente de reservas obligatorias (r)"));
+ g.appendChild(el("text",{x:16,y:MT+PH/2,"text-anchor":"middle","font-size":15,transform:"rotate(-90 16 "+(MT+PH/2)+")"},"Multiplicador monetario (m)"));
+ var pts=[];for(var r=0.05;r<=0.4001;r+=0.005){pts.push(sx(r).toFixed(1)+","+sy((1+p.e)/(r+p.e)).toFixed(1));}
+ g.appendChild(el("polyline",{points:pts.join(" "),fill:"none",stroke:"var(--ac)","stroke-width":3.5}));
+ var m=(1+p.e)/(p.r+p.e);
+ g.appendChild(el("line",{x1:sx(p.r),y1:sy(m),x2:sx(p.r),y2:sy(0),stroke:"var(--line2)","stroke-width":1.5,"stroke-dasharray":"4 4"}));
+ g.appendChild(el("line",{x1:sx(0),y1:sy(m),x2:sx(p.r),y2:sy(m),stroke:"var(--line2)","stroke-width":1.5,"stroke-dasharray":"4 4"}));
+ g.appendChild(el("circle",{cx:sx(p.r),cy:sy(m),r:7,fill:"var(--line2)"}));
+ g.appendChild(el("text",{x:sx(p.r)+12,y:sy(m)-10,"font-size":15,"font-weight":700,fill:"var(--line2)"},"m = "+f(m,2)));
+ g.appendChild(el("text",{x:sx(0.4)-4,y:MT+16,"text-anchor":"end","font-size":14,class:"m"},"Curva para e = "+f(p.e,2)));
+}
+function render1(){var p=S.p,o=mod(p.B,p.e,p.r);
+ $("Bo").textContent=f(p.B);$("eo").textContent=f(p.e,2);$("ro").textContent=f(p.r,2);
+ $("res").innerHTML="<p>Multiplicador"+ib("m")+": <span class='fx'>m = (1 + "+f(p.e,2)+") / ("+f(p.r,2)+" + "+f(p.e,2)+") = "+f(1+p.e,2)+" / "+f(p.r+p.e,2)+" = "+f(o.m,3)+"</span></p>"
+ +"<p>Cantidad de dinero"+ib("M")+": <b>M = "+f(o.m,3)+" × "+f(p.B)+" = "+f(o.M,1)+"</b></p>"
+ +"<p>Depósitos"+ib("D")+": "+f(o.D,1)+" · Efectivo"+ib("E")+": "+f(o.E,1)+" · Reservas"+ib("R")+": "+f(o.R,1)+"</p><p class='note'>Comprobación: R + E = "+f(o.R+o.E,1)+" = base monetaria. M = D + E = "+f(o.D+o.E,1)+".</p>";
+ draw();}
+var SH=[{n:"r sube de 0,15 a 0,20",e:0.25,r:0.20,B:200},{n:"r baja de 0,15 a 0,10",e:0.25,r:0.10,B:200},{n:"e sube de 0,25 a 0,40",e:0.40,r:0.15,B:200},{n:"La base sube 40 (de 200 a 240)",e:0.25,r:0.15,B:240}];
+function render3(){
+ document.querySelectorAll("input[name=sh]").forEach(function(r){r.checked=parseInt(r.value,10)===S.sh;r.disabled=!!REV;});
+ $("rev").hidden=!!REV;$("again").hidden=!REV;$("pred").disabled=!!REV;
+ document.querySelectorAll("input[name=dir]").forEach(function(r){r.disabled=!!REV;});
+ if(!REV){$("res3").innerHTML="Elijan un cambio, escriban su predicción y pulsen «Ver resultado».";return;}
+ var s=SH[S.sh],a=mod(200,0.25,0.15),b=mod(s.B,s.e,s.r),d=b.M-a.M,okd=REV.dir===(Math.abs(d)<1e-9?"same":(d>0?"up":"down")),okv=Math.abs(REV.pred-d)<=Math.max(1,Math.abs(d)*0.05);
+ var calc=S.sh===3?"ΔM = m × ΔB = "+f(a.m,3)+" × 40 = "+f(a.m*40,1):"m nuevo = (1 + "+f(s.e,2)+") / ("+f(s.r,2)+" + "+f(s.e,2)+") = "+f(b.m,3)+"; M = "+f(b.m,3)+" × "+f(s.B)+" = "+f(b.M,1);
+ $("res3").innerHTML="<p><b>"+esc(s.n)+"</b></p><p><span class='fx'>"+calc+"</span></p><p>Dinero: de "+f(a.M,1)+" a "+f(b.M,1)+". <b>ΔM = "+f(d,1)+"</b>"+ib("pred")+"</p>"
+ +"<p>Su predicción de dirección: "+(okd?"<span class='ok'>acertaron</span>":"<span class='bad'>no coincide</span>")+". Su predicción de monto: <b>"+f(REV.pred,1)+"</b> "+(okv?"<span class='ok'>(muy cerca)</span>":"<span class='bad'>(revisen el procedimiento)</span>")+".</p>";}
+/* práctica */
+var EX=[
+ {id:"e1",t:"Ejercicio 1 · Multiplicador monetario",q:"Base monetaria de 150 millones, e = 0,2 y r = 0,1. Calculen:",f:[{k:"m",l:"Multiplicador monetario",a:4},{k:"M",l:"Cantidad de dinero",a:600},{k:"D",l:"Depósitos",a:500},{k:"E",l:"Efectivo",a:100},{k:"R",l:"Reservas",a:50}],
+  s:"m = 1,2 / (0,1 + 0,2) = 1,2 / 0,3 = 4. M = 4 × 150 = 600. D = 150 / 0,3 = 500. E = 0,2 × 500 = 100. R = 0,1 × 500 = 50. R + E = 150."},
+ {id:"e2",t:"Ejercicio 2 · Depósitos y préstamos (sin efectivo)",q:"Entra un depósito de USD 800 y r = 0,20. El efectivo no sale del sistema bancario. Calculen:",f:[{k:"m",l:"Multiplicador de los depósitos",a:5},{k:"D",l:"Depósitos totales",a:4000},{k:"P",l:"Préstamos totales",a:3200}],
+  s:"m = 1 / 0,20 = 5. Depósitos = 800 × 5 = 4 000. Reservas = 800. Préstamos = 4 000 − 800 = 3 200."},
+ {id:"e3",t:"Ejercicio 3 · Cambio del coeficiente de reservas",q:"Base monetaria de 300, e = 0,3 y r = 0,2. El banco central baja r a 0,1. Calculen:",f:[{k:"m1",l:"Multiplicador con r = 0,2",a:2.6},{k:"M1",l:"Dinero con r = 0,2",a:780},{k:"m2",l:"Multiplicador con r = 0,1",a:3.25},{k:"M2",l:"Dinero con r = 0,1",a:975},{k:"d",l:"Variación del dinero",a:195}],
+  s:"m = 1,3 / 0,5 = 2,6; M = 2,6 × 300 = 780. Con r = 0,1: m = 1,3 / 0,4 = 3,25; M = 3,25 × 300 = 975. ΔM = 975 − 780 = 195."}];
+function okVal(v,a){return v!==null&&Math.abs(v-a)<=Math.max(0.05,Math.abs(a)*0.005);}
+function buildPrac(){var h="";EX.forEach(function(ex){h+="<div class='pr'><h3>"+esc(ex.t)+"</h3><p>"+esc(ex.q)+"</p>";
+ ex.f.forEach(function(fl){h+="<div class='row'><label class='in' for='"+ex.id+"_"+fl.k+"'>"+esc(fl.l)+"</label><input id='"+ex.id+"_"+fl.k+"' inputmode='decimal' autocomplete='off'><span id='"+ex.id+"_"+fl.k+"_m' aria-live='polite'></span></div>";});
+ h+="<div class='row'><button class='sm' data-chk='"+ex.id+"'>Comprobar</button><button class='sm sec' data-sol='"+ex.id+"'>Ver procedimiento</button></div><p class='note' id='"+ex.id+"_s' hidden>"+esc(ex.s)+"</p></div>";});
+ $("prac").innerHTML=h;
+ EX.forEach(function(ex){var pr=S.prac[ex.id]||{};ex.f.forEach(function(fl){var i=$(ex.id+"_"+fl.k);i.value=(pr.v&&pr.v[fl.k])||"";i.addEventListener("input",function(){var q=S.prac[ex.id]=S.prac[ex.id]||{v:{},n:0,ok:false};q.v=q.v||{};q.v[fl.k]=i.value;save();});});markPrac(ex);});
+ document.querySelectorAll("[data-chk]").forEach(function(b){b.addEventListener("click",function(){var ex=EX.filter(function(x){return x.id===b.getAttribute("data-chk");})[0],q=S.prac[ex.id]=S.prac[ex.id]||{v:{},n:0,ok:false};q.n=(q.n||0)+1;var all=true;ex.f.forEach(function(fl){if(!okVal(parseNum($(ex.id+"_"+fl.k).value),fl.a))all=false;});q.ok=all;q.chk=true;save();markPrac(ex);toast(all?"Correcto":"Revisen los cálculos");});});
+ document.querySelectorAll("[data-sol]").forEach(function(b){b.addEventListener("click",function(){var id=b.getAttribute("data-sol"),s=$(id+"_s");s.hidden=!s.hidden;var q=S.prac[id]=S.prac[id]||{v:{},n:0,ok:false};q.sol=true;save();});});}
+function markPrac(ex){var q=S.prac[ex.id];if(!q||!q.chk)return;ex.f.forEach(function(fl){var v=parseNum(($(ex.id+"_"+fl.k)||{}).value),m=$(ex.id+"_"+fl.k+"_m");m.innerHTML=okVal(v,fl.a)?"<span class='ok'>✓ correcto</span>":"<span class='bad'>✗ revisar</span>";});}
+/* registro */
+function ints(){return S.datos.m.map(function(x){return x.trim();}).filter(Boolean);}
+function renderSum(){var h="<h3>Predicciones del paso 2</h3>";
+ if(!S.log.length)h+="<p class='note'>Aún no hay predicciones.</p>";else{h+="<div class='tw'><table><tr><th>Cambio</th><th>Dirección</th><th>Predicción ΔM</th><th>Resultado ΔM</th></tr>";S.log.forEach(function(r){h+="<tr><td>"+esc(r.n)+"</td><td>"+esc(r.d)+"</td><td>"+f(r.pred,1)+"</td><td>"+f(r.dy,1)+"</td></tr>";});h+="</table></div>";}
+ h+="<h3>Práctica</h3><div class='tw'><table><tr><th>Ejercicio</th><th>Intentos</th><th>Estado</th></tr>";
+ EX.forEach(function(ex){var q=S.prac[ex.id]||{};h+="<tr><td>"+esc(ex.t.split(" · ")[0])+"</td><td>"+(q.n||0)+"</td><td>"+(q.ok?"<span class='ok'>Correcto</span>":(q.n?"<span class='bad'>Por revisar</span>":"Sin comprobar"))+"</td></tr>";});
+ $("sum").innerHTML=h+"</table></div>";}
+function blocks(){var d=S.datos,b=[{t:"title",x:"Registro del applet · Multiplicador monetario"},{t:"sub",x:"Macroeconomía · Actividad de clase en equipos (sin nota)"},
+ {t:"kv",k:"Equipo",v:d.equipo||"(sin nombre)"},{t:"kv",k:"Integrantes",v:ints().join("; ")},{t:"kv",k:"Descargado por",v:d.nombre||"-"},{t:"kv",k:"Curso",v:CURSO},{t:"kv",k:"Fecha",v:today()},{t:"h",x:"1. Predicciones y resultados"}];
+ if(S.log.length)b.push({t:"table",head:["Cambio","Dirección","Predicción ΔM","Resultado ΔM"],rows:S.log.map(function(r){return [r.n,r.d,f(r.pred,1),f(r.dy,1)];})});else b.push({t:"p",x:"Sin predicciones registradas."});
+ b.push({t:"h",x:"2. Práctica"});b.push({t:"table",head:["Ejercicio","Respuestas del equipo","Intentos","Estado"],rows:EX.map(function(ex){var q=S.prac[ex.id]||{v:{}};return [ex.t.split(" · ")[0],ex.f.map(function(fl){return fl.l+": "+((q.v&&q.v[fl.k])||"-");}).join(" | "),String(q.n||0),q.ok?"Correcto":(q.n?"Por revisar":"Sin comprobar")];})});
+ b.push({t:"h",x:"3. Conclusión del equipo"});b.push({t:"p",x:"Multiplicador, reservas y efectivo: "+(S.refl.r1||"(sin respuesta)")});b.push({t:"p",x:"Ecuador dolarizado: "+(S.refl.r2||"(sin respuesta)")});return b;}
+function fname(){var n=(S.datos.equipo||"equipo").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"");return "Registro_multiplicador_monetario_"+n+".pdf";}
+/* ---------- PDF ---------- */
+function clean(s){return String(s).replace(/−/g,"-").replace(/≈/g,"~").replace(/≥/g,">=").replace(/≤/g,"<=").replace(/→/g,"->").replace(/[  ]/g," ").replace(/✓/g,"si").replace(/✗/g,"no").replace(/Δ/g,"Delta ");}
+function buildPdf(bl){var J=window.jspdf.jsPDF,doc=new J({unit:"mm",format:"a4"}),W=210,H=297,M=18,MW=W-2*M,y=M;
+ function need(h){if(y+h>H-M){doc.addPage();y=M;}}
+ function para(t,size,bold,c){doc.setFont("helvetica",bold?"bold":"normal");doc.setFontSize(size);doc.setTextColor(c[0],c[1],c[2]);var ls=doc.splitTextToSize(clean(t),MW),lh=size*0.43;ls.forEach(function(l){need(lh);doc.text(l,M,y+lh*0.8);y+=lh;});y+=1.5;}
+ bl.forEach(function(b){
+  if(b.t==="title")para(b.x,16,true,[31,58,138]);
+  else if(b.t==="sub"){para(b.x,9.5,false,[90,90,90]);y+=1;}
+  else if(b.t==="h"){need(30);y+=3;para(b.x,12,true,[31,58,138]);}
+  else if(b.t==="p")para(b.x,10.5,false,[20,20,20]);
+  else if(b.t==="kv"){doc.setFontSize(10.5);need(5.5);doc.setFont("helvetica","bold");doc.setTextColor(20,20,20);doc.text(clean(b.k)+":",M,y+4);doc.setFont("helvetica","normal");var ls=doc.splitTextToSize(clean(b.v),MW-40);ls.forEach(function(l,i){if(i>0)need(5);doc.text(l,M+40,y+4);y+=(i<ls.length-1?5:0);});y+=5.5;}
+  else if(b.t==="table"){var n=b.head.length,cw=MW/n;doc.setFontSize(9);
+   var row=function(cells,head){var ls=cells.map(function(c){return doc.splitTextToSize(clean(c),cw-3);}),mx=Math.max.apply(null,ls.map(function(l){return l.length;})),h=mx*4+3;need(h);cells.forEach(function(c,i){if(head){doc.setFillColor(238,242,251);doc.rect(M+i*cw,y,cw,h,"F");}doc.setDrawColor(150,160,190);doc.rect(M+i*cw,y,cw,h);doc.setFont("helvetica",head?"bold":"normal");doc.setTextColor(20,20,20);ls[i].forEach(function(l,j){doc.text(l,M+i*cw+1.5,y+4+j*4);});});y+=h;};
+   row(b.head,true);b.rows.forEach(function(r){row(r.map(String),false);});y+=3;}});
+ var n=doc.getNumberOfPages();for(var i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(110,110,110);doc.setFont("helvetica","normal");doc.text("Universidad Indoamérica · Macroeconomía",M,H-8);doc.text(i+" / "+n,W-M,H-8,{align:"right"});}
+ return doc;}
+function blocksHtml(bl){return bl.map(function(b){if(b.t==="title")return "<h1>"+esc(b.x)+"</h1>";if(b.t==="sub")return "<p><i>"+esc(b.x)+"</i></p>";if(b.t==="h")return "<h2>"+esc(b.x)+"</h2>";if(b.t==="p")return "<p>"+esc(b.x)+"</p>";if(b.t==="kv")return "<p><b>"+esc(b.k)+":</b> "+esc(b.v)+"</p>";if(b.t==="table")return "<table><tr>"+b.head.map(function(h){return "<th>"+esc(h)+"</th>";}).join("")+"</tr>"+b.rows.map(function(r){return "<tr>"+r.map(function(c){return "<td>"+esc(c)+"</td>";}).join("")+"</tr>";}).join("")+"</table>";return "";}).join("");}
+function printFallback(bl){$("printDoc").innerHTML=blocksHtml(bl);$("printDoc").hidden=false;toast("La descarga no está disponible en esta vista. Abran el enlace del applet en el navegador.");try{window.print();}catch(e){}}
+async function savePdf(bl,name){
+ if(!window.jspdf){printFallback(bl);return;}
+ var dl=null;try{if(typeof claude!=="undefined")dl=await claude.use("downloads");}catch(e){dl=null;}
+ if(!dl){printFallback(bl);return;}
+ try{var doc=buildPdf(bl);await dl.save({filename:name,data:doc.output("arraybuffer")});toast("PDF listo");}
+ catch(e){if(e&&(e.code==="declined"||e.code==="dismissed"))return;printFallback(bl);}}
+
+
+var TABS=["Instrucciones","Fórmulas","Paso 1 · Explorar","Paso 2 · Predecir y comprobar","Práctica","Mi registro"];
+function sync(){var p=S.p;$("B").value=p.B;$("e").value=p.e;$("r").value=p.r;}
+function setTab(n){S.tab=n;save();TABS.forEach(function(_,i){$("t"+i).hidden=(i!==n);});$("ctl").hidden=(n!==2);
+ [].forEach.call($("tabs").children,function(b,i){b.className=i===n?"on":"";b.setAttribute("aria-selected",i===n);});
+ if(n===5)renderSum();sync();render1();render3();}
+TABS.forEach(function(t,i){var b=document.createElement("button");b.textContent=t;b.setAttribute("role","tab");b.addEventListener("click",function(){setTab(i);});$("tabs").appendChild(b);});
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".ib");if(!b)return;var host=b.parentNode,nx=host.nextElementSibling;if(nx&&nx.classList.contains("tip")&&nx.getAttribute("data-for")===b.getAttribute("data-info")){nx.remove();b.setAttribute("aria-expanded","false");return;}if(nx&&nx.classList.contains("tip"))nx.remove();var t=document.createElement("div");t.className="tip";t.setAttribute("data-for",b.getAttribute("data-info"));t.innerHTML=INFO[b.getAttribute("data-info")]||"";host.parentNode.insertBefore(t,host.nextSibling);b.setAttribute("aria-expanded","true");});
+["B","e","r"].forEach(function(k){$(k).addEventListener("input",function(ev){S.p[k]=Math.round(parseFloat(ev.target.value)*100)/100;save();render1();});});
+$("reset").addEventListener("click",function(){S.p=DEF();save();sync();render1();});
+document.querySelectorAll("input[name=sh]").forEach(function(r){r.addEventListener("change",function(){S.sh=parseInt(r.value,10);REV=null;save();render3();});});
+$("rev").addEventListener("click",function(){var v=parseNum($("pred").value),dr=document.querySelector("input[name=dir]:checked");if(!dr||v===null){toast("Elijan la dirección y escriban el monto");return;}
+ REV={pred:v,dir:dr.value};var s=SH[S.sh],a=mod(200,0.25,0.15),b=mod(s.B,s.e,s.r);S.log.push({n:s.n,d:{up:"Aumenta",down:"Disminuye",same:"No cambia"}[dr.value],pred:v,dy:Math.round((b.M-a.M)*10)/10});if(S.log.length>40)S.log.shift();save();render3();});
+$("again").addEventListener("click",function(){REV=null;$("pred").value="";document.querySelectorAll("input[name=dir]").forEach(function(r){r.checked=false;});render3();});
+["nombre","equipo"].forEach(function(k){$(k).addEventListener("input",function(){S.datos[k]=$(k).value;save();});});
+["r1","r2"].forEach(function(k){$(k).addEventListener("input",function(){S.refl[k]=$(k).value;save();});});
+var mem=$("mem");for(var i=0;i<5;i++){(function(i){var d=document.createElement("div");d.innerHTML="<label for='m"+i+"'>Integrante "+(i+1)+(i<2?" (obligatorio)":"")+"</label><input id='m"+i+"' autocomplete='off'>";mem.appendChild(d);d.querySelector("input").addEventListener("input",function(e){S.datos.m[i]=e.target.value;save();});})(i);}
+$("pdf").addEventListener("click",function(){if(!S.datos.equipo.trim()||!S.datos.nombre.trim()||ints().length<2){toast("Completen equipo, quién descarga y al menos dos integrantes");return;}savePdf(blocks(),fname());});
+$("del").addEventListener("click",function(){$("delq").hidden=false;});$("delno").addEventListener("click",function(){$("delq").hidden=true;});
+$("delok").addEventListener("click",function(){S=JSON.parse(JSON.stringify(NS));S.tab=5;save();location.reload();});
+load();buildPrac();$("nombre").value=S.datos.nombre||"";$("equipo").value=S.datos.equipo||"";$("r1").value=S.refl.r1||"";$("r2").value=S.refl.r2||"";S.datos.m.forEach(function(v,i){$("m"+i).value=v||"";});
+var hh=(location.hash||"").replace("#","");var tn={instrucciones:0,formulas:1,paso1:2,paso2:3,practica:4,registro:5};
+setTab(hh in tn?tn[hh]:(S.tab>=0&&S.tab<=5?S.tab:0));
+})();
+</script>
+</body></html>
