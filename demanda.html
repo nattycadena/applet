@@ -10,37 +10,41 @@ window.claude={use:function(x){return Promise.resolve(x==='downloads'?{save:save
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 /* Concepto: hoja de trabajo universitaria en 6 pasos (Datos, Escenario, Predecir, Observar, Explicar, Entregar), morado institucional con acento naranja */
-:root{color-scheme:light;--bg:#FBFAFD;--card:#FFFFFF;--ink:#2B2B33;--mut:#5C5870;--pur:#3B2461;--pur2:#6B4FA0;--or:#EE7623;--ortx:#B8520F;--line:#CFC6DD;--lav:#EFEAF6;--ok:#2E7D32;--bad:#B3261E;--btn:#3B2461;--onbtn:#FFFFFF;--okbg:#E7F3E8;--badbg:#FBE9E7;
+:root{color-scheme:light;--bg:#EDE6F7;--card:#FFFFFF;--ink:#2B2B33;--mut:#5C5870;--pur:#3B2461;--pur2:#6B4FA0;--or:#EE7623;--ortx:#B8520F;--line:#C4B6DD;--lav:#E3D8F2;--ok:#2E7D32;--bad:#B3261E;--btn:#3B2461;--onbtn:#FFFFFF;--okbg:#E7F3E8;--badbg:#FBE9E7;
 --fd:'Space Grotesk','Segoe UI',Arial,sans-serif;--fb:'Inter','Segoe UI',Arial,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:15px;line-height:1.5;padding:0 max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
-.wrap{max-width:860px;margin:0 auto}
-header{padding:22px 0 10px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:15px;line-height:1.5;padding:0 0 48px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.hero{background:linear-gradient(135deg,#2E0B4A 0%,#45136C 55%,#5B2A96 100%);color:#fff;border-bottom:6px solid var(--or);padding:26px 0 22px}
+.hero .eyebrow{color:#FFB98A}.hero h1{color:#fff;margin:6px 0 8px}.hero .sub{color:#E8DFF6}
+.hero .pill{display:inline-block;margin-top:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;font-size:12px;color:#fff}
 .eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--ortx);font-weight:600}
 h1{font-family:var(--fd);font-size:30px;line-height:1.15;margin:4px 0 6px;color:var(--pur);text-wrap:balance}
-h2{font-family:var(--fd);font-size:21px;margin:0 0 4px;color:var(--pur);text-wrap:balance}
+h2{font-family:var(--fd);font-size:23px;margin:0 0 6px;color:var(--pur);text-wrap:balance;padding-bottom:6px;border-bottom:3px solid var(--or);display:inline-block}
 h3{font-size:14px;margin:18px 0 6px;color:var(--pur);font-weight:600}
 p{margin:6px 0}.sub{color:var(--mut);max-width:65ch}
 nav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 18px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;border-bottom:1px solid var(--line)}
 nav button{font:inherit;font-size:13px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer}
-nav button[aria-current="true"]{background:var(--btn);color:var(--onbtn);border-color:var(--btn)}
+nav button[aria-current="true"]{background:var(--btn);color:var(--onbtn);border-color:var(--btn);box-shadow:0 2px 0 var(--or)}
 nav button[disabled]{opacity:.45;cursor:default}
 nav button .d{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin-right:6px}
 nav button .d.on{background:var(--ok)}
 section{display:none}section.act{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin:12px 0}
-.tip{background:var(--lav);border-radius:8px;padding:12px 14px;margin:12px 0}.tip b{color:var(--pur)}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--pur2);border-radius:8px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(59,36,97,.10)}
+.tip{background:var(--lav);border-radius:8px;border-left:6px solid var(--or);padding:12px 14px;margin:12px 0}.tip b{color:var(--pur)}
 label.l{display:block;font-weight:600;font-size:13px;margin:12px 0 4px}
-input[type=text],input[type=number],textarea,select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-width:0}
+input[type=text],input[type=number],textarea,select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);min-width:0}
 textarea{min-height:84px;resize:vertical}
 input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--or);outline-offset:1px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:640px){.g2{grid-template-columns:1fr}}
-.opt{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border:1px solid var(--line);border-radius:6px;margin:6px 0;cursor:pointer;background:var(--bg)}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border:1px solid var(--line);border-radius:6px;margin:6px 0;cursor:pointer;background:#fff}
+.opt:hover{border-color:var(--pur2);background:#F7F2FD}
 .opt input{margin-top:4px;accent-color:var(--btn)}.opt.dis{opacity:.75;cursor:default}
 .btn{font:inherit;font-weight:600;padding:9px 16px;border:0;border-radius:6px;background:var(--btn);color:var(--onbtn);cursor:pointer}
 .btn.sec{background:transparent;color:var(--pur);border:1px solid var(--line)}
 .btn[disabled]{opacity:.5;cursor:default}
+.btn.or{background:#C84E08;color:#fff}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
 .msg{font-size:13px;color:var(--mut);min-height:18px}
 .tw{overflow-x:auto}
@@ -48,6 +52,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;font-size:14px}
 th{color:var(--pur);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
 td.l,th.l{text-align:left}
+.card svg,.sit svg{background:#FBF9FE;border:1px solid #E3D8F2;border-radius:6px}
 tr.hl td{background:var(--lav);font-weight:600}
 .pos{color:var(--ok);font-weight:600}.neg{color:var(--bad);font-weight:600}
 .ok{background:var(--okbg);border-radius:6px;padding:8px 12px;margin:8px 0}
@@ -62,19 +67,21 @@ svg text{fill:var(--mut);font-family:var(--fb);font-size:11px}
 .chk li.y::before{content:"✓";color:var(--ok);font-weight:700}
 .stat{color:var(--mut);font-size:12px}
 .nx{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
-.how{border-left:4px solid var(--or);background:var(--card);border-radius:0 8px 8px 0;padding:10px 14px;margin:10px 0}
+.how{border-left:6px solid var(--or);background:#fff;border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;box-shadow:0 1px 3px rgba(59,36,97,.10)}
 .how b{color:var(--ortx)}
-details.guia{background:var(--lav);border-radius:8px;padding:10px 14px;margin:10px 0}
+details.guia{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0}
 details.guia summary{cursor:pointer;font-weight:600;color:var(--pur)}
 details.guia ul,details.guia ol{margin:8px 0 0;padding-left:20px}details.guia li{margin:5px 0}
 .big{font-family:var(--fd);font-size:20px;color:var(--pur);font-weight:700}
-.sit{border-top:3px solid var(--or);padding-top:6px;margin-top:18px}
-</style></head><body><div class="wrap">
-<header>
+.sit{background:#fff;border:1px solid var(--line);border-left:6px solid var(--or);border-radius:8px;padding:12px 14px;margin-top:14px;box-shadow:0 1px 3px rgba(59,36,97,.10)}
+#obs .sit:first-child{border-left-color:var(--pur2)}
+</style></head><body><header class="hero"><div class="wrap">
 <div class="eyebrow">Principios de Economía · Negocios Internacionales</div>
 <h1>Applet de demanda: predecir, observar y explicar</h1>
-<p class="sub">Trabajo en equipo, en clase, con asesoría del docente. Cada equipo recibe un producto de ejemplo con datos ilustrativos (no son datos de mercado). Primero predicen, después el applet muestra lo que ocurre, y al final explican.</p>
-</header>
+<p class="sub">Trabajo en equipo, en clase, con asesoría del docente. Cada equipo recibe un producto de ejemplo con números propios (datos ilustrativos, no de mercado). Primero predicen, después el applet muestra lo que ocurre, y al final explican.</p>
+<span class="pill">Applet 1 de 2 · Demanda</span>
+</div></header>
+<div class="wrap">
 <nav id="nav" aria-label="Pasos"></nav>
 
 <section id="s0"><h2>1. Datos del equipo</h2>
@@ -89,7 +96,7 @@ details.guia ul,details.guia ol{margin:8px 0 0;padding-left:20px}details.guia li
 </div>
 <details class="guia"><summary>Cómo se evalúa este trabajo</summary>
 <ul><li>La predicción se hace antes de simular y está justificada.</li><li>Distingue el movimiento a lo largo de la curva del desplazamiento de la curva.</li><li>La explicación compara lo predicho con lo observado.</li><li>Los supuestos (lo que se mantiene constante) están anotados.</li></ul></details>
-<div class="how"><b>Cómo funciona.</b><ol><li>Escribe los integrantes y el número de equipo: de él depende tu escenario.</li><li>Lee el escenario.</li><li>Predice dos situaciones y pulsa «Bloquear y simular». Después no se puede cambiar.</li><li>Observa el resultado y compáralo con tu predicción.</li><li>Explica y descarga el PDF. Tu avance se guarda solo en este navegador.</li></ol></div>
+<div class="how"><b>Cómo funciona.</b><ol><li>Escribe los integrantes y el número de equipo: de él dependen tu producto y tus números.</li><li>Lee el escenario.</li><li>Predice dos situaciones y pulsa «Bloquear y simular». Después no se puede cambiar.</li><li>Observa el resultado y compáralo con tu predicción.</li><li>Explica y descarga el PDF. Tu avance se guarda solo en este navegador.</li></ol></div>
 <div class="nx"><span></span><button class="btn" data-go="1">Siguiente: escenario</button></div>
 </section>
 
@@ -112,7 +119,7 @@ details.guia ul,details.guia ol{margin:8px 0 0;padding-left:20px}details.guia li
 
 <section id="s5"><h2>6. Entregar</h2>
 <div class="card"><h3 style="margin-top:0">Lista de verificación</h3><ul class="chk" id="chk"></ul></div>
-<div class="row"><button class="btn" id="pdf">Descargar PDF</button><button class="btn sec" id="cop">Copiar resumen</button><button class="btn sec" id="gua">Guardar avance en un archivo</button><label class="btn sec" style="margin:0" for="car">Cargar avance</label><input type="file" id="car" accept=".json,application/json" style="display:none"><button class="btn sec" id="clr">Borrar todo</button></div>
+<div class="row"><button class="btn or" id="pdf">Descargar PDF</button><button class="btn sec" id="cop">Copiar resumen</button><button class="btn sec" id="gua">Guardar avance en un archivo</button><label class="btn sec" style="margin:0" for="car">Cargar avance</label><input type="file" id="car" accept=".json,application/json" style="display:none"><button class="btn sec" id="clr">Borrar todo</button></div>
 <p class="msg" id="m5"></p><p class="msg" id="saved"></p>
 <div class="tip"><b>Antes de subir el PDF</b>, revisa que el estado diga COMPLETO. Usa Chrome o Safari: el navegador interno de WhatsApp o Teams no descarga archivos.</div>
 <div class="nx"><button class="btn sec" data-go="4">Atrás</button><span></span></div></section>
@@ -122,30 +129,35 @@ details.guia ul,details.guia ol{margin:8px 0 0;padding-left:20px}details.guia li
 (function(){
 'use strict';
 var KEY='appDemandaNI_v1';
-/* Escenarios ilustrativos. Demanda: Q = A - B*P, es decir P = A/B - (1/B)*Q. D = cambio de la cantidad a cada precio en la situación 2. */
-var ESC=[
-{n:'Empanadas',un:'empanadas por semana',A:100,B:10,P0:4,P1:6,D:20,grid:[2,3,4,5,6,7,8],dl:'ingreso de los consumidores (bien normal)',
- det:'Sube el ingreso de los consumidores. Las empanadas son un bien normal.'},
-{n:'Camisetas',un:'camisetas por mes',A:120,B:4,P0:12,P1:18,D:16,grid:[6,9,12,15,18,21,24],dl:'precio de un bien sustituto',
- det:'Sube el precio de las camisetas de otra marca, que son sustitutas de estas.'},
-{n:'Cuadernos',un:'cuadernos por semana',A:500,B:100,P0:2,P1:3,D:100,grid:[1,1.5,2,2.5,3,3.5,4],dl:'gustos de los consumidores',
- det:'Una campaña escolar pone de moda estos cuadernos entre los estudiantes: cambian los gustos a su favor.'},
-{n:'Café',un:'tazas por día',A:120,B:20,P0:2,P1:3,D:-20,grid:[1,1.5,2,2.5,3,3.5,4],dl:'precio de un bien complementario',
- det:'Sube el precio de las galletas, que se consumen junto con el café.'},
-{n:'Entradas de cine',un:'entradas por semana',A:300,B:25,P0:4,P1:6,D:50,grid:[2,3,4,5,6,7,8],dl:'número de compradores',
- det:'Se inaugura un conjunto residencial cerca del cine y aumenta el número de compradores potenciales.'},
-{n:'Pan corriente',un:'unidades por día',A:200,B:20,P0:2,P1:3,D:-30,grid:[1,1.5,2,2.5,3,3.5,4],dl:'ingreso de los consumidores (bien inferior)',
- det:'Sube el ingreso de los consumidores. Para ellos el pan corriente es un bien inferior.'}
+/* Escenarios ilustrativos. Demanda: Q = A - B*P, es decir P = a - (1/B)*Q con a = A/B.
+   Hay 10 productos base; el número de equipo fija el producto y, dentro de él, una variante con números propios.
+   Todo se calcula con múltiplos del paso de precio s, de modo que las cantidades son siempre enteros positivos. */
+var BASE=[
+{n:'Empanadas',un:'empanadas por semana',s:1,Bs:[10,5,20],sg:1,dl:'ingreso de los consumidores (bien normal)',det:'Sube el ingreso de los consumidores. Las empanadas son un bien normal.'},
+{n:'Camisetas',un:'camisetas por mes',s:3,Bs:[4,2],sg:1,dl:'precio de un bien sustituto (sube)',det:'Sube el precio de las camisetas de otra marca, que son sustitutas de estas.'},
+{n:'Cuadernos',un:'cuadernos por semana',s:0.5,Bs:[100,50,20],sg:1,dl:'gustos de los consumidores',det:'Una campaña escolar pone de moda estos cuadernos: los gustos de los estudiantes cambian a su favor.'},
+{n:'Café',un:'tazas por día',s:0.5,Bs:[20,10],sg:-1,dl:'precio de un bien complementario (sube)',det:'Sube el precio de las galletas, que se consumen junto con el café.'},
+{n:'Entradas de cine',un:'entradas por semana',s:1,Bs:[25,20,10],sg:1,dl:'número de compradores (aumenta)',det:'Se inaugura un conjunto residencial cerca del cine y aumenta el número de compradores potenciales.'},
+{n:'Pan corriente',un:'unidades por día',s:0.5,Bs:[20,10],sg:-1,dl:'ingreso de los consumidores (bien inferior)',det:'Sube el ingreso de los consumidores. Para ellos el pan corriente es un bien inferior.'},
+{n:'Zapatillas deportivas',un:'pares por mes',s:10,Bs:[2,1,4],sg:1,dl:'expectativas de los consumidores',det:'Los consumidores esperan que las zapatillas suban de precio el próximo mes.'},
+{n:'Jugo natural',un:'vasos por día',s:0.5,Bs:[20,10],sg:-1,dl:'precio de un bien sustituto (baja)',det:'Baja el precio de la gaseosa, que es sustituta del jugo natural.'},
+{n:'Clases de inglés en línea',un:'clases por mes',s:2,Bs:[10,5,4],sg:1,dl:'precio de un bien complementario (baja)',det:'Baja el precio del internet, necesario para tomar las clases en línea.'},
+{n:'Pasajes de bus',un:'pasajes por día',s:1,Bs:[20,10,25],sg:-1,dl:'número de compradores (disminuye)',det:'Cierran una vía y disminuye el número de viajeros potenciales que usan el bus.'}
 ];
+function mcd(a,b){return b?mcd(b,a%b):a}
+function combos(sp){var c=[];sp.Bs.forEach(function(B){[2,3,4].forEach(function(p0){[7,8].forEach(function(k){[1,2].forEach(function(dp){[1,2].forEach(function(j){c.push({B:B,p0:p0,na:p0+k,dp:dp,j:j})})})})})});return c}
+function construir(n){var i=(n-1)%BASE.length,c=Math.floor((n-1)/BASE.length),sp=BASE[i],cb=combos(sp),L=cb.length,st=Math.max(1,Math.floor(L/3));while(mcd(st,L)!==1)st++;
+ var k=cb[(i*5+c*st)%L],s=sp.s,B=k.B,grid=[];for(var q=k.p0-1;q<=k.p0+4;q++)grid.push(s*q);
+ return{n:sp.n,un:sp.un,s:s,B:B,a:s*k.na,A:s*k.na*B,P0:s*k.p0,P1:s*(k.p0+k.dp),j:k.j,sg:sp.sg,D:sp.sg*k.j*s*B,grid:grid,dl:sp.dl,det:sp.det,i:i,c:c}}
 function vacio(){return{nombre:'',equipo:'',curso:'Principios de Economía · Negocios Internacionales, 2.º nivel',s1q:'',s1t:'',s2d:'',s2q:'',pt:'',lock:false,ts:'',e1:'',e2:'',e3:''}}
 var S=vacio();
 function $(i){return document.getElementById(i)}
 function t(s){return String(s||'').trim().length}
 function fm(n){var r=Math.round(n*100)/100;return String(r).replace('.',',')}
-function dn(P){return '$'+fm(P)}
-function esc(){var n=parseInt(S.equipo,10);if(!(n>=1&&n<=99))return null;return {i:(n-1)%ESC.length,e:ESC[(n-1)%ESC.length],n:n}}
+function dn(P){return '$'+(P%1===0?String(P):P.toFixed(2).replace('.',','))}
+function esc(){var n=parseInt(S.equipo,10);if(!(n>=1&&n<=99))return null;var e=construir(n);return {i:e.i,c:e.c,e:e,n:n}}
 function Q(e,P,sh){return e.A+(sh?e.D:0)-e.B*P}
-function pform(e,sh){var a=(e.A+(sh?e.D:0))/e.B,b=1/e.B;return 'P = '+fm(a)+' − '+fm(b)+'·Q'}
+function pform(e,sh){var a=e.a+(sh?e.sg*e.j*e.s:0);return 'P = '+fm(a)+' − '+fm(1/e.B)+'·Q'}
 function miembros(){return S.nombre.split(/\n+/).map(function(s){return s.trim()}).filter(Boolean)}
 function datosOk(){return miembros().length>=1&&miembros().length<=6&&!!esc()}
 function correctas(e){return{s1q:'baja',s1t:'mov',s2d:e.D>0?'der':'izq',s2q:e.D>0?'mayor':'menor'}}
@@ -171,7 +183,7 @@ function curva(e,sh,lab,dash,col){return{A:e.A+(sh?e.D:0),B:e.B,lab:lab,col:col,
 /* ---------- pasos ---------- */
 function tabla(e){var h='<div class="tw"><table><tr><th>Precio (P)</th><th>Cantidad demandada (Q)</th></tr>';e.grid.forEach(function(p){h+='<tr'+(p===e.P0?' class="hl"':'')+'><td>'+dn(p)+'</td><td>'+fm(Q(e,p))+'</td></tr>'});return h+'</table></div>'}
 function pintarEsc(){var x=esc(),b=$('esc');if(!x){b.innerHTML='<div class="no">Primero escribe el número de equipo en «Datos».</div>';return}var e=x.e;
- b.innerHTML='<div class="card"><div class="eyebrow">Equipo '+x.n+' · escenario '+(x.i+1)+' de '+ESC.length+'</div><p class="big">'+e.n+'</p>'+
+ b.innerHTML='<div class="card"><div class="eyebrow">Equipo '+x.n+' · producto '+(x.i+1)+' de '+BASE.length+' · variante '+(x.c+1)+'</div><p class="big">'+e.n+'</p>'+
  '<p>La demanda de este producto es <b>'+pform(e,false)+'</b> (Q en '+e.un+'; P en dólares). Son datos ilustrativos para practicar, no datos de mercado.</p>'+
  '<p>Hoy el precio es <b>'+dn(e.P0)+'</b> y los consumidores compran <b>'+fm(Q(e,e.P0))+' '+e.un+'</b> (fila resaltada).</p>'+
  '<div class="charts"><div>'+svg([curva(e,false,'D',false,COL1)],[{Q:Q(e,e.P0),P:e.P0,lab:'A ('+fm(Q(e,e.P0))+'; '+dn(e.P0)+')',col:COL2}],'Demanda de '+e.n.toLowerCase())+'</div><div>'+tabla(e)+'</div></div></div>'+
@@ -187,7 +199,7 @@ function pintarPred(){var x=esc(),b=$('pred');if(!x){b.innerHTML='<div class="no
  '<label class="l">¿Qué pasa con la curva de demanda?</label>'+opts('s2d',[['der','Se desplaza a la derecha (aumenta la demanda)'],['izq','Se desplaza a la izquierda (disminuye la demanda)'],['no','No se desplaza']],d)+
  '<label class="l">Al precio de '+dn(e.P0)+', la cantidad demandada ahora es… (antes: '+q0+')</label>'+opts('s2q',[['mayor','Mayor que '+q0],['menor','Menor que '+q0],['igual','Igual a '+q0]],d)+'</div>'+
  '<label class="l" for="pt">Justificación del equipo: ¿por qué creen que pasará eso en cada situación?</label><textarea id="pt"'+(d?' disabled':'')+'>'+esH(S.pt)+'</textarea><div class="stat" id="c_pt"></div>'+
- (d?'<div class="ok">Predicción bloqueada el '+S.ts+'. Ya pueden pasar a «Observar».</div>':'<div class="row"><button class="btn" id="lock">Bloquear y simular</button><span class="msg" id="mlock"></span></div>')+
+ (d?'<div class="ok">Predicción bloqueada el '+S.ts+'. Ya pueden pasar a «Observar».</div>':'<div class="row"><button class="btn or" id="lock">Bloquear y simular</button><span class="msg" id="mlock"></span></div>')+
  '</div>'+(d?'<div class="nx"><button class="btn sec" data-go="1">Atrás</button><button class="btn" data-go="3">Siguiente: observar</button></div>':'<div class="nx"><button class="btn sec" data-go="1">Atrás</button><span></span></div>');
  if(!d){Array.prototype.forEach.call(b.querySelectorAll('input[type=radio]'),function(r){r.addEventListener('change',function(){S[r.name]=r.value;guardar();navPintar()})});
   var ta=$('pt');ta.addEventListener('input',function(){S.pt=ta.value;cuenta('pt',20);guardar();navPintar()});cuenta('pt',20);
@@ -264,7 +276,7 @@ function pdfBytes(){var J=window.jspdf&&window.jspdf.jsPDF;if(!J)return null;var
  T('Curso: '+S.curso);T('Equipo n.º: '+(S.equipo||'—'));T('Integrantes: '+miembros().join('; '));T('Fecha de descarga: '+new Date().toLocaleDateString('es-EC'));
  T('Estado: '+(F.length?'INCOMPLETO. Falta: '+F.join('; ')+'.':'COMPLETO'),true,10,F.length?[179,38,30]:[46,125,50]);
  if(x){var e=x.e,c=correctas(e),q0=Q(e,e.P0),q1=Q(e,e.P1),q2=Q(e,e.P0,true);
-  H('Escenario asignado: '+e.n+' (n.º '+(x.i+1)+' de '+ESC.length+')');
+  H('Escenario asignado: '+e.n+' (producto '+(x.i+1)+' de '+BASE.length+', variante '+(x.c+1)+')');
   T('Demanda ilustrativa: '+pform(e,false)+'. Precio inicial '+dn(e.P0)+', cantidad inicial '+fm(q0)+' '+e.un+'.');
   T('Situación 1: el precio sube a '+dn(e.P1)+'. Situación 2: '+e.det+' (determinante: '+e.dl+'; cambio de '+(e.D>0?'+':'-')+fm(Math.abs(e.D))+' a cada precio).',false,9.5);
   H('1. Predicción (fijada el '+(S.ts||'sin bloquear')+')');
