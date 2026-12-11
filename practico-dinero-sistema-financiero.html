@@ -57,19 +57,20 @@ ol,ul{padding-left:22px}
 .mem{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .chk li{margin:4px 0}.warnb{border-left:4px solid var(--warn);background:var(--soft);padding:8px 10px;border-radius:8px;margin:8px 0}
 a{color:var(--ac)}
-</style>
+.wc{font-size:.85rem;margin-top:2px}</style>
+
 <div class="wrap">
-<h1>Dinero y sistema financiero del país de destino</h1>
+<h1>Dinero y sistema financiero de los tres países de destino</h1>
 <p class="sub">Macroeconomía · Práctico 1 (equipo, en casa) · Un solo registro por equipo. El progreso se guarda en este navegador.</p>
 <div class="tabs" id="tabs" role="tablist"></div>
 
 <section id="t0"><div class="card">
 <h2>Instrucciones</h2>
-<p><b>Qué entregan.</b> Un PDF por equipo que explica cómo se crea el dinero y cómo se financian las empresas en el país o mercado de destino de su empresa exportadora, e interpreta la tasa de interés registrada.</p>
+<p><b>Qué entregan.</b> Un PDF por equipo que <b>compara</b> cómo se crea el dinero y cómo se financian las empresas en los <b>tres países de destino</b> de su empresa exportadora, e interpreta la tasa de interés de cada uno.</p>
 <ol>
 <li><b>Fórmulas:</b> lean las fórmulas y el ejemplo resuelto. Cada indicador tiene un botón <b>i</b> con su fórmula.</li>
-<li><b>Datos del país:</b> elijan el país de destino, pulsen «Buscar datos en el Banco Mundial» y revisen los números. Si el applet no encuentra un dato, escríbanlo a mano con su fuente.</li>
-<li><b>Análisis:</b> respondan las cinco preguntas con sus palabras, usando los datos del paso anterior.</li>
+<li><b>Datos de los países:</b> elijan los tres países de destino (deben ser distintos), pulsen «Buscar datos en el Banco Mundial» en cada uno y revisen los números. Si el applet no encuentra un dato, escríbanlo a mano con su fuente. Al final verán una tabla que compara los tres.</li>
+<li><b>Análisis:</b> respondan las cinco preguntas comparando los tres países. <b>Cada respuesta debe tener al menos 80 palabras</b>; el contador les avisa cuando llegan.</li>
 <li><b>Mi registro:</b> escriban el nombre del equipo y al menos dos integrantes, revisen la lista de control y descarguen el PDF.</li>
 </ol>
 <p><b>Dónde encontrar cada dato si hay que escribirlo a mano.</b></p>
@@ -77,7 +78,7 @@ a{color:var(--ac)}
 <tr><td>Tasa de interés activa</td><td>Banco Mundial: <a href="https://data.worldbank.org/indicator/FR.INR.LEND" target="_blank" rel="noopener">data.worldbank.org/indicator/FR.INR.LEND</a>. Para Ecuador no existe en el Banco Mundial: usen la tasa activa referencial en la página del Banco Central del Ecuador (bce.fin.ec) y anoten el mes.</td></tr>
 <tr><td>Dinero en sentido amplio, % del producto interno bruto</td><td>Banco Mundial: <a href="https://data.worldbank.org/indicator/FM.LBL.BMNY.GD.ZS" target="_blank" rel="noopener">data.worldbank.org/indicator/FM.LBL.BMNY.GD.ZS</a></td></tr>
 <tr><td>Inflación</td><td>Ya viene cargada del Banco Mundial hasta 2025. Si falta el año, búsquenla en el banco central o en el instituto de estadística del país.</td></tr>
-<tr><td>Banco central, bancos y otras instituciones</td><td>Página oficial del banco central del país y de su superintendencia de bancos o regulador financiero.</td></tr></table></div>
+<tr><td>Banco central, bancos y otras instituciones</td><td>Página oficial del banco central de cada país y de su superintendencia de bancos o regulador financiero.</td></tr></table></div>
 <p class="note"><b>Guardado.</b> Los datos y las respuestas quedan solo en este navegador. Descarguen el PDF desde «Mi registro» antes de cerrar la página o cambiar de dispositivo. La fecha de entrega la indica su docente. No se pide ningún código ni número de identificación.</p>
 </div></section>
 
@@ -95,40 +96,19 @@ a{color:var(--ac)}
 </div></section>
 
 <section id="t2" hidden>
-<div class="card"><h2>Paso 1 · País de destino</h2>
-<label for="pais">País o mercado de destino de su empresa exportadora</label>
-<select id="pais"></select>
-<p class="note" id="paisN"></p>
-<div class="row" style="margin-top:8px"><button id="buscar">Buscar datos en el Banco Mundial</button><span id="busM" aria-live="polite" class="note"></span></div>
-</div>
-<div class="card"><h2>Paso 2 · Datos registrados con su fuente</h2>
-<p class="note">Revisen cada número. Si el applet no lo encontró, escríbanlo a mano y anoten la fuente.</p>
-<div class="grid">
-<div><label for="tv">Tasa de interés activa (% anual)<button type="button" class="ib" data-info="tasa" aria-expanded="false" aria-label="Ver la fórmula">i</button></label><input id="tv" inputmode="decimal" autocomplete="off"></div>
-<div><label for="ty">Año o mes de la tasa</label><input id="ty" inputmode="numeric" autocomplete="off" placeholder="Ej.: 2023"></div>
-<div style="grid-column:1/-1"><label for="ts">Fuente de la tasa</label><input id="ts" autocomplete="off" placeholder="Institución, indicador y fecha de consulta"></div>
-</div>
-<div class="grid" style="margin-top:10px">
-<div><label for="bv">Dinero en sentido amplio (% del producto interno bruto)<button type="button" class="ib" data-info="bm" aria-expanded="false" aria-label="Ver la fórmula">i</button></label><input id="bv" inputmode="decimal" autocomplete="off"></div>
-<div><label for="by">Año del dato</label><input id="by" inputmode="numeric" autocomplete="off"></div>
-<div style="grid-column:1/-1"><label for="bs">Fuente del dinero amplio</label><input id="bs" autocomplete="off" placeholder="Institución, indicador y fecha de consulta"></div>
-</div>
-<div class="grid" style="margin-top:10px">
-<div><label for="iv">Inflación del mismo año (% anual)<button type="button" class="ib" data-info="inf" aria-expanded="false" aria-label="Ver la fórmula">i</button></label><input id="iv" inputmode="decimal" autocomplete="off"></div>
-<div style="grid-column:span 2"><label for="is">Fuente de la inflación</label><input id="is" autocomplete="off"></div>
-</div>
-<div class="warnb" id="warn" hidden></div>
-</div>
-<div class="card"><h2>Resultado: tasa real</h2><div class="res" id="real" aria-live="polite">Registren la tasa activa y la inflación para ver el cálculo.</div></div>
+<div class="card"><h2>Los tres países de destino</h2>
+<p class="note">Elijan los tres mercados de destino de su empresa exportadora y completen cada tarjeta. Abajo aparece la tabla comparativa.</p></div>
+<div id="cards"></div>
+<div class="card"><h2>Tabla comparativa de los tres países</h2><div id="cmp" aria-live="polite"></div></div>
 </section>
 
-<section id="t3" hidden><div class="card"><h2>Análisis del equipo</h2>
-<p class="note">Respondan con sus palabras, con al menos tres frases cada una, y usen los datos del paso anterior. Se acepta copiar nombres de instituciones, no párrafos de otras fuentes.</p>
-<div class="q"><label for="q1">1. Sistema financiero. ¿Qué institución cumple el papel de banco central en el país de destino y qué bancos u otras instituciones financieras hay?</label><textarea id="q1"></textarea></div>
-<div class="q"><label for="q2">2. Creación de dinero. ¿El país usa moneda propia o dolarizada? ¿Cómo se crea dinero allí: qué hace el banco central y qué hacen los bancos con las reservas? Relacionen con el multiplicador monetario visto en clase.</label><textarea id="q2"></textarea></div>
-<div class="q"><label for="q3">3. Financiamiento de empresas. ¿Cómo consigue crédito una empresa en ese país: bancos, cooperativas, mercado de valores? Usen el dinero amplio como porcentaje del producto para comentar qué tan profundo es su sistema financiero.</label><textarea id="q3"></textarea></div>
-<div class="q"><label for="q4">4. Tasa de interés. Interpreten la tasa activa registrada y la tasa real exacta. ¿Es caro o barato endeudarse allí? ¿Qué significa para una empresa exportadora que financia capital de trabajo en ese país?</label><textarea id="q4"></textarea></div>
-<div class="q"><label for="q5">5. Comparación con Ecuador. ¿En qué se parece o se diferencia el sistema financiero del país de destino del ecuatoriano? Mencionen al menos dos aspectos.</label><textarea id="q5"></textarea></div>
+<section id="t3" hidden><div class="card"><h2>Análisis comparativo del equipo</h2>
+<p class="note">Respondan <b>comparando los tres países</b>, con al menos <b>80 palabras</b> cada una, y usen los datos de la tabla comparativa. Se acepta copiar nombres de instituciones, no párrafos de otras fuentes.</p>
+<div class="q"><label for="q1">1. Sistema financiero. En cada uno de los tres países, ¿qué institución cumple el papel de banco central y qué bancos u otras instituciones financieras hay? ¿Qué tienen en común y qué cambia entre ellos?</label><textarea id="q1"></textarea><div class="wc" id="c_q1"></div></div>
+<div class="q"><label for="q2">2. Creación de dinero. ¿Cada país usa moneda propia o dolarizada? ¿Cómo se crea dinero en cada uno: qué hace el banco central y qué hacen los bancos con las reservas? Relacionen con el multiplicador monetario visto en clase y comparen los tres casos.</label><textarea id="q2"></textarea><div class="wc" id="c_q2"></div></div>
+<div class="q"><label for="q3">3. Financiamiento de empresas. ¿Cómo consigue crédito una empresa en cada país: bancos, cooperativas, mercado de valores? Usen el dinero amplio como porcentaje del producto para comparar qué tan profundo es el sistema financiero de los tres.</label><textarea id="q3"></textarea><div class="wc" id="c_q3"></div></div>
+<div class="q"><label for="q4">4. Tasa de interés. Interpreten la tasa activa y la tasa real exacta de cada país. ¿En cuál es más caro y en cuál más barato endeudarse? ¿Qué significa para una empresa exportadora que financia capital de trabajo en ellos?</label><textarea id="q4"></textarea><div class="wc" id="c_q4"></div></div>
+<div class="q"><label for="q5">5. Conclusión para la empresa. Ordenen los tres países del más favorable al menos favorable para financiarse y operar, y justifiquen el orden con los datos de la tabla. Comparen también con las condiciones financieras que tendría la empresa en Ecuador.</label><textarea id="q5"></textarea><div class="wc" id="c_q5"></div></div>
 <div class="q"><label for="fu">Fuentes consultadas para el análisis (enlaces o nombres de las páginas)</label><textarea id="fu" style="min-height:64px"></textarea></div>
 <h3>Declaración de uso de inteligencia artificial</h3>
 <p class="note">El uso es opcional y se permite como apoyo para comprender conceptos y revisar la redacción. Los cálculos y el juicio crítico son del equipo. No ingresen datos personales ni confidenciales en plataformas públicas.</p>
@@ -161,7 +141,8 @@ a{color:var(--ac)}
 (function(){
 "use strict";
 var CURSO="Macroeconomía · Cuarto nivel · Negocios Internacionales · Universidad Indoamérica";
-var LS="practico1_dinero_sf_v1";
+var LS="practico1_dinero_sf_v2";
+var MINW=80;
 var DATA={"c":[{"k":"AFG","n":"Afganistán","i":[-0.662,4.384,4.976,0.626,2.302,5.602,5.133,13.712,-4.645,-6.601,null]},{"k":"ALB","n":"Albania","i":[1.896,1.275,1.987,2.028,1.411,1.621,2.041,6.725,4.758,2.216,2.146]},{"k":"DEU","n":"Alemania","i":[0.514,0.492,1.509,1.732,1.446,0.145,3.067,6.873,5.946,2.256,2.172]},{"k":"AGO","n":"Angola","i":[9.356,30.694,29.844,19.629,17.081,22.272,25.754,21.355,13.644,28.24,20.162]},{"k":"SAU","n":"Arabia Saudita","i":[1.184,2.917,-0.86,2.473,-2.037,3.187,3.13,2.544,2.474,1.501,2.036]},{"k":"DZA","n":"Argelia","i":[4.784,6.398,5.591,4.27,1.952,2.415,7.226,9.266,9.322,4.046,1.418]},{"k":"ARG","n":"Argentina","i":[null,null,null,34.277,53.548,42.015,48.409,72.431,133.489,219.884,null]},{"k":"ARM","n":"Armenia","i":[3.732,-1.404,0.97,2.52,1.443,1.211,7.185,8.641,1.98,0.27,3.307]},{"k":"AUS","n":"Australia","i":[1.508,1.277,1.949,1.911,1.611,0.847,2.864,6.594,5.597,3.167,2.874]},{"k":"AUT","n":"Austria","i":[0.897,0.892,2.081,1.998,1.531,1.382,2.767,8.547,7.814,2.938,3.527]},{"k":"AZE","n":"Azerbaiyán","i":[4.028,12.443,12.936,2.269,2.611,2.76,6.65,13.852,8.785,2.212,5.622]},{"k":"BHS","n":"Bahamas","i":[1.861,-0.346,1.518,2.266,2.491,0.039,2.905,5.605,3.053,0.409,1.109]},{"k":"BHR","n":"Bahrein","i":[1.849,2.787,1.387,2.088,1.006,-2.318,-0.606,3.626,0.075,0.92,-0.138]},{"k":"BGD","n":"Bangladesh","i":[6.194,5.514,5.702,5.544,5.592,5.691,5.546,7.697,9.884,10.466,8.769]},{"k":"BRB","n":"Barbados","i":[-1.113,1.282,4.66,3.106,1.677,null,null,null,3.187,1.446,0.847]},{"k":"BLR","n":"Belarús","i":[13.534,11.837,6.032,4.872,5.598,5.548,9.46,15.21,5.001,5.785,6.599]},{"k":"BLZ","n":"Belice","i":[-0.862,0.663,1.148,0.27,0.187,0.121,3.236,6.277,4.39,3.29,1.063]},{"k":"BEN","n":"Benin","i":[0.219,-0.793,0.043,0.919,0.733,3.023,1.734,1.351,2.739,1.161,1.102]},{"k":"BTN","n":"Bhután","i":[4.548,3.22,4.955,2.724,2.726,5.629,7.347,5.639,4.229,2.761,3.555]},{"k":"BOL","n":"Bolivia","i":[4.06,3.623,2.823,2.272,1.84,0.941,0.737,1.746,2.577,5.1,19.517]},{"k":"BIH","n":"Bosnia y Herzegovina","i":[-1.036,-1.584,0.81,1.417,0.563,-1.051,1.982,14.021,6.106,1.692,3.978]},{"k":"BWA","n":"Botswana","i":[3.062,2.815,3.308,3.238,2.773,1.89,7.241,11.666,5.068,2.818,2.66]},{"k":"BRA","n":"Brasil","i":[9.03,8.739,3.446,3.665,3.733,3.212,8.302,9.28,4.594,4.367,5.017]},{"k":"BRN","n":"Brunei Darussalam","i":[-0.415,-0.739,-0.171,0.151,-0.371,1.94,1.733,3.682,0.357,-0.389,-0.303]},{"k":"BGR","n":"Bulgaria","i":[-0.105,-0.799,2.062,2.815,3.104,1.672,3.298,15.325,9.443,2.447,4.581]},{"k":"BFA","n":"Burkina Faso","i":[0.725,0.441,1.483,1.956,-3.233,1.885,3.653,14.29,0.743,4.191,-0.586]},{"k":"BDI","n":"Burundi","i":[5.545,5.558,16.053,-2.815,-0.687,7.321,8.405,18.801,26.941,20.212,34.134]},{"k":"BEL","n":"Bélgica","i":[0.562,1.974,2.125,2.053,1.438,0.737,2.443,9.598,4.049,3.144,2.466]},{"k":"CPV","n":"Cabo Verde","i":[0.131,-1.408,0.784,1.257,1.107,0.606,1.862,7.931,3.724,1.048,2.343]},{"k":"KHM","n":"Camboya","i":[1.224,3.019,2.913,2.459,1.943,2.94,2.921,5.344,2.127,0.808,2.351]},{"k":"CMR","n":"Camerún","i":[2.676,0.874,0.64,1.069,2.453,2.438,2.272,6.248,7.383,4.533,3.404]},{"k":"CAN","n":"Canadá","i":[1.125,1.429,1.597,2.268,1.949,0.717,3.395,6.803,3.879,2.382,2.072]},{"k":"TCD","n":"Chad","i":[4.377,-0.792,-1.537,4.275,-0.972,4.464,-0.773,5.788,10.836,8.9,-3.912]},{"k":"CHL","n":"Chile","i":[4.349,3.786,2.183,2.435,2.558,3.045,4.525,11.644,7.582,4.298,4.213]},{"k":"CHN","n":"China","i":[1.437,2.0,1.593,2.075,2.899,2.419,0.981,1.974,0.235,0.218,0.06]},{"k":"CYP","n":"Chipre","i":[-2.097,-1.429,0.532,1.435,0.25,-0.638,2.446,8.395,3.541,1.8,0.127]},{"k":"COL","n":"Colombia","i":[4.99,7.513,4.314,3.241,3.523,2.527,3.495,10.177,11.736,6.609,5.142]},{"k":"COM","n":"Comoras","i":[-0.117,0.798,-0.237,2.152,3.582,0.787,-0.004,12.532,8.374,5.052,3.249]},{"k":"COG","n":"Congo, República del","i":[3.169,3.191,0.45,1.153,2.206,1.795,1.716,3.043,4.302,3.091,2.401]},{"k":"KOR","n":"Corea, República de","i":[0.706,0.972,1.944,1.476,0.383,0.537,2.498,5.09,3.597,2.322,2.123]},{"k":"CRI","n":"Costa Rica","i":[0.802,-0.017,1.626,2.221,2.096,0.725,1.726,8.275,0.525,-0.413,-0.074]},{"k":"HRV","n":"Croacia","i":[-0.464,-1.125,1.129,1.5,0.772,0.155,2.555,10.781,7.941,2.972,3.692]},{"k":"CIV","n":"Côte d'Ivoire","i":[1.251,0.723,0.686,0.401,0.791,2.413,4.159,5.234,4.37,3.451,0.125]},{"k":"DNK","n":"Dinamarca","i":[0.465,0.257,1.137,0.825,0.74,0.423,1.84,7.701,3.312,1.38,1.89]},{"k":"DJI","n":"Djibouti","i":[-0.522,2.403,0.577,0.139,3.318,1.779,1.181,5.172,1.449,2.112,-0.314]},{"k":"ECU","n":"Ecuador","i":[3.967,1.728,0.417,-0.224,0.266,-0.339,0.133,3.466,2.216,1.547,0.71]},{"k":"EGY","n":"Egipto, República Árabe de","i":[10.37,13.814,29.507,14.401,9.153,5.045,5.214,13.896,33.885,28.271,14.074]},{"k":"SLV","n":"El Salvador","i":[-0.731,0.604,1.012,1.09,0.075,-0.372,3.467,7.199,4.046,0.854,0.258]},{"k":"ARE","n":"Emiratos Árabes Unidos","i":[4.07,1.617,1.967,3.069,-1.931,-2.079,0.18,5.291,1.627,1.663,1.251]},{"k":"SVN","n":"Eslovenia","i":[-0.526,-0.051,1.427,1.737,1.634,-0.055,1.917,8.833,7.445,1.966,2.374]},{"k":"ESP","n":"España","i":[-0.5,-0.203,1.956,1.675,0.699,-0.323,3.093,8.39,3.532,2.774,2.673]},{"k":"USA","n":"Estados Unidos","i":[0.119,1.262,2.13,2.443,1.812,1.234,4.698,8.003,4.116,2.95,null]},{"k":"EST","n":"Estonia","i":[-0.49,0.149,3.415,3.433,2.288,-0.448,4.65,19.401,9.153,3.522,4.829]},{"k":"ETH","n":"Etiopía","i":[9.569,6.628,10.687,13.833,15.81,20.356,26.84,33.89,30.219,21.038,13.23]},{"k":"RUS","n":"Federación de Rusia","i":[15.534,7.042,3.683,2.878,4.472,3.382,6.694,13.744,5.866,8.435,8.72]},{"k":"FJI","n":"Fiji","i":[1.375,3.863,3.348,4.081,1.794,-1.7,1.535,6.079,2.975,3.891,-1.383]},{"k":"PHL","n":"Filipinas","i":[0.674,1.254,2.853,5.309,2.392,2.393,3.927,5.821,5.978,3.213,1.659]},{"k":"FIN","n":"Finlandia","i":[-0.219,0.365,0.734,1.099,1.026,0.29,2.202,7.114,6.251,1.576,0.333]},{"k":"FRA","n":"Francia","i":[0.04,0.184,1.029,1.852,1.107,0.478,1.641,5.223,4.88,1.997,0.944]},{"k":"GAB","n":"Gabón","i":[-0.339,2.107,2.652,4.749,2.465,1.353,1.087,4.231,3.629,1.173,1.768]},{"k":"GMB","n":"Gambia","i":[6.808,7.229,8.034,6.521,7.116,5.931,7.37,11.513,16.974,11.561,null]},{"k":"GEO","n":"Georgia","i":[4.004,2.135,6.035,2.615,4.853,5.202,9.567,11.898,2.488,1.11,3.869]},{"k":"GHA","n":"Ghana","i":[17.15,17.455,12.372,7.809,7.144,9.887,9.971,31.256,38.107,22.848,14.205]},{"k":"GRC","n":"Grecia","i":[-1.726,-0.838,1.121,0.625,0.255,-1.247,1.224,9.645,3.465,2.742,2.482]},{"k":"GTM","n":"Guatemala","i":[2.389,4.448,4.425,3.752,3.7,3.214,4.261,6.885,6.207,2.87,1.488]},{"k":"GIN","n":"Guinea","i":[11.78,8.173,8.914,9.828,9.47,10.602,12.597,10.493,7.805,8.123,3.571]},{"k":"GNQ","n":"Guinea Ecuatorial","i":[1.677,1.412,0.744,1.06,1.53,4.767,-0.097,4.787,2.859,2.921,null]},{"k":"GNB","n":"Guinea-Bissau","i":[1.477,1.503,1.691,0.381,0.247,1.14,2.242,9.391,7.102,3.766,0.875]},{"k":"GUY","n":"Guyana","i":[-0.865,0.826,1.946,1.251,2.112,0.722,4.506,6.933,2.822,2.904,3.33]},{"k":"HTI","n":"Haití","i":[6.732,11.503,10.68,12.481,18.704,22.796,16.842,33.984,36.814,26.949,28.643]},{"k":"HND","n":"Honduras","i":[3.158,2.725,3.934,4.347,4.366,3.468,4.481,9.09,6.663,4.606,4.597]},{"k":"HKG","n":"Hong Kong, Región Administrativa Especial","i":[2.991,2.409,1.494,2.406,2.883,0.251,1.569,1.881,2.097,1.73,1.436]},{"k":"HUN","n":"Hungría","i":[-0.062,0.389,2.347,2.851,3.339,3.327,5.111,14.608,17.125,3.704,4.412]},{"k":"IND","n":"India","i":[4.907,4.948,3.328,3.939,3.73,6.623,5.131,6.699,5.649,4.953,2.399]},{"k":"IDN","n":"Indonesia","i":[6.363,3.526,3.809,3.198,3.031,1.92,1.56,4.209,3.669,2.182,1.913]},{"k":"IRQ","n":"Iraq","i":[1.393,0.557,0.184,0.367,-0.199,0.574,6.042,4.995,4.358,2.612,0.303]},{"k":"IRL","n":"Irlanda","i":[-0.331,0.02,0.362,0.471,0.938,-0.326,2.34,7.829,6.299,2.113,2.21]},{"k":"IRN","n":"Irán, República Islámica del","i":[12.485,7.245,8.045,18.014,39.907,30.594,43.389,43.488,44.579,32.456,42.171]},{"k":"ISL","n":"Islandia","i":[1.633,1.697,1.76,2.683,3.014,2.848,4.444,8.309,8.736,5.857,4.091]},{"k":"SLB","n":"Islas Salomón","i":[-0.574,0.512,0.489,3.461,1.635,2.964,-0.115,5.518,5.886,4.322,3.365]},{"k":"ISR","n":"Israel","i":[-0.617,-0.535,0.25,0.805,0.818,-0.575,1.48,4.412,4.225,3.075,3.041]},{"k":"ITA","n":"Italia","i":[0.039,-0.094,1.227,1.137,0.611,-0.138,1.874,8.201,5.622,0.982,1.532]},{"k":"JAM","n":"Jamaica","i":[3.692,2.351,4.378,3.737,3.905,5.227,5.863,10.35,6.474,5.412,4.005]},{"k":"JPN","n":"Japón","i":[0.795,-0.127,0.484,0.989,0.469,-0.025,-0.233,2.498,3.268,2.739,3.173]},{"k":"JOR","n":"Jordania","i":[-0.877,-0.778,3.324,4.462,0.762,0.333,1.346,4.229,2.085,1.557,1.766]},{"k":"KAZ","n":"Kazajstán","i":[6.678,14.361,7.443,6.164,5.334,6.804,7.96,14.995,14.522,8.676,11.379]},{"k":"KEN","n":"Kenya","i":[6.582,6.297,8.006,4.69,5.24,5.405,6.108,7.66,7.671,4.49,4.069]},{"k":"KGZ","n":"Kirguistán","i":[6.503,0.389,3.175,1.543,1.134,6.325,11.905,13.923,10.753,4.998,8.215]},{"k":"KWT","n":"Kuwait","i":[3.272,3.198,2.172,0.543,1.092,2.102,3.424,3.981,3.642,2.899,2.362]},{"k":"LSO","n":"Lesotho","i":[3.218,6.597,4.448,4.752,5.187,4.978,6.048,8.272,6.342,6.105,4.27]},{"k":"LVA","n":"Letonia","i":[0.174,0.141,2.93,2.534,2.811,0.219,3.276,17.31,8.938,1.266,3.746]},{"k":"LBR","n":"Liberia","i":[7.749,8.834,12.42,23.564,26.966,16.956,7.816,7.593,10.094,8.215,8.316]},{"k":"LBY","n":"Libia","i":[10.402,25.854,25.804,13.17,-2.162,1.447,2.868,4.51,2.373,2.126,1.842]},{"k":"LTU","n":"Lituania","i":[-0.884,0.906,3.723,2.698,2.335,1.2,4.684,19.705,9.117,0.716,3.791]},{"k":"LUX","n":"Luxemburgo","i":[0.475,0.291,1.731,1.528,1.743,0.82,2.527,6.336,3.741,2.051,2.257]},{"k":"LBN","n":"Líbano","i":[-3.749,-0.783,4.321,6.077,3.005,84.864,154.756,171.205,221.342,45.243,14.598]},{"k":"MKD","n":"Macedonia del Norte","i":[-0.3,-0.239,1.352,1.458,0.766,1.2,3.231,14.205,9.362,3.49,4.072]},{"k":"MDG","n":"Madagascar","i":[7.404,6.045,8.59,8.598,5.625,4.195,5.811,8.161,9.874,7.613,8.051]},{"k":"MYS","n":"Malasia","i":[2.104,2.091,3.871,0.885,0.663,-1.139,2.477,3.379,2.489,1.834,1.381]},{"k":"MWI","n":"Malawi","i":[21.867,21.711,11.543,12.42,9.371,8.626,9.33,20.954,28.79,32.18,28.37]},{"k":"MDV","n":"Maldivas","i":[0.953,0.503,2.817,-0.133,0.22,-1.37,0.543,2.331,2.904,1.411,4.006]},{"k":"MLT","n":"Malta","i":[1.101,0.643,1.364,1.158,1.642,0.639,1.498,6.154,5.094,1.651,2.364]},{"k":"MLI","n":"Malí","i":[1.451,-1.8,1.76,0.3,-1.658,0.438,3.926,9.621,2.059,3.206,3.278]},{"k":"MAR","n":"Marruecos","i":[1.558,1.635,0.755,1.804,0.303,0.706,1.402,6.657,6.091,0.985,0.702]},{"k":"MUS","n":"Mauricio","i":[1.287,0.978,3.667,3.216,0.406,2.581,4.029,10.774,7.053,3.605,3.674]},{"k":"MRT","n":"Mauritania","i":[3.255,1.472,2.254,3.067,2.3,2.386,3.565,9.525,4.953,2.492,1.548]},{"k":"MNG","n":"Mongolia","i":[5.736,0.733,4.301,6.824,7.301,3.724,7.359,15.151,10.348,6.198,8.605]},{"k":"MNE","n":"Montenegro","i":[1.549,-0.271,2.38,2.611,0.362,-0.256,2.411,13.04,8.585,3.337,3.899]},{"k":"MOZ","n":"Mozambique","i":[3.551,17.418,15.113,3.911,2.803,3.484,6.408,10.279,7.127,4.079,4.368]},{"k":"MEX","n":"México","i":[2.721,2.822,6.041,4.899,3.636,3.397,5.689,7.896,5.528,4.722,3.81]},{"k":"NAM","n":"Namibia","i":[3.394,6.729,6.146,4.292,3.722,2.209,3.617,6.081,5.88,4.239,3.511]},{"k":"NPL","n":"Nepal","i":[7.869,8.79,2.777,4.407,5.566,5.056,4.127,7.67,7.116,4.685,2.653]},{"k":"NIC","n":"Nicaragua","i":[3.997,3.523,3.851,4.947,5.376,3.682,4.928,10.467,8.388,4.625,2.081]},{"k":"NGA","n":"Nigeria","i":[9.009,15.697,16.502,12.095,11.396,13.246,16.953,18.847,24.66,33.242,23.01]},{"k":"NOR","n":"Noruega","i":[2.157,3.546,1.906,2.741,2.17,1.295,3.468,5.774,5.496,3.181,3.04]},{"k":"NZL","n":"Nueva Zelandia","i":[0.293,0.646,1.851,1.598,1.62,1.715,3.941,7.172,5.733,2.923,2.84]},{"k":"NER","n":"Níger","i":[-0.576,1.654,2.796,2.968,-2.49,2.898,3.838,4.226,3.701,9.072,-4.455]},{"k":"OMN","n":"Omán","i":[0.065,1.109,1.589,0.889,0.491,-0.406,1.682,2.506,0.951,0.594,0.968]},{"k":"PAK","n":"Pakistán","i":[2.529,3.765,4.085,5.078,10.578,9.74,9.496,19.874,30.768,12.633,3.546]},{"k":"PAN","n":"Panamá","i":[0.136,0.74,0.876,0.762,-0.355,-1.55,1.631,2.857,1.489,0.692,-0.188]},{"k":"PNG","n":"Papua Nueva Guinea","i":[5.996,6.674,5.422,4.374,3.929,4.872,4.484,5.253,2.299,0.602,4.421]},{"k":"PRY","n":"Paraguay","i":[3.129,4.087,3.602,3.976,2.757,1.768,4.788,9.766,4.632,3.835,4.038]},{"k":"NLD","n":"Países Bajos","i":[0.601,0.319,1.38,1.704,2.634,1.268,2.681,9.998,3.842,3.346,3.204]},{"k":"PER","n":"Perú","i":[3.398,3.557,2.995,1.509,2.252,2.002,4.272,8.334,6.456,2.008,1.531]},{"k":"POL","n":"Polonia","i":[-0.874,-0.665,2.076,1.813,2.227,3.374,5.055,14.429,11.529,3.791,3.814]},{"k":"PRT","n":"Portugal","i":[0.488,0.607,1.369,0.994,0.338,-0.012,1.266,7.833,4.311,2.416,2.336]},{"k":"QAT","n":"Qatar","i":[1.814,2.677,0.395,0.256,-0.667,-2.54,2.304,4.995,3.028,1.267,null]},{"k":"MAC","n":"Región Administrativa Especial de Macao, China","i":[4.561,2.369,1.228,3.004,2.752,0.811,0.026,1.045,0.476,0.672,0.333]},{"k":"GBR","n":"Reino Unido","i":[0.368,1.008,2.558,2.293,1.738,0.989,2.518,7.922,6.794,3.272,3.883]},{"k":"CAF","n":"República Centroafricana","i":[1.403,4.945,4.181,1.612,2.685,1.71,4.259,5.583,2.979,1.477,1.002]},{"k":"CZE","n":"República Checa","i":[0.309,0.684,2.451,2.149,2.848,3.161,3.84,15.1,10.661,2.435,2.46]},{"k":"LAO","n":"República Democrática Popular Lao","i":[1.277,1.597,0.825,2.04,3.323,5.104,3.756,22.956,31.23,23.131,7.742]},{"k":"DOM","n":"República Dominicana","i":[0.837,1.614,3.28,3.564,1.811,3.781,8.243,8.811,4.786,3.302,3.873]},{"k":"SVK","n":"República Eslovaca","i":[-0.325,-0.52,1.312,2.514,2.665,1.937,3.15,12.774,10.532,2.758,4.0]},{"k":"MDA","n":"República de Moldova","i":[9.676,6.359,6.57,3.045,4.838,3.766,5.106,28.737,13.417,4.678,7.759]},{"k":"PSE","n":"Ribera Occidental y Gaza","i":[1.432,-0.219,0.213,-0.195,1.58,-0.735,1.237,3.741,5.871,53.669,9.808]},{"k":"ROU","n":"Rumania","i":[-0.594,-1.545,1.339,4.625,3.828,2.631,5.052,13.795,10.397,5.721,7.189]},{"k":"RWA","n":"Rwanda","i":[2.529,7.174,8.28,-0.311,3.348,9.85,-0.391,17.689,19.79,1.77,5.913]},{"k":"WSM","n":"Samoa","i":[0.724,1.305,1.75,4.197,0.982,-1.569,3.133,10.962,7.922,2.172,2.212]},{"k":"VCT","n":"San Vicente y las Granadinas","i":[-1.734,-0.15,2.153,2.324,0.913,-0.628,1.573,5.66,4.565,3.628,0.815]},{"k":"LCA","n":"Santa Lucía","i":[-0.984,-3.078,0.104,1.936,0.539,-1.756,2.411,9.653,3.819,-0.674,2.027]},{"k":"STP","n":"Santo Tomé y Príncipe","i":[5.246,5.431,5.69,7.869,7.72,9.819,8.138,18.006,21.259,14.352,11.047]},{"k":"SEN","n":"Senegal","i":[0.135,0.837,1.318,0.461,1.76,2.543,2.18,9.697,5.939,0.805,1.459]},{"k":"SRB","n":"Serbia","i":[1.392,1.122,3.131,1.96,1.849,1.576,4.085,11.982,12.372,4.671,3.89]},{"k":"SLE","n":"Sierra Leona","i":[6.689,10.886,18.222,16.03,14.805,13.447,11.874,27.208,47.643,28.634,7.488]},{"k":"SGP","n":"Singapur","i":[-0.522,-0.53,0.577,0.439,0.568,-0.172,2.316,6.131,4.834,2.39,0.903]},{"k":"LKA","n":"Sri Lanka","i":[3.768,3.959,7.704,2.135,3.528,6.154,7.015,49.721,16.541,-0.429,-4.764]},{"k":"ZAF","n":"Sudáfrica","i":[4.519,6.603,5.186,4.51,4.103,3.232,4.619,7.04,6.075,4.361,3.206]},{"k":"SDN","n":"Sudán","i":[16.91,17.75,32.352,63.293,50.994,163.258,359.093,138.808,null,null,null]},{"k":"SWE","n":"Suecia","i":[-0.046,0.982,1.799,1.95,1.784,0.498,2.164,8.369,8.547,2.837,0.679]},{"k":"CHE","n":"Suiza","i":[-1.144,-0.435,0.534,0.936,0.363,-0.726,0.582,2.835,2.135,1.062,0.154]},{"k":"SUR","n":"Suriname","i":[6.894,55.412,21.997,null,null,34.89,59.12,52.446,51.587,16.23,9.205]},{"k":"THA","n":"Tailandia","i":[-0.898,0.186,0.664,1.067,0.706,-0.846,1.231,6.076,1.229,0.398,-0.134]},{"k":"TZA","n":"Tanzanía","i":[5.588,5.175,5.319,3.494,3.464,3.29,3.691,4.35,3.799,3.057,3.327]},{"k":"TJK","n":"Tayikistán","i":[5.715,6.005,7.307,3.841,7.769,8.582,8.971,6.605,3.585,3.484,3.389]},{"k":"TLS","n":"Timor-Leste","i":[0.553,-1.339,0.557,2.636,0.959,0.495,3.698,7.005,8.42,2.063,0.428]},{"k":"TGO","n":"Togo","i":[2.585,1.285,-0.982,0.928,0.675,1.699,4.186,7.968,5.489,2.863,0.433]},{"k":"TON","n":"Tonga","i":[-1.054,2.578,7.517,5.032,1.18,-0.35,5.641,10.971,6.351,3.182,5.593]},{"k":"TTO","n":"Trinidad y Tobago","i":[4.661,3.071,1.88,1.019,1.001,0.599,2.059,5.828,4.629,0.527,0.994]},{"k":"TUR","n":"Turquía","i":[7.671,7.775,11.144,16.332,15.177,12.279,19.596,72.309,53.859,58.506,34.881]},{"k":"TUN","n":"Túnez","i":[4.437,3.629,5.309,7.308,6.72,5.634,5.706,8.306,9.329,7.207,5.151]},{"k":"UKR","n":"Ucrania","i":[48.7,13.913,14.438,10.952,7.887,2.732,9.363,20.184,12.849,6.502,12.73]},{"k":"UGA","n":"Uganda","i":[5.59,5.706,5.21,2.616,2.868,3.313,2.205,7.196,5.351,3.323,3.581]},{"k":"URY","n":"Uruguay","i":[8.666,9.639,6.218,7.607,7.882,9.756,7.748,9.104,5.869,4.849,4.65]},{"k":"UZB","n":"Uzbekistán","i":[8.752,8.131,13.876,17.524,14.526,12.868,10.849,11.447,9.957,9.628,8.796]},{"k":"VUT","n":"Vanuatu","i":[2.483,0.842,3.085,2.331,2.763,5.329,2.343,6.679,11.183,1.143,0.656]},{"k":"VNM","n":"Viet Nam","i":[0.631,2.668,3.52,3.54,2.796,3.221,1.835,3.157,3.253,3.621,3.31]},{"k":"ZMB","n":"Zambia","i":[10.111,17.87,6.577,7.495,9.15,15.733,22.021,10.993,10.885,14.986,13.91]},{"k":"ZWE","n":"Zimbabwe","i":[-2.431,-1.544,0.894,10.619,255.305,557.202,98.546,104.705,null,null,null]}],"y":[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"src":"Banco Mundial, Indicadores del desarrollo mundial (inflación, índice de precios al consumidor, variación anual). Actualizado el 11/11/2026."};
 var INFO={
  tasa:"<b>Tasa de interés activa</b> = lo que cobran los bancos por los préstamos, en % anual. Es el costo nominal del crédito para una empresa.",
@@ -170,18 +151,37 @@ var INFO={
  real:"<b>Tasa real exacta</b> = (1 + tasa nominal) ÷ (1 + inflación) − 1. Ejemplo: 9 % y 3 % dan 1,09 ÷ 1,03 − 1 = 5,83 %.",
  aprox:"<b>Tasa real aproximada</b> = tasa nominal − inflación. Es una aproximación y se aleja de la exacta cuando la inflación es alta."
 };
-var NS={datos:{nombre:"",equipo:"",m:["","","","",""]},pais:"",t:{v:"",y:"",s:""},b:{v:"",y:"",s:""},i:{v:"",s:""},q:{q1:"",q2:"",q3:"",q4:"",q5:"",fu:"",iaq:"",ia1:"",ia2:"",ia3:"",ia4:""},tab:0,auto:{}};
+function mkC(){return {pais:"",t:{v:"",y:"",s:""},b:{v:"",y:"",s:""},i:{v:"",s:""}};}
+var NS={datos:{nombre:"",equipo:"",m:["","","","",""]},C:[mkC(),mkC(),mkC()],q:{q1:"",q2:"",q3:"",q4:"",q5:"",fu:"",iaq:"",ia1:"",ia2:"",ia3:"",ia4:""},tab:0};
 var S=JSON.parse(JSON.stringify(NS));
+var QS=["q1","q2","q3","q4","q5"];
 function $(i){return document.getElementById(i);}
-function load(){try{var v=localStorage.getItem(LS);if(v){var o=JSON.parse(v);if(o&&o.datos){S=Object.assign(JSON.parse(JSON.stringify(NS)),o);}}}catch(e){}}
+function load(){try{var v=localStorage.getItem(LS);if(v){var o=JSON.parse(v);if(o&&o.datos&&o.C&&o.C.length===3){S=Object.assign(JSON.parse(JSON.stringify(NS)),o);}}}catch(e){}}
 function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function f(x,d){if(d===undefined)d=0;var s=Number(x).toFixed(d),neg=s[0]==="-"?"-":"",p=s.replace("-","").split("."),i=p[0].replace(/\B(?=(\d{3})+(?!\d))/g," ");var r=neg+i+(p[1]?","+p[1]:"");return r.replace(/^-(0(,0+)?)$/,"$1");}
 function parseNum(s){s=String(s).trim().replace(/\s/g,"").replace(",",".");if(s===""||isNaN(Number(s)))return null;return Number(s);}
+function wc(s){s=String(s||"").trim();return s?s.split(/\s+/).length:0;}
 function toast(m){var t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(function(){t.hidden=true;},2800);}
 function today(){return new Date().toLocaleDateString("es-EC",{day:"numeric",month:"long",year:"numeric"});}
-function ctry(){return DATA.c.filter(function(c){return c.k===S.pais;})[0]||null;}
+function ctry(k){var p=S.C[k].pais;return DATA.c.filter(function(c){return c.k===p;})[0]||null;}
 function infOf(c,y){if(!c)return null;var ix=DATA.y.indexOf(parseInt(y,10));if(ix<0)return null;var v=c.i[ix];return (v===null||v===undefined)?null:v;}
+function realEx(k){var t=parseNum(S.C[k].t.v),i=parseNum(S.C[k].i.v);return (t===null||i===null)?null:((1+t/100)/(1+i/100)-1)*100;}
+
+/* ---------- tarjetas de países ---------- */
+function cardHtml(k){var n=k+1;
+ return "<div class='card'><h2>País de destino "+n+"</h2>"
+ +"<label for='p"+k+"'>País o mercado de destino "+n+" de su empresa exportadora</label><select id='p"+k+"'></select><p class='note' id='pN"+k+"'></p>"
+ +"<div class='row' style='margin:8px 0'><button id='bus"+k+"'>Buscar datos en el Banco Mundial</button><span id='busM"+k+"' aria-live='polite' class='note'></span></div>"
+ +"<div class='grid'><div><label for='tv"+k+"'>Tasa de interés activa (% anual)<button type='button' class='ib' data-info='tasa' aria-expanded='false' aria-label='Ver la fórmula'>i</button></label><input id='tv"+k+"' inputmode='decimal' autocomplete='off'></div>"
+ +"<div><label for='ty"+k+"'>Año o mes de la tasa</label><input id='ty"+k+"' inputmode='numeric' autocomplete='off' placeholder='Ej.: 2023'></div>"
+ +"<div style='grid-column:1/-1'><label for='ts"+k+"'>Fuente de la tasa</label><input id='ts"+k+"' autocomplete='off' placeholder='Institución, indicador y fecha de consulta'></div></div>"
+ +"<div class='grid' style='margin-top:10px'><div><label for='bv"+k+"'>Dinero en sentido amplio (% del producto interno bruto)<button type='button' class='ib' data-info='bm' aria-expanded='false' aria-label='Ver la fórmula'>i</button></label><input id='bv"+k+"' inputmode='decimal' autocomplete='off'></div>"
+ +"<div><label for='by"+k+"'>Año del dato</label><input id='by"+k+"' inputmode='numeric' autocomplete='off'></div>"
+ +"<div style='grid-column:1/-1'><label for='bs"+k+"'>Fuente del dinero amplio</label><input id='bs"+k+"' autocomplete='off' placeholder='Institución, indicador y fecha de consulta'></div></div>"
+ +"<div class='grid' style='margin-top:10px'><div><label for='iv"+k+"'>Inflación del mismo año (% anual)<button type='button' class='ib' data-info='inf' aria-expanded='false' aria-label='Ver la fórmula'>i</button></label><input id='iv"+k+"' inputmode='decimal' autocomplete='off'></div>"
+ +"<div style='grid-column:span 2'><label for='is"+k+"'>Fuente de la inflación</label><input id='is"+k+"' autocomplete='off'></div></div>"
+ +"<div class='warnb' id='warn"+k+"' hidden></div><div class='res' id='real"+k+"' aria-live='polite' style='margin-top:10px'></div></div>";}
 
 /* ---------- búsqueda en el Banco Mundial ---------- */
 function wb(ind,iso){
@@ -189,75 +189,97 @@ function wb(ind,iso){
  return fetch(u).then(function(r){if(!r.ok)throw new Error("http");return r.json();}).then(function(j){
   var arr=(j&&j[1])||[];arr=arr.filter(function(o){return o.value!==null&&o.value!==undefined;}).sort(function(a,b){return parseInt(b.date,10)-parseInt(a.date,10);});
   return arr.length?{v:arr[0].value,y:arr[0].date}:null;});}
-function buscar(){
- var c=ctry();if(!c){toast("Elijan primero el país");return;}
- var m=$("busM");m.textContent="Buscando…";$("buscar").disabled=true;
- var fecha=today();
+function buscar(k){
+ var c=ctry(k);if(!c){toast("Elijan primero el país "+(k+1));return;}
+ var m=$("busM"+k);m.textContent="Buscando…";$("bus"+k).disabled=true;
+ var fecha=today(),C=S.C[k];
  Promise.all([wb("FR.INR.LEND",c.k).catch(function(){return "err";}),wb("FM.LBL.BMNY.GD.ZS",c.k).catch(function(){return "err";})]).then(function(r){
   var msgs=[],net=(r[0]==="err"&&r[1]==="err");
   if(net){m.textContent="No se pudo conectar con el Banco Mundial. Escriban los datos a mano con su fuente.";}
   else{
-   if(r[0]&&r[0]!=="err"){S.t={v:String(Math.round(r[0].v*100)/100).replace(".",","),y:r[0].y,s:"Banco Mundial, Indicadores del desarrollo mundial, tasa de interés de préstamos (FR.INR.LEND). Consulta: "+fecha+"."};}else msgs.push("tasa activa");
-   if(r[1]&&r[1]!=="err"){S.b={v:String(Math.round(r[1].v*100)/100).replace(".",","),y:r[1].y,s:"Banco Mundial, Indicadores del desarrollo mundial, dinero en sentido amplio, % del producto (FM.LBL.BMNY.GD.ZS). Consulta: "+fecha+"."};}else msgs.push("dinero amplio");
+   if(r[0]&&r[0]!=="err"){C.t={v:String(Math.round(r[0].v*100)/100).replace(".",","),y:r[0].y,s:"Banco Mundial, Indicadores del desarrollo mundial, tasa de interés de préstamos (FR.INR.LEND). Consulta: "+fecha+"."};}else msgs.push("tasa activa");
+   if(r[1]&&r[1]!=="err"){C.b={v:String(Math.round(r[1].v*100)/100).replace(".",","),y:r[1].y,s:"Banco Mundial, Indicadores del desarrollo mundial, dinero en sentido amplio, % del producto (FM.LBL.BMNY.GD.ZS). Consulta: "+fecha+"."};}else msgs.push("dinero amplio");
    m.textContent=msgs.length?"No hay dato publicado para: "+msgs.join(" y ")+". Escríbanlo a mano con su fuente.":"Datos cargados. Revísenlos.";}
-  syncInf();save();render();$("buscar").disabled=false;}).catch(function(){m.textContent="No se pudo completar la búsqueda. Escriban los datos a mano.";$("buscar").disabled=false;});}
-function syncInf(){var c=ctry(),y=S.t.y;var v=infOf(c,y);if(v!==null){S.i={v:String(Math.round(v*100)/100).replace(".",","),s:DATA.src};}}
+  syncInf(k);save();render();$("bus"+k).disabled=false;}).catch(function(){m.textContent="No se pudo completar la búsqueda. Escriban los datos a mano.";$("bus"+k).disabled=false;});}
+function syncInf(k){var C=S.C[k],v=infOf(ctry(k),C.t.y);if(v!==null){C.i={v:String(Math.round(v*100)/100).replace(".",","),s:DATA.src};}}
 
 /* ---------- pantalla de datos ---------- */
 function render(){
- var c=ctry();
- $("paisN").innerHTML=c&&c.k==="ECU"?"Ecuador: el Banco Mundial no publica tasa activa. Usen la tasa activa referencial del Banco Central del Ecuador y anoten el mes y la fuente.":(c?"País elegido: <b>"+esc(c.n)+"</b>.":"Elijan un país de la lista.");
- [["tv",S.t.v],["ty",S.t.y],["ts",S.t.s],["bv",S.b.v],["by",S.b.y],["bs",S.b.s],["iv",S.i.v],["is",S.i.s]].forEach(function(p){if(document.activeElement!==$(p[0]))$(p[0]).value=p[1]||"";});
- var w=$("warn"),msg=[];
- var t=parseNum(S.t.v),inf=parseNum(S.i.v);
- if(S.t.y&&S.b.y&&String(S.t.y).slice(0,4)!==String(S.b.y).slice(0,4))msg.push("Los años de la tasa y del dinero amplio no coinciden. Eso puede estar bien, pero explíquenlo en el análisis.");
- if(c&&S.t.y&&infOf(c,S.t.y)===null&&!S.i.v)msg.push("No hay inflación cargada para ese año. Búsquenla en el banco central o en el instituto de estadística y anoten la fuente.");
- w.hidden=!msg.length;w.innerHTML=msg.map(esc).join("<br>");
- var R=$("real");
- if(t===null||inf===null){R.innerHTML="Registren la tasa activa y la inflación para ver el cálculo.";}
- else{var ex=((1+t/100)/(1+inf/100)-1)*100,ap=t-inf;
-  R.innerHTML="<p>Tasa real aproximada<button type='button' class='ib' data-info='aprox' aria-expanded='false' aria-label='Ver la fórmula'>i</button>: <span class='fx'>"+f(t,2)+" − "+f(inf,2)+" = "+f(ap,2)+" %</span></p>"
-  +"<p>Tasa real exacta<button type='button' class='ib' data-info='real' aria-expanded='false' aria-label='Ver la fórmula'>i</button>: <span class='fx'>(1 + "+f(t/100,4)+") / (1 + "+f(inf/100,4)+") − 1 = "+f(ex,2)+" %</span></p>"
-  +"<p>"+(ex>0?"<span class='ok'>La tasa real es positiva</span>: el crédito cuesta más que la inflación y el prestamista gana poder de compra.":"<span class='bad'>La tasa real es negativa o nula</span>: la inflación supera a la tasa y la deuda se abarata en términos reales.")+"</p>";}
-}
+ for(var k=0;k<3;k++){(function(k){
+  var C=S.C[k],c=ctry(k);
+  $("pN"+k).innerHTML=c&&c.k==="ECU"?"Ecuador: el Banco Mundial no publica tasa activa. Usen la tasa activa referencial del Banco Central del Ecuador y anoten el mes y la fuente.":(c?"País elegido: <b>"+esc(c.n)+"</b>.":"Elijan un país de la lista.");
+  [["tv",C.t.v],["ty",C.t.y],["ts",C.t.s],["bv",C.b.v],["by",C.b.y],["bs",C.b.s],["iv",C.i.v],["is",C.i.s]].forEach(function(p){var e=$(p[0]+k);if(document.activeElement!==e)e.value=p[1]||"";});
+  var msg=[];
+  if(C.t.y&&C.b.y&&String(C.t.y).slice(0,4)!==String(C.b.y).slice(0,4))msg.push("Los años de la tasa y del dinero amplio no coinciden. Eso puede estar bien, pero explíquenlo en el análisis.");
+  if(c&&C.t.y&&infOf(c,C.t.y)===null&&!C.i.v)msg.push("No hay inflación cargada para ese año. Búsquenla en el banco central o en el instituto de estadística y anoten la fuente.");
+  for(var j=0;j<3;j++){if(j!==k&&C.pais&&S.C[j].pais===C.pais){msg.push("Este país está repetido: los tres países de destino deben ser distintos.");break;}}
+  var w=$("warn"+k);w.hidden=!msg.length;w.innerHTML=msg.map(esc).join("<br>");
+  var t=parseNum(C.t.v),inf=parseNum(C.i.v),R=$("real"+k);
+  if(t===null||inf===null){R.innerHTML="Registren la tasa activa y la inflación para ver la tasa real.";}
+  else{var ex=realEx(k),ap=t-inf;
+   R.innerHTML="<p>Tasa real aproximada<button type='button' class='ib' data-info='aprox' aria-expanded='false' aria-label='Ver la fórmula'>i</button>: <span class='fx'>"+f(t,2)+" − "+f(inf,2)+" = "+f(ap,2)+" %</span></p>"
+   +"<p>Tasa real exacta<button type='button' class='ib' data-info='real' aria-expanded='false' aria-label='Ver la fórmula'>i</button>: <span class='fx'>(1 + "+f(t/100,4)+") / (1 + "+f(inf/100,4)+") − 1 = "+f(ex,2)+" %</span></p>"
+   +"<p>"+(ex>0?"<span class='ok'>La tasa real es positiva</span>: el crédito cuesta más que la inflación y el prestamista gana poder de compra.":"<span class='bad'>La tasa real es negativa o nula</span>: la inflación supera a la tasa y la deuda se abarata en términos reales.")+"</p>";}
+ })(k);}
+ $("cmp").innerHTML=cmpHtml();}
+function cell(C,key){var o=C[key];return o.v?o.v+" %"+(o.y?" ("+esc(o.y)+")":""):"-";}
+function cmpHtml(){
+ var h="<div class='tw'><table><tr><th>Dato</th>";
+ for(var k=0;k<3;k++){var c=ctry(k);h+="<th>"+(c?esc(c.n):"País "+(k+1))+"</th>";}
+ h+="</tr>";
+ var rows=[["Tasa de interés activa",function(C){return cell(C,"t");}],["Dinero amplio, % del producto",function(C){return cell(C,"b");}],["Inflación",function(C){return C.i.v?C.i.v+" %":"-";}],["Tasa real exacta",function(C,k){var e=realEx(k);return e===null?"-":"<b>"+f(e,2)+" %</b>";}]];
+ rows.forEach(function(r){h+="<tr><td>"+r[0]+"</td>";for(var k=0;k<3;k++)h+="<td>"+r[1](S.C[k],k)+"</td>";h+="</tr>";});
+ return h+"</table></div><p class='note'>Esta tabla se llena sola con los datos de las tarjetas y es la base de su análisis comparativo.</p>";}
+
+/* ---------- análisis ---------- */
+function updWc(k){var n=wc(S.q[k]),e=$("c_"+k);if(!e)return;e.innerHTML=(n>=MINW?"<span class='ok'>":"<span class='bad'>")+n+" / "+MINW+" palabras</span>"+(n>=MINW?"":" · faltan "+(MINW-n));}
 function ints(){return S.datos.m.map(function(x){return x.trim();}).filter(Boolean);}
-function missing(){
- var m=[];
- if(!S.datos.equipo.trim())m.push("Nombre del equipo");
- if(ints().length<2)m.push("Al menos dos integrantes");
- if(!S.datos.nombre.trim())m.push("Quién descarga");
- if(!S.pais)m.push("País elegido");
- if(parseNum(S.t.v)===null||!S.t.y||!S.t.s.trim())m.push("Tasa de interés activa con año y fuente");
- if(parseNum(S.b.v)===null||!S.b.y||!S.b.s.trim())m.push("Dinero amplio con año y fuente");
- if(parseNum(S.i.v)===null||!S.i.s.trim())m.push("Inflación con fuente");
- ["q1","q2","q3","q4","q5"].forEach(function(k,i){if((S.q[k]||"").trim().length<120)m.push("Respuesta "+(i+1)+" (al menos tres frases)");});
- if((S.q.fu||"").trim().length<10)m.push("Fuentes consultadas");
- if(!S.q.iaq)m.push("Declaración de uso de inteligencia artificial (sí o no)");
- else if(S.q.iaq==="si"){["ia1","ia2","ia3","ia4"].forEach(function(k){if((S.q[k]||"").trim().length<5)m.push("Declaración de inteligencia artificial: completar los cuatro campos");});}
+function dataMissing(k){var C=S.C[k],m=[],n=k+1;
+ if(!C.pais)return ["País "+n+": elegirlo"];
+ if(parseNum(C.t.v)===null||!C.t.y||!C.t.s.trim())m.push("País "+n+": tasa activa con año y fuente");
+ if(parseNum(C.b.v)===null||!C.b.y||!C.b.s.trim())m.push("País "+n+": dinero amplio con año y fuente");
+ if(parseNum(C.i.v)===null||!C.i.s.trim())m.push("País "+n+": inflación con fuente");
  return m;}
+function distinct(){var a=S.C.map(function(c){return c.pais;});return a.every(Boolean)&&a[0]!==a[1]&&a[0]!==a[2]&&a[1]!==a[2];}
+function checks(){
+ var dm=[].concat(dataMissing(0),dataMissing(1),dataMissing(2)),qm=QS.filter(function(k){return wc(S.q[k])<MINW;});
+ var ia=!S.q.iaq?false:(S.q.iaq==="no"||["ia1","ia2","ia3","ia4"].every(function(k){return (S.q[k]||"").trim().length>=5;}));
+ return [
+  ["Nombre del equipo",!!S.datos.equipo.trim()],
+  ["Al menos dos integrantes",ints().length>=2],
+  ["Quién descarga",!!S.datos.nombre.trim()],
+  ["Tres países de destino elegidos y distintos",distinct()],
+  ["Datos de los tres países (tasa, dinero amplio e inflación, con año y fuente)",dm.length===0,dm[0]],
+  ["Cinco respuestas de al menos "+MINW+" palabras",qm.length===0,qm.length?"Respuesta "+(QS.indexOf(qm[0])+1)+" (al menos "+MINW+" palabras)":""],
+  ["Fuentes consultadas",(S.q.fu||"").trim().length>=10],
+  ["Declaración de uso de inteligencia artificial",ia]];}
+function missing(){return checks().filter(function(c){return !c[1];}).map(function(c){return c[2]||c[0];});}
 function renderReg(){
- var ms=missing(),all=["Nombre del equipo","Al menos dos integrantes","Quién descarga","País elegido","Tasa de interés activa con año y fuente","Dinero amplio con año y fuente","Inflación con fuente","Respuestas 1 a 5 de al menos tres frases","Fuentes consultadas","Declaración de uso de inteligencia artificial"];
- var chk=$("chk");chk.innerHTML="";all.forEach(function(a){var bad=ms.some(function(x){return a.indexOf(x.split(" (")[0])===0||(a.indexOf("Respuestas")===0&&x.indexOf("Respuesta ")===0);});var li=document.createElement("li");li.innerHTML=(bad?"<span class='bad'>Falta:</span> ":"<span class='ok'>Listo:</span> ")+esc(a);chk.appendChild(li);});
- var c=ctry(),t=parseNum(S.t.v),inf=parseNum(S.i.v),h="<div class='tw'><table><tr><th>Dato</th><th>Valor</th><th>Año</th></tr>";
- h+="<tr><td>País</td><td>"+(c?esc(c.n):"-")+"</td><td></td></tr><tr><td>Tasa de interés activa</td><td>"+(S.t.v||"-")+" %</td><td>"+esc(S.t.y||"-")+"</td></tr><tr><td>Dinero amplio, % del producto</td><td>"+(S.b.v||"-")+" %</td><td>"+esc(S.b.y||"-")+"</td></tr><tr><td>Inflación</td><td>"+(S.i.v||"-")+" %</td><td>"+esc(S.t.y||"-")+"</td></tr>";
- if(t!==null&&inf!==null)h+="<tr><td>Tasa real exacta</td><td><b>"+f(((1+t/100)/(1+inf/100)-1)*100,2)+" %</b></td><td></td></tr>";
- $("sum").innerHTML=h+"</table></div>";}
+ var chk=$("chk");chk.innerHTML="";checks().forEach(function(c){var li=document.createElement("li");li.innerHTML=(c[1]?"<span class='ok'>Listo:</span> ":"<span class='bad'>Falta:</span> ")+esc(c[0]);chk.appendChild(li);});
+ $("sum").innerHTML=cmpHtml();}
 function blocks(){
- var c=ctry(),t=parseNum(S.t.v),inf=parseNum(S.i.v),ex=((1+t/100)/(1+inf/100)-1)*100,d=S.datos;
- var b=[{t:"title",x:"Práctico 1 · Dinero y sistema financiero del país de destino"},{t:"sub",x:"Macroeconomía · Práctico-experimental en equipo (8 %)"},
-  {t:"kv",k:"Equipo",v:d.equipo},{t:"kv",k:"Integrantes",v:ints().join("; ")},{t:"kv",k:"Descargado por",v:d.nombre},{t:"kv",k:"Curso",v:CURSO},{t:"kv",k:"País de destino",v:c?c.n:"-"},{t:"kv",k:"Fecha",v:today()},
-  {t:"h",x:"1. Datos registrados con su fuente"},
-  {t:"table",head:["Dato","Valor","Año","Fuente"],rows:[["Tasa de interés activa",S.t.v+" %",S.t.y,S.t.s],["Dinero amplio, % del producto",S.b.v+" %",S.b.y,S.b.s],["Inflación",S.i.v+" %",S.t.y,S.i.s]]},
-  {t:"p",x:"Tasa real aproximada: "+f(t,2)+" - "+f(inf,2)+" = "+f(t-inf,2)+" %."},
-  {t:"p",x:"Tasa real exacta: (1 + "+f(t/100,4)+") / (1 + "+f(inf/100,4)+") - 1 = "+f(ex,2)+" %."},
-  {t:"h",x:"2. Análisis del equipo"}];
- var Q=["1. Sistema financiero","2. Creación de dinero","3. Financiamiento de empresas","4. Interpretación de la tasa de interés","5. Comparación con Ecuador"];
- ["q1","q2","q3","q4","q5"].forEach(function(k,i){b.push({t:"p",x:Q[i]+": "+S.q[k]});});
- b.push({t:"h",x:"3. Fuentes consultadas"});b.push({t:"p",x:S.q.fu});
- b.push({t:"h",x:"4. Declaración de uso de inteligencia artificial"});
+ var d=S.datos,names=[0,1,2].map(function(k){var c=ctry(k);return c?c.n:"-";});
+ var b=[{t:"title",x:"Práctico 1 · Dinero y sistema financiero de los tres países de destino"},{t:"sub",x:"Macroeconomía · Práctico-experimental en equipo (8 %)"},
+  {t:"kv",k:"Equipo",v:d.equipo},{t:"kv",k:"Integrantes",v:ints().join("; ")},{t:"kv",k:"Descargado por",v:d.nombre},{t:"kv",k:"Curso",v:CURSO},{t:"kv",k:"Países de destino",v:names.join("; ")},{t:"kv",k:"Fecha",v:today()},
+  {t:"h",x:"1. Datos comparados de los tres países"}];
+ var head=["Dato"].concat(names),rows=[];
+ rows.push(["Tasa de interés activa"].concat(S.C.map(function(C){return C.t.v+" % ("+C.t.y+")";})));
+ rows.push(["Dinero amplio, % del producto"].concat(S.C.map(function(C){return C.b.v+" % ("+C.b.y+")";})));
+ rows.push(["Inflación del mismo año"].concat(S.C.map(function(C){return C.i.v+" %";})));
+ rows.push(["Tasa real aproximada"].concat(S.C.map(function(C){return f(parseNum(C.t.v)-parseNum(C.i.v),2)+" %";})));
+ rows.push(["Tasa real exacta"].concat([0,1,2].map(function(k){return f(realEx(k),2)+" %";})));
+ b.push({t:"table",head:head,rows:rows});
+ b.push({t:"p",x:"Fórmula usada: tasa real exacta = (1 + tasa nominal) / (1 + inflación) - 1."});
+ b.push({t:"h",x:"2. Fuentes de los datos"});
+ S.C.forEach(function(C,k){b.push({t:"p",x:names[k]+". Tasa: "+C.t.s+" Dinero amplio: "+C.b.s+" Inflación: "+C.i.s});});
+ b.push({t:"h",x:"3. Análisis comparativo del equipo"});
+ var Q=["1. Sistema financiero","2. Creación de dinero","3. Financiamiento de empresas","4. Interpretación de la tasa de interés","5. Conclusión para la empresa"];
+ QS.forEach(function(k,i){b.push({t:"p",x:Q[i]+" ("+wc(S.q[k])+" palabras): "+S.q[k]});});
+ b.push({t:"h",x:"4. Fuentes consultadas para el análisis"});b.push({t:"p",x:S.q.fu});
+ b.push({t:"h",x:"5. Declaración de uso de inteligencia artificial"});
  if(S.q.iaq==="si"){b.push({t:"p",x:"Herramienta: "+S.q.ia1});b.push({t:"p",x:"Propósito: "+S.q.ia2});b.push({t:"p",x:"Qué se verificó o corrigió: "+S.q.ia3});b.push({t:"p",x:"Aporte propio del equipo: "+S.q.ia4});}else b.push({t:"p",x:"El equipo declara que no usó herramientas de inteligencia artificial."});
  return b;}
-function fname(){var n=(S.datos.equipo||"equipo").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"");var c=ctry();var p=c?c.n.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]+/g,"_"):"pais";return "Practico1_dinero_sistema_financiero_"+n+"_"+p+".pdf";}
+function fname(){var n=(S.datos.equipo||"equipo").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"");return "Practico1_dinero_sistema_financiero_"+n+".pdf";}
 /* ---------- PDF ---------- */
 function clean(s){return String(s).replace(/−/g,"-").replace(/≈/g,"~").replace(/≥/g,">=").replace(/≤/g,"<=").replace(/→/g,"->").replace(/[  ]/g," ").replace(/✓/g,"si").replace(/✗/g,"no").replace(/Δ/g,"Delta ");}
 function buildPdf(bl){var J=window.jspdf.jsPDF,doc=new J({unit:"mm",format:"a4"}),W=210,H=297,M=18,MW=W-2*M,y=M;
@@ -285,17 +307,22 @@ async function savePdf(bl,name){
 
 
 /* ---------- pestañas y eventos ---------- */
-var TABS=["Instrucciones","Fórmulas","Datos del país","Análisis","Mi registro"];
+var TABS=["Instrucciones","Fórmulas","Datos de los países","Análisis","Mi registro"];
 function setTab(n){S.tab=n;save();TABS.forEach(function(_,i){$("t"+i).hidden=(i!==n);});
  [].forEach.call($("tabs").children,function(b,i){b.className=i===n?"on":"";b.setAttribute("aria-selected",i===n);});
  if(n===2)render();if(n===4)renderReg();window.scrollTo(0,0);}
 TABS.forEach(function(t,i){var b=document.createElement("button");b.textContent=t;b.setAttribute("role","tab");b.addEventListener("click",function(){setTab(i);});$("tabs").appendChild(b);});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".ib");if(!b)return;var host=b.parentNode,nx=host.nextElementSibling;if(nx&&nx.classList.contains("tip")&&nx.getAttribute("data-for")===b.getAttribute("data-info")){nx.remove();b.setAttribute("aria-expanded","false");return;}if(nx&&nx.classList.contains("tip"))nx.remove();var t=document.createElement("div");t.className="tip";t.setAttribute("data-for",b.getAttribute("data-info"));t.innerHTML=INFO[b.getAttribute("data-info")]||"";host.parentNode.insertBefore(t,host.nextSibling);b.setAttribute("aria-expanded","true");});
-var sel=$("pais");sel.innerHTML="<option value=''>Elijan un país…</option>"+DATA.c.slice().sort(function(a,b){return a.n.localeCompare(b.n,"es");}).map(function(c){return "<option value='"+c.k+"'>"+esc(c.n)+"</option>";}).join("");
-sel.addEventListener("change",function(){S.pais=sel.value;S.t={v:"",y:"",s:""};S.b={v:"",y:"",s:""};S.i={v:"",s:""};$("busM").textContent="";save();render();});
-[["tv","t","v"],["ty","t","y"],["ts","t","s"],["bv","b","v"],["by","b","y"],["bs","b","s"],["iv","i","v"],["is","i","s"]].forEach(function(p){$(p[0]).addEventListener("input",function(){S[p[1]][p[2]]=$(p[0]).value;if(p[0]==="ty"){var c=ctry(),v=infOf(c,$(p[0]).value);if(v!==null&&!parseNum(S.i.v)){S.i={v:String(Math.round(v*100)/100).replace(".",","),s:DATA.src};}}save();render();});});
-$("buscar").addEventListener("click",buscar);
-["q1","q2","q3","q4","q5","fu","ia1","ia2","ia3","ia4"].forEach(function(k){$(k).addEventListener("input",function(){S.q[k]=$(k).value;save();});});
+$("cards").innerHTML=[0,1,2].map(cardHtml).join("");
+var opts="<option value=''>Elijan un país…</option>"+DATA.c.slice().sort(function(a,b){return a.n.localeCompare(b.n,"es");}).map(function(c){return "<option value='"+c.k+"'>"+esc(c.n)+"</option>";}).join("");
+[0,1,2].forEach(function(k){
+ var sel=$("p"+k);sel.innerHTML=opts;
+ sel.addEventListener("change",function(){var C=S.C[k];C.pais=sel.value;C.t={v:"",y:"",s:""};C.b={v:"",y:"",s:""};C.i={v:"",s:""};$("busM"+k).textContent="";save();render();});
+ [["tv","t","v"],["ty","t","y"],["ts","t","s"],["bv","b","v"],["by","b","y"],["bs","b","s"],["iv","i","v"],["is","i","s"]].forEach(function(p){$(p[0]+k).addEventListener("input",function(){var C=S.C[k];C[p[1]][p[2]]=$(p[0]+k).value;if(p[0]==="ty"){var v=infOf(ctry(k),$(p[0]+k).value);if(v!==null&&!parseNum(C.i.v)){C.i={v:String(Math.round(v*100)/100).replace(".",","),s:DATA.src};}}save();render();});});
+ $("bus"+k).addEventListener("click",function(){buscar(k);});
+});
+QS.forEach(function(k){$(k).addEventListener("input",function(){S.q[k]=$(k).value;save();updWc(k);});});
+["fu","ia1","ia2","ia3","ia4"].forEach(function(k){$(k).addEventListener("input",function(){S.q[k]=$(k).value;save();});});
 document.querySelectorAll("input[name=iaq]").forEach(function(r){r.addEventListener("change",function(){S.q.iaq=r.value;$("iabox").hidden=(r.value!=="si");save();});});
 ["nombre","equipo"].forEach(function(k){$(k).addEventListener("input",function(){S.datos[k]=$(k).value;save();renderReg();});});
 var mem=$("mem");for(var i=0;i<5;i++){(function(i){var d=document.createElement("div");d.innerHTML="<label for='m"+i+"'>Integrante "+(i+1)+(i<2?" (obligatorio)":"")+"</label><input id='m"+i+"' autocomplete='off'>";mem.appendChild(d);d.querySelector("input").addEventListener("input",function(e){S.datos.m[i]=e.target.value;save();renderReg();});})(i);}
@@ -303,7 +330,8 @@ $("pdf").addEventListener("click",function(){var ms=missing();if(ms.length){toas
 $("del").addEventListener("click",function(){$("delq").hidden=false;});$("delno").addEventListener("click",function(){$("delq").hidden=true;});
 $("delok").addEventListener("click",function(){S=JSON.parse(JSON.stringify(NS));S.tab=4;save();location.reload();});
 load();
-$("pais").value=S.pais||"";["q1","q2","q3","q4","q5","fu","ia1","ia2","ia3","ia4"].forEach(function(k){$(k).value=S.q[k]||"";});
+[0,1,2].forEach(function(k){$("p"+k).value=S.C[k].pais||"";});
+["q1","q2","q3","q4","q5","fu","ia1","ia2","ia3","ia4"].forEach(function(k){$(k).value=S.q[k]||"";});QS.forEach(updWc);
 document.querySelectorAll("input[name=iaq]").forEach(function(r){r.checked=(r.value===S.q.iaq);});$("iabox").hidden=(S.q.iaq!=="si");
 $("nombre").value=S.datos.nombre||"";$("equipo").value=S.datos.equipo||"";S.datos.m.forEach(function(v,i){$("m"+i).value=v||"";});
 var hh=(location.hash||"").replace("#","");var tn={instrucciones:0,formulas:1,datos:2,analisis:3,registro:4};
