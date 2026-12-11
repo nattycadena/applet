@@ -130,6 +130,14 @@ a{color:var(--ac)}
 <div class="q"><label for="q4">4. Tasa de interés. Interpreten la tasa activa registrada y la tasa real exacta. ¿Es caro o barato endeudarse allí? ¿Qué significa para una empresa exportadora que financia capital de trabajo en ese país?</label><textarea id="q4"></textarea></div>
 <div class="q"><label for="q5">5. Comparación con Ecuador. ¿En qué se parece o se diferencia el sistema financiero del país de destino del ecuatoriano? Mencionen al menos dos aspectos.</label><textarea id="q5"></textarea></div>
 <div class="q"><label for="fu">Fuentes consultadas para el análisis (enlaces o nombres de las páginas)</label><textarea id="fu" style="min-height:64px"></textarea></div>
+<h3>Declaración de uso de inteligencia artificial</h3>
+<p class="note">El uso es opcional y se permite como apoyo para comprender conceptos y revisar la redacción. Los cálculos y el juicio crítico son del equipo. No ingresen datos personales ni confidenciales en plataformas públicas.</p>
+<div role="radiogroup" aria-label="Uso de inteligencia artificial"><label class="in"><input type="radio" name="iaq" value="no"> No usamos inteligencia artificial</label> <label class="in"><input type="radio" name="iaq" value="si"> Sí usamos inteligencia artificial</label></div>
+<div id="iabox" hidden>
+<div class="q"><label for="ia1">Herramienta utilizada</label><input id="ia1" autocomplete="off"></div>
+<div class="q"><label for="ia2">Para qué la usamos</label><textarea id="ia2" style="min-height:56px"></textarea></div>
+<div class="q"><label for="ia3">Qué verificamos o corregimos (errores o sesgos detectados, y con qué fuente oficial o libro contrastamos)</label><textarea id="ia3" style="min-height:64px"></textarea></div>
+<div class="q"><label for="ia4">Cuál fue nuestro aporte propio</label><textarea id="ia4" style="min-height:56px"></textarea></div></div>
 </div></section>
 
 <section id="t4" hidden>
@@ -162,7 +170,7 @@ var INFO={
  real:"<b>Tasa real exacta</b> = (1 + tasa nominal) ÷ (1 + inflación) − 1. Ejemplo: 9 % y 3 % dan 1,09 ÷ 1,03 − 1 = 5,83 %.",
  aprox:"<b>Tasa real aproximada</b> = tasa nominal − inflación. Es una aproximación y se aleja de la exacta cuando la inflación es alta."
 };
-var NS={datos:{nombre:"",equipo:"",m:["","","","",""]},pais:"",t:{v:"",y:"",s:""},b:{v:"",y:"",s:""},i:{v:"",s:""},q:{q1:"",q2:"",q3:"",q4:"",q5:"",fu:""},tab:0,auto:{}};
+var NS={datos:{nombre:"",equipo:"",m:["","","","",""]},pais:"",t:{v:"",y:"",s:""},b:{v:"",y:"",s:""},i:{v:"",s:""},q:{q1:"",q2:"",q3:"",q4:"",q5:"",fu:"",iaq:"",ia1:"",ia2:"",ia3:"",ia4:""},tab:0,auto:{}};
 var S=JSON.parse(JSON.stringify(NS));
 function $(i){return document.getElementById(i);}
 function load(){try{var v=localStorage.getItem(LS);if(v){var o=JSON.parse(v);if(o&&o.datos){S=Object.assign(JSON.parse(JSON.stringify(NS)),o);}}}catch(e){}}
@@ -224,9 +232,11 @@ function missing(){
  if(parseNum(S.i.v)===null||!S.i.s.trim())m.push("Inflación con fuente");
  ["q1","q2","q3","q4","q5"].forEach(function(k,i){if((S.q[k]||"").trim().length<120)m.push("Respuesta "+(i+1)+" (al menos tres frases)");});
  if((S.q.fu||"").trim().length<10)m.push("Fuentes consultadas");
+ if(!S.q.iaq)m.push("Declaración de uso de inteligencia artificial (sí o no)");
+ else if(S.q.iaq==="si"){["ia1","ia2","ia3","ia4"].forEach(function(k){if((S.q[k]||"").trim().length<5)m.push("Declaración de inteligencia artificial: completar los cuatro campos");});}
  return m;}
 function renderReg(){
- var ms=missing(),all=["Nombre del equipo","Al menos dos integrantes","Quién descarga","País elegido","Tasa de interés activa con año y fuente","Dinero amplio con año y fuente","Inflación con fuente","Respuestas 1 a 5 de al menos tres frases","Fuentes consultadas"];
+ var ms=missing(),all=["Nombre del equipo","Al menos dos integrantes","Quién descarga","País elegido","Tasa de interés activa con año y fuente","Dinero amplio con año y fuente","Inflación con fuente","Respuestas 1 a 5 de al menos tres frases","Fuentes consultadas","Declaración de uso de inteligencia artificial"];
  var chk=$("chk");chk.innerHTML="";all.forEach(function(a){var bad=ms.some(function(x){return a.indexOf(x.split(" (")[0])===0||(a.indexOf("Respuestas")===0&&x.indexOf("Respuesta ")===0);});var li=document.createElement("li");li.innerHTML=(bad?"<span class='bad'>Falta:</span> ":"<span class='ok'>Listo:</span> ")+esc(a);chk.appendChild(li);});
  var c=ctry(),t=parseNum(S.t.v),inf=parseNum(S.i.v),h="<div class='tw'><table><tr><th>Dato</th><th>Valor</th><th>Año</th></tr>";
  h+="<tr><td>País</td><td>"+(c?esc(c.n):"-")+"</td><td></td></tr><tr><td>Tasa de interés activa</td><td>"+(S.t.v||"-")+" %</td><td>"+esc(S.t.y||"-")+"</td></tr><tr><td>Dinero amplio, % del producto</td><td>"+(S.b.v||"-")+" %</td><td>"+esc(S.b.y||"-")+"</td></tr><tr><td>Inflación</td><td>"+(S.i.v||"-")+" %</td><td>"+esc(S.t.y||"-")+"</td></tr>";
@@ -243,7 +253,10 @@ function blocks(){
   {t:"h",x:"2. Análisis del equipo"}];
  var Q=["1. Sistema financiero","2. Creación de dinero","3. Financiamiento de empresas","4. Interpretación de la tasa de interés","5. Comparación con Ecuador"];
  ["q1","q2","q3","q4","q5"].forEach(function(k,i){b.push({t:"p",x:Q[i]+": "+S.q[k]});});
- b.push({t:"h",x:"3. Fuentes consultadas"});b.push({t:"p",x:S.q.fu});return b;}
+ b.push({t:"h",x:"3. Fuentes consultadas"});b.push({t:"p",x:S.q.fu});
+ b.push({t:"h",x:"4. Declaración de uso de inteligencia artificial"});
+ if(S.q.iaq==="si"){b.push({t:"p",x:"Herramienta: "+S.q.ia1});b.push({t:"p",x:"Propósito: "+S.q.ia2});b.push({t:"p",x:"Qué se verificó o corrigió: "+S.q.ia3});b.push({t:"p",x:"Aporte propio del equipo: "+S.q.ia4});}else b.push({t:"p",x:"El equipo declara que no usó herramientas de inteligencia artificial."});
+ return b;}
 function fname(){var n=(S.datos.equipo||"equipo").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"");var c=ctry();var p=c?c.n.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]+/g,"_"):"pais";return "Practico1_dinero_sistema_financiero_"+n+"_"+p+".pdf";}
 /* ---------- PDF ---------- */
 function clean(s){return String(s).replace(/−/g,"-").replace(/≈/g,"~").replace(/≥/g,">=").replace(/≤/g,"<=").replace(/→/g,"->").replace(/[  ]/g," ").replace(/✓/g,"si").replace(/✗/g,"no").replace(/Δ/g,"Delta ");}
@@ -282,14 +295,16 @@ var sel=$("pais");sel.innerHTML="<option value=''>Elijan un país…</option>"+D
 sel.addEventListener("change",function(){S.pais=sel.value;S.t={v:"",y:"",s:""};S.b={v:"",y:"",s:""};S.i={v:"",s:""};$("busM").textContent="";save();render();});
 [["tv","t","v"],["ty","t","y"],["ts","t","s"],["bv","b","v"],["by","b","y"],["bs","b","s"],["iv","i","v"],["is","i","s"]].forEach(function(p){$(p[0]).addEventListener("input",function(){S[p[1]][p[2]]=$(p[0]).value;if(p[0]==="ty"){var c=ctry(),v=infOf(c,$(p[0]).value);if(v!==null&&!parseNum(S.i.v)){S.i={v:String(Math.round(v*100)/100).replace(".",","),s:DATA.src};}}save();render();});});
 $("buscar").addEventListener("click",buscar);
-["q1","q2","q3","q4","q5","fu"].forEach(function(k){$(k).addEventListener("input",function(){S.q[k]=$(k).value;save();});});
+["q1","q2","q3","q4","q5","fu","ia1","ia2","ia3","ia4"].forEach(function(k){$(k).addEventListener("input",function(){S.q[k]=$(k).value;save();});});
+document.querySelectorAll("input[name=iaq]").forEach(function(r){r.addEventListener("change",function(){S.q.iaq=r.value;$("iabox").hidden=(r.value!=="si");save();});});
 ["nombre","equipo"].forEach(function(k){$(k).addEventListener("input",function(){S.datos[k]=$(k).value;save();renderReg();});});
 var mem=$("mem");for(var i=0;i<5;i++){(function(i){var d=document.createElement("div");d.innerHTML="<label for='m"+i+"'>Integrante "+(i+1)+(i<2?" (obligatorio)":"")+"</label><input id='m"+i+"' autocomplete='off'>";mem.appendChild(d);d.querySelector("input").addEventListener("input",function(e){S.datos.m[i]=e.target.value;save();renderReg();});})(i);}
 $("pdf").addEventListener("click",function(){var ms=missing();if(ms.length){toast("Falta: "+ms[0]);renderReg();return;}savePdf(blocks(),fname());});
 $("del").addEventListener("click",function(){$("delq").hidden=false;});$("delno").addEventListener("click",function(){$("delq").hidden=true;});
 $("delok").addEventListener("click",function(){S=JSON.parse(JSON.stringify(NS));S.tab=4;save();location.reload();});
 load();
-$("pais").value=S.pais||"";["q1","q2","q3","q4","q5","fu"].forEach(function(k){$(k).value=S.q[k]||"";});
+$("pais").value=S.pais||"";["q1","q2","q3","q4","q5","fu","ia1","ia2","ia3","ia4"].forEach(function(k){$(k).value=S.q[k]||"";});
+document.querySelectorAll("input[name=iaq]").forEach(function(r){r.checked=(r.value===S.q.iaq);});$("iabox").hidden=(S.q.iaq!=="si");
 $("nombre").value=S.datos.nombre||"";$("equipo").value=S.datos.equipo||"";S.datos.m.forEach(function(v,i){$("m"+i).value=v||"";});
 var hh=(location.hash||"").replace("#","");var tn={instrucciones:0,formulas:1,datos:2,analisis:3,registro:4};
 setTab(hh in tn?tn[hh]:(S.tab>=0&&S.tab<=4?S.tab:0));
