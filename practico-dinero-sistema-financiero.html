@@ -69,7 +69,7 @@ a{color:var(--ac)}
 <p><b>Qué entregan.</b> Un PDF por equipo que <b>compara</b> cómo se crea el dinero y cómo se financian las empresas en los <b>tres países de destino</b> de su empresa exportadora, e interpreta la tasa de interés de cada uno.</p>
 <ol>
 <li><b>Fórmulas:</b> lean las fórmulas y el ejemplo resuelto. Cada indicador tiene un botón <b>i</b> con su fórmula.</li>
-<li><b>Datos de los países:</b> elijan los tres países de destino (deben ser distintos), pulsen «Buscar datos en el Banco Mundial» en cada uno y revisen los números. Si el applet no encuentra un dato, escríbanlo a mano con su fuente. Al final verán una tabla que compara los tres.</li>
+<li><b>Datos de los países:</b> elijan los tres países de destino (deben ser distintos), pulsen «Buscar datos en el Banco Mundial» en cada uno y revisen los números. Si el applet no encuentra un dato, escríbanlo a mano con su fuente. Después <b>calculen ustedes la tasa real</b> de cada país (aproximada y exacta); el applet solo avisa si coincide. Al final verán una tabla que compara los tres.</li>
 <li><b>Análisis:</b> respondan las cinco preguntas comparando los tres países. <b>Cada respuesta debe tener al menos 80 palabras</b>; el contador les avisa cuando llegan.</li>
 <li><b>Mi registro:</b> escriban el nombre del equipo y al menos dos integrantes, revisen la lista de control y descarguen el PDF.</li>
 </ol>
@@ -151,7 +151,7 @@ var INFO={
  real:"<b>Tasa real exacta</b> = (1 + tasa nominal) ÷ (1 + inflación) − 1. Ejemplo: 9 % y 3 % dan 1,09 ÷ 1,03 − 1 = 5,83 %.",
  aprox:"<b>Tasa real aproximada</b> = tasa nominal − inflación. Es una aproximación y se aleja de la exacta cuando la inflación es alta."
 };
-function mkC(){return {pais:"",t:{v:"",y:"",s:""},b:{v:"",y:"",s:""},i:{v:"",s:""}};}
+function mkC(){return {pais:"",t:{v:"",y:"",s:""},b:{v:"",y:"",s:""},i:{v:"",s:""},ra:"",re:""};}
 var NS={datos:{nombre:"",equipo:"",m:["","","","",""]},C:[mkC(),mkC(),mkC()],q:{q1:"",q2:"",q3:"",q4:"",q5:"",fu:"",iaq:"",ia1:"",ia2:"",ia3:"",ia4:""},tab:0};
 var S=JSON.parse(JSON.stringify(NS));
 var QS=["q1","q2","q3","q4","q5"];
@@ -166,6 +166,9 @@ function toast(m){var t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(t
 function today(){return new Date().toLocaleDateString("es-EC",{day:"numeric",month:"long",year:"numeric"});}
 function ctry(k){var p=S.C[k].pais;return DATA.c.filter(function(c){return c.k===p;})[0]||null;}
 function infOf(c,y){if(!c)return null;var ix=DATA.y.indexOf(parseInt(y,10));if(ix<0)return null;var v=c.i[ix];return (v===null||v===undefined)?null:v;}
+function realAp(k){var t=parseNum(S.C[k].t.v),i=parseNum(S.C[k].i.v);return (t===null||i===null)?null:t-i;}
+function okVal(user,corr){var u=parseNum(user);return u!==null&&corr!==null&&Math.abs(u-corr)<=0.05;}
+function stat(user,corr){if(corr===null)return "<span class='bad'>Primero registren la tasa activa y la inflación.</span>";if(String(user||"").trim()==="")return "";return okVal(user,corr)?"<span class='ok'>Coincide</span>":"<span class='bad'>No coincide. Revisen la fórmula y el redondeo.</span>";}
 function realEx(k){var t=parseNum(S.C[k].t.v),i=parseNum(S.C[k].i.v);return (t===null||i===null)?null:((1+t/100)/(1+i/100)-1)*100;}
 
 /* ---------- tarjetas de países ---------- */
@@ -181,7 +184,11 @@ function cardHtml(k){var n=k+1;
  +"<div style='grid-column:1/-1'><label for='bs"+k+"'>Fuente del dinero amplio</label><input id='bs"+k+"' autocomplete='off' placeholder='Institución, indicador y fecha de consulta'></div></div>"
  +"<div class='grid' style='margin-top:10px'><div><label for='iv"+k+"'>Inflación del mismo año (% anual)<button type='button' class='ib' data-info='inf' aria-expanded='false' aria-label='Ver la fórmula'>i</button></label><input id='iv"+k+"' inputmode='decimal' autocomplete='off'></div>"
  +"<div style='grid-column:span 2'><label for='is"+k+"'>Fuente de la inflación</label><input id='is"+k+"' autocomplete='off'></div></div>"
- +"<div class='warnb' id='warn"+k+"' hidden></div><div class='res' id='real"+k+"' aria-live='polite' style='margin-top:10px'></div></div>";}
+ +"<div class='warnb' id='warn"+k+"' hidden></div>"
+ +"<h3 style='margin-top:14px'>Calculen la tasa real de este país</h3><p class='note'>Calculen ustedes con los datos de arriba y escriban el resultado en %, con dos decimales. El applet solo les dice si coincide.</p>"
+ +"<div class='grid'><div><label for='ra"+k+"'>Tasa real aproximada (%)<button type='button' class='ib' data-info='aprox' aria-expanded='false' aria-label='Ver la fórmula'>i</button></label><input id='ra"+k+"' inputmode='decimal' autocomplete='off'><div class='wc' id='ras"+k+"' aria-live='polite'></div></div>"
+ +"<div><label for='re"+k+"'>Tasa real exacta (%)<button type='button' class='ib' data-info='real' aria-expanded='false' aria-label='Ver la fórmula'>i</button></label><input id='re"+k+"' inputmode='decimal' autocomplete='off'><div class='wc' id='res"+k+"' aria-live='polite'></div></div></div>"
+ +"<div id='real"+k+"' style='margin-top:8px'></div></div>";}
 
 /* ---------- búsqueda en el Banco Mundial ---------- */
 function wb(ind,iso){
@@ -214,12 +221,10 @@ function render(){
   if(c&&C.t.y&&infOf(c,C.t.y)===null&&!C.i.v)msg.push("No hay inflación cargada para ese año. Búsquenla en el banco central o en el instituto de estadística y anoten la fuente.");
   for(var j=0;j<3;j++){if(j!==k&&C.pais&&S.C[j].pais===C.pais){msg.push("Este país está repetido: los tres países de destino deben ser distintos.");break;}}
   var w=$("warn"+k);w.hidden=!msg.length;w.innerHTML=msg.map(esc).join("<br>");
-  var t=parseNum(C.t.v),inf=parseNum(C.i.v),R=$("real"+k);
-  if(t===null||inf===null){R.innerHTML="Registren la tasa activa y la inflación para ver la tasa real.";}
-  else{var ex=realEx(k),ap=t-inf;
-   R.innerHTML="<p>Tasa real aproximada<button type='button' class='ib' data-info='aprox' aria-expanded='false' aria-label='Ver la fórmula'>i</button>: <span class='fx'>"+f(t,2)+" − "+f(inf,2)+" = "+f(ap,2)+" %</span></p>"
-   +"<p>Tasa real exacta<button type='button' class='ib' data-info='real' aria-expanded='false' aria-label='Ver la fórmula'>i</button>: <span class='fx'>(1 + "+f(t/100,4)+") / (1 + "+f(inf/100,4)+") − 1 = "+f(ex,2)+" %</span></p>"
-   +"<p>"+(ex>0?"<span class='ok'>La tasa real es positiva</span>: el crédito cuesta más que la inflación y el prestamista gana poder de compra.":"<span class='bad'>La tasa real es negativa o nula</span>: la inflación supera a la tasa y la deuda se abarata en términos reales.")+"</p>";}
+  [["ra",C.ra],["re",C.re]].forEach(function(p){var e=$(p[0]+k);if(document.activeElement!==e)e.value=p[1]||"";});
+  $("ras"+k).innerHTML=stat(C.ra,realAp(k));$("res"+k).innerHTML=stat(C.re,realEx(k));
+  var R=$("real"+k),ex=realEx(k);
+  R.innerHTML=(okVal(C.ra,realAp(k))&&okVal(C.re,realEx(k)))?"<p>"+(ex>0?"<span class='ok'>La tasa real es positiva</span>: el crédito cuesta más que la inflación y el prestamista gana poder de compra.":"<span class='bad'>La tasa real es negativa o nula</span>: la inflación supera a la tasa y la deuda se abarata en términos reales.")+" Interprétenla en el análisis.</p>":"";
  })(k);}
  $("cmp").innerHTML=cmpHtml();}
 function cell(C,key){var o=C[key];return o.v?o.v+" %"+(o.y?" ("+esc(o.y)+")":""):"-";}
@@ -227,7 +232,7 @@ function cmpHtml(){
  var h="<div class='tw'><table><tr><th>Dato</th>";
  for(var k=0;k<3;k++){var c=ctry(k);h+="<th>"+(c?esc(c.n):"País "+(k+1))+"</th>";}
  h+="</tr>";
- var rows=[["Tasa de interés activa",function(C){return cell(C,"t");}],["Dinero amplio, % del producto",function(C){return cell(C,"b");}],["Inflación",function(C){return C.i.v?C.i.v+" %":"-";}],["Tasa real exacta",function(C,k){var e=realEx(k);return e===null?"-":"<b>"+f(e,2)+" %</b>";}]];
+ var rows=[["Tasa de interés activa",function(C){return cell(C,"t");}],["Dinero amplio, % del producto",function(C){return cell(C,"b");}],["Inflación",function(C){return C.i.v?C.i.v+" %":"-";}],["Tasa real exacta (calculada por el equipo)",function(C,k){return okVal(C.re,realEx(k))?"<b>"+f(parseNum(C.re),2)+" %</b>":"-";}]];
  rows.forEach(function(r){h+="<tr><td>"+r[0]+"</td>";for(var k=0;k<3;k++)h+="<td>"+r[1](S.C[k],k)+"</td>";h+="</tr>";});
  return h+"</table></div><p class='note'>Esta tabla se llena sola con los datos de las tarjetas y es la base de su análisis comparativo.</p>";}
 
@@ -239,6 +244,8 @@ function dataMissing(k){var C=S.C[k],m=[],n=k+1;
  if(parseNum(C.t.v)===null||!C.t.y||!C.t.s.trim())m.push("País "+n+": tasa activa con año y fuente");
  if(parseNum(C.b.v)===null||!C.b.y||!C.b.s.trim())m.push("País "+n+": dinero amplio con año y fuente");
  if(parseNum(C.i.v)===null||!C.i.s.trim())m.push("País "+n+": inflación con fuente");
+ if(!okVal(C.ra,realAp(k)))m.push("País "+n+": tasa real aproximada calculada y correcta");
+ if(!okVal(C.re,realEx(k)))m.push("País "+n+": tasa real exacta calculada y correcta");
  return m;}
 function distinct(){var a=S.C.map(function(c){return c.pais;});return a.every(Boolean)&&a[0]!==a[1]&&a[0]!==a[2]&&a[1]!==a[2];}
 function checks(){
@@ -249,7 +256,7 @@ function checks(){
   ["Al menos dos integrantes",ints().length>=2],
   ["Quién descarga",!!S.datos.nombre.trim()],
   ["Tres países de destino elegidos y distintos",distinct()],
-  ["Datos de los tres países (tasa, dinero amplio e inflación, con año y fuente)",dm.length===0,dm[0]],
+  ["Datos de los tres países (tasa, dinero amplio e inflación, con año y fuente) y tasa real calculada por el equipo",dm.length===0,dm[0]],
   ["Cinco respuestas de al menos "+MINW+" palabras",qm.length===0,qm.length?"Respuesta "+(QS.indexOf(qm[0])+1)+" (al menos "+MINW+" palabras)":""],
   ["Fuentes consultadas",(S.q.fu||"").trim().length>=10],
   ["Declaración de uso de inteligencia artificial",ia]];}
@@ -266,8 +273,8 @@ function blocks(){
  rows.push(["Tasa de interés activa"].concat(S.C.map(function(C){return C.t.v+" % ("+C.t.y+")";})));
  rows.push(["Dinero amplio, % del producto"].concat(S.C.map(function(C){return C.b.v+" % ("+C.b.y+")";})));
  rows.push(["Inflación del mismo año"].concat(S.C.map(function(C){return C.i.v+" %";})));
- rows.push(["Tasa real aproximada"].concat(S.C.map(function(C){return f(parseNum(C.t.v)-parseNum(C.i.v),2)+" %";})));
- rows.push(["Tasa real exacta"].concat([0,1,2].map(function(k){return f(realEx(k),2)+" %";})));
+ rows.push(["Tasa real aproximada (calculada por el equipo)"].concat(S.C.map(function(C){return f(parseNum(C.ra),2)+" %";})));
+ rows.push(["Tasa real exacta (calculada por el equipo)"].concat(S.C.map(function(C){return f(parseNum(C.re),2)+" %";})));
  b.push({t:"table",head:head,rows:rows});
  b.push({t:"p",x:"Fórmula usada: tasa real exacta = (1 + tasa nominal) / (1 + inflación) - 1."});
  b.push({t:"h",x:"2. Fuentes de los datos"});
@@ -317,8 +324,9 @@ $("cards").innerHTML=[0,1,2].map(cardHtml).join("");
 var opts="<option value=''>Elijan un país…</option>"+DATA.c.slice().sort(function(a,b){return a.n.localeCompare(b.n,"es");}).map(function(c){return "<option value='"+c.k+"'>"+esc(c.n)+"</option>";}).join("");
 [0,1,2].forEach(function(k){
  var sel=$("p"+k);sel.innerHTML=opts;
- sel.addEventListener("change",function(){var C=S.C[k];C.pais=sel.value;C.t={v:"",y:"",s:""};C.b={v:"",y:"",s:""};C.i={v:"",s:""};$("busM"+k).textContent="";save();render();});
+ sel.addEventListener("change",function(){var C=S.C[k];C.pais=sel.value;C.t={v:"",y:"",s:""};C.b={v:"",y:"",s:""};C.i={v:"",s:""};C.ra="";C.re="";$("busM"+k).textContent="";save();render();});
  [["tv","t","v"],["ty","t","y"],["ts","t","s"],["bv","b","v"],["by","b","y"],["bs","b","s"],["iv","i","v"],["is","i","s"]].forEach(function(p){$(p[0]+k).addEventListener("input",function(){var C=S.C[k];C[p[1]][p[2]]=$(p[0]+k).value;if(p[0]==="ty"){var v=infOf(ctry(k),$(p[0]+k).value);if(v!==null&&!parseNum(C.i.v)){C.i={v:String(Math.round(v*100)/100).replace(".",","),s:DATA.src};}}save();render();});});
+ ["ra","re"].forEach(function(n){$(n+k).addEventListener("input",function(){S.C[k][n]=$(n+k).value;save();render();});});
  $("bus"+k).addEventListener("click",function(){buscar(k);});
 });
 QS.forEach(function(k){$(k).addEventListener("input",function(){S.q[k]=$(k).value;save();updWc(k);});});
