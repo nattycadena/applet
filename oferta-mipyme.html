@@ -1,322 +1,393 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Applet de oferta de mi MIPYME</title>
-<style>
-:root{--pur:#3B2461;--ora:#EE7623;--mut:#6B4FA0;--bd:#CFC6DD;--soft:#F4F1F9;--txt:#2B2B33;--neg:#B3261E}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--txt);background:#fff}
-header{background:var(--pur);color:#fff;padding:18px 24px}header h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:#E9E1F5;font-size:14px}
-main{max-width:1180px;margin:0 auto;padding:18px;display:grid;grid-template-columns:400px 1fr;gap:18px}
-@media(max-width:900px){main{grid-template-columns:1fr}}
-main>section{min-width:0}
-.card{border:1px solid var(--bd);border-radius:8px;padding:14px;background:#fff;margin-bottom:14px;overflow-x:auto}
-h2{font-size:16px;color:var(--pur);margin:0 0 10px}
-label{font-size:13px;font-weight:bold;color:var(--pur);display:block;margin:8px 0 4px}
-.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs button{flex:1 0 auto;border:1px solid var(--bd);background:#fff;color:var(--pur);padding:8px 10px;border-radius:6px;cursor:pointer;font-weight:bold}
-.tabs button.on{background:var(--pur);color:#fff;border-color:var(--pur)}
-.q{background:var(--soft);border-radius:6px;padding:10px;font-size:14px;margin:10px 0}
-textarea,input[type=text]{width:100%;border:1px solid var(--bd);border-radius:6px;padding:8px;font:inherit;font-size:14px}textarea{min-height:64px;resize:vertical}
-.choice{display:flex;flex-direction:column;gap:6px;font-size:14px}.choice label{display:block;font-weight:normal;color:var(--txt);margin:0}
-.btn{background:var(--ora);color:#fff;border:0;border-radius:6px;padding:9px 14px;font-weight:bold;cursor:pointer;margin-top:10px}.btn.sec{background:#fff;color:var(--pur);border:1px solid var(--pur)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-table{border-collapse:collapse;width:100%;font-size:13px}th{background:var(--pur);color:#fff;padding:6px;font-weight:bold}td{border:1px solid var(--bd);padding:5px;text-align:center}
-td:first-child{text-align:left}tr:nth-child(even) td{background:#FAF8FD}
-input.num{width:80px;border:1px solid var(--bd);border-radius:4px;padding:5px;text-align:right;font:inherit}
-input.cell{width:100%;border:1px solid var(--bd);border-radius:4px;padding:4px;font:inherit;font-size:13px}
-.grid2{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;font-size:14px}
-.grid2 span small{display:block;color:var(--mut);font-size:12px}
-.prices{display:flex;gap:6px;flex-wrap:wrap}.prices input{width:64px}
-.neg{color:var(--neg);font-weight:bold}.pos{color:#1E6B3A;font-weight:bold}
-.hidden{display:none}.note{font-size:12px;color:var(--mut);margin-top:6px}.warn{font-size:13px;color:var(--neg);font-weight:bold;margin-top:6px}
-.kpis{display:flex;gap:10px;flex-wrap:wrap}.kpi{flex:1;min-width:150px;background:var(--soft);border-radius:8px;padding:10px}.kpi b{display:block;font-size:22px;color:var(--pur)}
-.kpi span{font-size:12px;color:var(--mut)}
-.shock{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;margin-top:6px}
-.entry{border-left:4px solid var(--ora);padding:6px 10px;margin:8px 0;background:#FFFAF6;font-size:13px;break-inside:avoid}
-.entry svg{max-width:520px;display:block;margin-top:6px}
-#printhead{display:none}
-@media print{header,main>section:first-child,#results,.noprint{display:none!important}main{display:block;padding:0}.card{border:0;padding:0}#printhead{display:block!important}.entry{background:#fff}}
-</style>
-</head>
-<body>
-<header><h1>Applet de oferta de mi MIPYME</h1><p>Principios de Economía · Negocios Internacionales · Universidad Indoamérica</p></header>
-<main>
-<section>
-  <div class="card">
-    <h2>1. Datos de su MIPYME</h2>
-    <label for="prod">Producto o servicio (el mismo de la tarea de demanda)</label>
-    <input type="text" id="prod" placeholder="Ejemplo: pulseras tejidas">
-    <div class="grid2" style="margin-top:10px">
-      <span>Costo de insumos o de compra por unidad (USD)<small>Lo que pagan por los materiales o por el producto.</small></span><input class="num" type="number" step="0.25" min="0" id="c">
-      <span>Minutos que les toma cada unidad<small>Hacerla o conseguirla, empacarla y entregarla.</small></span><input class="num" type="number" step="1" min="1" id="m">
-      <span>Horas por semana que pueden dedicar<small>El máximo que pueden trabajar en el negocio.</small></span><input class="num" type="number" step="1" min="1" id="H">
-      <span>Valor de su primera hora (USD)<small>La sacan de su tiempo libre: renuncian a poco.</small></span><input class="num" type="number" step="0.25" min="0" id="w1">
-      <span>Valor de su última hora (USD)<small>La sacan de estudiar, de otro trabajo o de dormir: renuncian a más.</small></span><input class="num" type="number" step="0.25" min="0" id="w2">
-    </div>
-    <label>Los seis precios de su encuesta de demanda (USD)</label>
-    <div class="prices" id="prices"></div>
-    <div class="warn" id="dataerr"></div>
-    <div class="note">Los datos de ejemplo son inventados. Cámbienlos por los de su MIPYME y anoten de dónde sale cada uno.</div>
-  </div>
-  <div class="card">
-    <h2>2. Elijan un escenario</h2>
-    <div class="tabs" id="tabs"></div>
-    <div class="q" id="question"></div>
-    <div id="extra"></div>
-  </div>
-  <div class="card">
-    <h2>3. Predigan antes de mirar</h2>
-    <div class="choice" id="dir"></div>
-    <label for="pred">¿Qué esperan y por qué?</label>
-    <textarea id="pred" placeholder="Escriban su predicción con sus palabras."></textarea>
-    <button class="btn" id="show">Ver resultado</button>
-    <div class="note" id="needpred"></div>
-  </div>
-  <div class="card">
-    <h2>4. Expliquen</h2>
-    <label for="expl" id="expllbl">Comparen el resultado con su predicción.</label>
-    <textarea id="expl"></textarea>
-    <button class="btn" id="save" disabled>Guardar en el registro</button>
-  </div>
-</section>
-<section>
-  <div class="card noprint" id="compcard">
-    <h2>Su competencia: oferentes y sustitutos</h2>
-    <table id="comp"></table>
-    <div class="note">Anoten de 3 a 5, con el precio que vieron y la fecha. Guarden una foto o captura de cada precio para su informe.</div>
-  </div>
-  <div id="results" class="hidden">
-    <div class="card"><div class="kpis" id="kpis"></div></div>
-    <div class="card"><h2>Curva de oferta (por semana)</h2><svg id="chart" viewBox="0 0 720 380" width="100%" role="img" aria-label="Curva de oferta de la MIPYME"></svg>
-      <div class="note">Cada escalón es una unidad más. La curva sube porque cada unidad extra usa horas que valen más para ustedes. La parte vertical es el máximo que pueden ofrecer con sus horas.</div></div>
-    <div class="card"><h2>Tabla de oferta</h2><table id="out"></table></div>
-  </div>
-  <div class="card" id="log">
-    <div id="printhead"><h2>Registro del equipo: applet de oferta</h2><p id="ph"></p><div id="pdata"></div><div id="pcomp"></div><h2>Escenarios</h2></div>
-    <h2 class="noprint">Registro del equipo</h2>
-    <div class="noprint"><label for="team">Nombres de los integrantes</label><input type="text" id="team" placeholder="Nombre 1, Nombre 2, Nombre 3, Nombre 4, Nombre 5">
-      <div class="grid2" style="margin-top:8px"><span>Número de equipo</span><input class="num" type="number" id="equipo" min="1" max="99" step="1" inputmode="numeric"></div>
-      <label for="curso">Curso y paralelo</label><input type="text" id="curso" value="Principios de Economía · Negocios Internacionales, 2.º nivel"></div>
-    <div id="entries"></div>
-    <button class="btn sec noprint" id="pdf">Descargar registro en PDF</button>
-    <button class="btn sec noprint" id="clear">Borrar registro</button>
-    <button class="btn sec noprint" id="reset">Volver a los datos de ejemplo</button>
-    <div class="note noprint">Al descargar, elijan «Guardar como PDF» en la ventana de impresión. El PDF lleva sus datos, su competencia y los escenarios guardados.</div>
-  </div>
-</section>
-</main>
-<script>
-const EX = {prod: "", c: 10, m: 60, H: 12, w1: 2, w2: 14, P: [8, 12, 16, 20, 25, 30]};
-const MOVE = [["der", "La curva se mueve a la derecha: ofrecen más a cada precio"], ["izq", "La curva se mueve a la izquierda: ofrecen menos a cada precio"], ["no", "La curva no se mueve: es un movimiento a lo largo de la curva"]];
-const SC = [
- {t: "1. Su oferta", q: "Con sus datos, ¿ofrecen más unidades cuando el precio es más alto? ¿Desde qué precio empezarían a vender?", opts: [["mas", "A mayor precio, ofrecen más"], ["menos", "A mayor precio, ofrecen menos"], ["igual", "Ofrecen lo mismo a cualquier precio"]], ex: "¿Por qué ofrecen más a mayor precio? Usen el costo de oportunidad de sus horas. ¿Qué les impide ofrecer más que el máximo?"},
- {t: "2. Sube el precio", q: "El precio de su producto sube. ¿Qué pasa con la curva de oferta?", opts: MOVE, ex: "¿Por qué un cambio del precio no mueve la curva? ¿Qué cambió en la tabla?", kind: "price"},
- {t: "3. Suben los costos", q: "Sube el costo de los insumos o del producto que compran. ¿Qué pasa con la curva de oferta?", opts: MOVE, ex: "¿Cuántas unidades menos ofrecen a cada precio? ¿Desde qué precio empiezan a vender ahora?", kind: "cost"},
- {t: "4. Nueva tecnología", q: "Consiguen una herramienta o un proveedor que les ahorra tiempo en cada unidad. ¿Qué pasa con la curva de oferta?", opts: MOVE, ex: "¿Por qué cambia el máximo que pueden ofrecer? ¿A qué precios cambia más la cantidad?", kind: "tech"},
- {t: "5. Su competencia", q: "Llenen la tabla de su competencia (a la derecha). Comparen esos precios con su curva: ¿a esos precios les conviene ofrecer?", opts: [["dentro", "Los precios de la competencia caen en la parte de nuestra curva donde ya ofrecemos"], ["abajo", "Los precios de la competencia están por debajo del precio desde el que empezamos a vender"], ["arriba", "Los precios de la competencia están por encima del precio en el que ofrecemos el máximo"]], ex: "¿Quién compite más de cerca con ustedes y por qué? ¿Podrían vender al precio de la competencia?", kind: "comp"},
- {t: "6. Su propio cambio", q: "Inventen un cambio que podría pasarle a su MIPYME (costos, tecnología u horas) y escriban los nuevos valores abajo.", opts: MOVE, ex: "¿Qué determinante de la oferta cambiaron? ¿Coincidió con su predicción?", kind: "free"}
-];
-let cur = 0, shown = false;
-const $ = id => document.getElementById(id);
-const num = (x, d = 2) => Number(x).toLocaleString("es-EC", {minimumFractionDigits: d, maximumFractionDigits: d});
-const usd = x => "$" + num(x);
-const esc = t => String(t).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-const KEY = "oferta_mipyme_ni_v1_";
-const CURSO0 = "Principios de Economía · Negocios Internacionales, 2.º nivel";
-
-/* ---------- Modelo ----------
-   Unidad k usa las horas hasta k·m/60. El valor de la hora sube en línea recta de w1 (primera) a w2 (última hora disponible, H).
-   Costo de la unidad k = c + (m/60)·[w1 + (w2 − w1)·(k·m/60)/H].
-   Cantidad ofrecida a un precio P = número de unidades cuyo costo es ≤ P, hasta el máximo floor(H·60/m). */
-function units(d){
-  const qmax = Math.floor(d.H * 60 / d.m + 1e-9), mc = [];
-  for (let k = 1; k <= qmax; k++) mc.push(d.c + d.m / 60 * (d.w1 + (d.w2 - d.w1) * (k * d.m / 60) / d.H));
-  return {qmax, mc};
-}
-const qty = (u, P) => { let q = 0; for (const v of u.mc) { if (v <= P + 1e-9) q++; else break; } return q; };
-
-function readData(){
-  const d = {prod: $("prod").value.trim()};
-  for (const k of ["c", "m", "H", "w1", "w2"]) d[k] = parseFloat($(k).value);
-  d.P = [...document.querySelectorAll("#prices input")].map(i => parseFloat(i.value)).filter(v => !isNaN(v) && v > 0).sort((a, b) => a - b);
-  return d;
-}
-function checkData(d){
-  if ([d.c, d.m, d.H, d.w1, d.w2].some(v => isNaN(v))) return "Completen todos los datos de su MIPYME.";
-  if (d.c < 0 || d.w1 < 0 || d.w2 < 0) return "Los costos y los valores de la hora no pueden ser negativos.";
-  if (d.m <= 0 || d.H <= 0) return "Los minutos por unidad y las horas por semana deben ser mayores que cero.";
-  if (d.w2 < d.w1) return "La última hora debe valer igual o más que la primera: es la que más les cuesta.";
-  if (d.H * 60 / d.m < 1) return "Con esas horas no alcanzan a hacer ni una unidad por semana.";
-  if (d.H * 60 / d.m > 2000) return "Son más de 2000 unidades por semana: revisen los minutos por unidad.";
-  if (d.P.length < 2) return "Escriban al menos dos precios.";
-  return "";
-}
-function comps(){
-  return [...document.querySelectorAll("#comp tr[data-r]")].map(tr => {
-    const g = n => tr.querySelector(`[data-f=${n}]`).value.trim();
-    return {n: g("n"), t: g("t"), w: g("w"), p: parseFloat(g("p")), f: g("f")};
-  }).filter(r => r.n && !isNaN(r.p) && r.p > 0);
-}
-
-/* ---------- Escenario: datos nuevos ---------- */
-function shocked(d){
-  const s = SC[cur], n = {...d};
-  if (s.kind === "cost") n.c = d.c * (1 + (parseFloat($("pc").value) || 0) / 100);
-  if (s.kind === "tech") n.m = d.m * (1 - (parseFloat($("pt").value) || 0) / 100);
-  if (s.kind === "free") for (const k of ["c", "m", "H", "w1", "w2"]) { const v = parseFloat($("f" + k).value); if (!isNaN(v)) n[k] = v; }
-  return n;
-}
-function extraHTML(d){
-  const s = SC[cur];
-  if (s.kind === "price") {
-    const o = d.P.map((p, i) => `<option value="${i}">${usd(p)}</option>`).join("");
-    return `<div class="shock">El precio pasa de <select id="pa">${o}</select> a <select id="pb">${o}</select></div>`;
-  }
-  if (s.kind === "cost") return `<div class="shock">El costo por unidad sube <input class="num" type="number" id="pc" value="20" step="5"> %</div>`;
-  if (s.kind === "tech") return `<div class="shock">Cada unidad les toma <input class="num" type="number" id="pt" value="25" step="5" min="0" max="90"> % menos de tiempo</div>`;
-  if (s.kind === "free") return `<div class="grid2" style="margin-top:6px">` + [["c", "Costo por unidad (USD)"], ["m", "Minutos por unidad"], ["H", "Horas por semana"], ["w1", "Valor de la primera hora"], ["w2", "Valor de la última hora"]].map(([k, l]) => `<span>${l}</span><input class="num" type="number" id="f${k}" value="${d[k]}">`).join("") + "</div>";
-  return "";
-}
-
-/* ---------- Gráfico ---------- */
-function stairs(u, x, y, top){
-  if (!u.mc.length) return "";
-  let s = `M${x(0)},${y(u.mc[0])}`;
-  u.mc.forEach((v, i) => { s += ` L${x(i + 1)},${y(v)}`; if (i + 1 < u.mc.length) s += ` L${x(i + 1)},${y(u.mc[i + 1])}`; });
-  return s + ` L${x(u.qmax)},${y(top)}`;
-}
-function draw(d, n, extra){
-  const W = 720, H = 380, L = 60, R = 24, T = 18, B = 48;
-  const u0 = units(d), u1 = n ? units(n) : null, cp = extra.comp || [];
-  const allP = [...d.P, ...u0.mc, ...(u1 ? u1.mc : []), ...cp.map(r => r.p)];
-  const top = Math.ceil(Math.max(...allP) * 1.1), qx = Math.max(u0.qmax, u1 ? u1.qmax : 0) * 1.35 + 1;
-  const x = q => L + q * (W - L - R) / qx, y = p => T + (top - p) * (H - T - B) / top;
-  let s = "";
-  const ps = niceStep(top), qs = Math.max(1, niceStep(qx));
-  for (let v = 0; v <= top; v += ps) s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#E6E1EE"/><text x="${L - 8}" y="${y(v) + 4}" font-size="12" text-anchor="end" fill="#6B4FA0">$${+v.toFixed(2)}</text>`;
-  for (let v = 0; v <= qx; v += qs) s += `<text x="${x(v)}" y="${H - 28}" font-size="12" text-anchor="middle" fill="#2B2B33">${v}</text>`;
-  s += `<line x1="${L}" x2="${L}" y1="${T}" y2="${H - B}" stroke="#9C94B0"/><line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="#9C94B0"/>`;
-  s += `<text x="${(L + W - R) / 2}" y="${H - 8}" font-size="12" text-anchor="middle" fill="#6B4FA0">Cantidad ofrecida (unidades por semana)</text>`;
-  s += `<text x="14" y="${(T + H - B) / 2}" font-size="12" text-anchor="middle" fill="#6B4FA0" transform="rotate(-90 14 ${(T + H - B) / 2})">Precio (USD)</text>`;
-  cp.forEach((r, i) => { s += `<line x1="${L}" x2="${W - R}" y1="${y(r.p)}" y2="${y(r.p)}" stroke="#1E6B3A" stroke-dasharray="2 4"/><text x="${W - R - 4}" y="${y(r.p) - 4}" font-size="11" text-anchor="end" fill="#1E6B3A">${esc(r.n.length > 13 ? r.n.slice(0, 12) + "…" : r.n)} ${usd(r.p)}</text>`; });
-  s += `<path d="${stairs(u0, x, y, top)}" fill="none" stroke="#3B2461" stroke-width="3"/>`;
-  if (u1) s += `<path d="${stairs(u1, x, y, top)}" fill="none" stroke="#EE7623" stroke-width="3" stroke-dasharray="7 5"/>`;
-  d.P.forEach(p => { const q = qty(u0, p); s += `<circle cx="${x(q)}" cy="${y(p)}" r="5" fill="#3B2461"><title>${usd(p)}: ${q} unidades</title></circle>`; });
-  if (u1) n.P.forEach(p => { const q = qty(u1, p); s += `<circle cx="${x(q)}" cy="${y(p)}" r="5" fill="#EE7623"><title>${usd(p)}: ${q} unidades</title></circle>`; });
-  if (extra.move) { const [a, b] = extra.move; s += `<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#EE7623"/></marker></defs><line x1="${x(qty(u0, a))}" y1="${y(a)}" x2="${x(qty(u0, b))}" y2="${y(b)}" stroke="#EE7623" stroke-width="2.5" marker-end="url(#ar)"/>`; }
-  const lx = L + 12; s += `<rect x="${lx}" y="${T + 4}" width="14" height="4" fill="#3B2461"/><text x="${lx + 20}" y="${T + 10}" font-size="12" fill="#2B2B33">Oferta con sus datos</text>`;
-  if (u1) s += `<rect x="${lx}" y="${T + 20}" width="14" height="4" fill="#EE7623"/><text x="${lx + 20}" y="${T + 26}" font-size="12" fill="#2B2B33">Oferta después del cambio</text>`;
-  return s;
-}
-function niceStep(r){ const raw = r / 6, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; }
-
-/* ---------- Resultado ---------- */
-function result(){
-  const d = readData(), err = checkData(d);
-  if (err) { $("dataerr").textContent = err; return null; }
-  $("dataerr").textContent = "";
-  const s = SC[cur], u0 = units(d);
-  let n = null, extra = {}, txt = "";
-  if (["cost", "tech", "free"].includes(s.kind)) { n = shocked(d); n.P = d.P; const e2 = checkData(n); if (e2) { $("dataerr").textContent = "Cambio: " + e2; return null; } }
-  const u1 = n ? units(n) : null;
-  if (s.kind === "price") { const a = d.P[+$("pa").value], b = d.P[+$("pb").value]; extra.move = [a, b]; txt = `El precio pasa de ${usd(a)} a ${usd(b)}: la cantidad ofrecida pasa de ${qty(u0, a)} a ${qty(u0, b)} unidades. La curva no se mueve.`; }
-  if (s.kind === "comp") { const cp = comps(); if (cp.length < 1) { $("dataerr").textContent = "Escriban al menos un oferente con nombre y precio en la tabla de la competencia."; return null; } extra.comp = cp;
-    const ps = cp.map(r => r.p), avg = ps.reduce((a, b) => a + b, 0) / ps.length;
-    txt = `Competencia: ${cp.length} ${cp.length === 1 ? "oferente, precio" : "oferentes, precios"}, precios de ${usd(Math.min(...ps))} a ${usd(Math.max(...ps))} (promedio ${usd(avg)}). Al precio promedio, su MIPYME ofrecería ${qty(u0, avg)} unidades por semana. ` + cp.map(r => `${r.n}: ${usd(r.p)}, ${qty(u0, r.p)} u.`).join("; "); }
-  // KPIs
-  const k = (u, lab) => `<div class="kpi"><span>${lab}: empiezan a vender desde</span><b>${usd(u.mc[0])}</b><span>Ofrecen el máximo (${u.qmax} u.) desde ${usd(u.mc[u.mc.length - 1])}</span></div>`;
-  $("kpis").innerHTML = k(u0, "Con sus datos") + (u1 ? k(u1, "Después del cambio") : "") +
-    `<div class="kpi"><span>Costo de la primera unidad</span><b style="font-size:16px">${usd(d.c)} insumos + ${usd(d.m / 60 * (d.w1 + (d.w2 - d.w1) * (d.m / 60) / d.H))} de su tiempo</b><span>El tiempo también es un costo: el de oportunidad</span></div>`;
-  // Tabla
-  let h = `<tr><th>Precio</th><th>Cantidad ofrecida</th>${u1 ? "<th>Después del cambio</th><th>Diferencia</th>" : ""}</tr>`;
-  d.P.forEach(p => { const a = qty(u0, p); h += `<tr><td>${usd(p)}</td><td>${a}</td>`; if (u1) { const b = qty(u1, p), df = b - a; h += `<td>${b}</td><td class="${df < 0 ? "neg" : df > 0 ? "pos" : ""}">${df > 0 ? "+" : ""}${df}</td>`; } h += "</tr>"; });
-  $("out").innerHTML = h;
-  if (u1) { const ch = d.P.map(p => qty(u1, p) - qty(u0, p)); txt = (s.kind === "cost" ? `El costo por unidad sube de ${usd(d.c)} a ${usd(n.c)}. ` : s.kind === "tech" ? `Los minutos por unidad bajan de ${num(d.m, 0)} a ${num(n.m, 1)}. ` : `Cambio: ${["c", "m", "H", "w1", "w2"].filter(q => n[q] !== d[q]).map(q => q + " de " + num(d[q]) + " a " + num(n[q])).join(", ") || "ninguno"}. `) +
-    `Cantidades a sus precios: ${d.P.map((p, i) => usd(p) + " → " + qty(u0, p) + " a " + qty(u1, p)).join("; ")}. Empiezan a vender desde ${usd(u1.mc[0])} (antes ${usd(u0.mc[0])}); máximo ${u1.qmax} u. (antes ${u0.qmax}). La curva ${ch.some(v => v > 0) && !ch.some(v => v < 0) ? "se mueve a la derecha" : ch.some(v => v < 0) && !ch.some(v => v > 0) ? "se mueve a la izquierda" : ch.every(v => v === 0) ? "no cambia a estos precios" : "cambia de forma"}.`; }
-  if (!txt) txt = `Tabla: ${d.P.map(p => usd(p) + " → " + qty(u0, p) + " u").join("; ")}. Empiezan a vender desde ${usd(u0.mc[0])}; máximo ${u0.qmax} unidades por semana desde ${usd(u0.mc[u0.mc.length - 1])}.`;
-  const svg = draw(d, n ? {...n, P: d.P} : null, extra);
-  $("chart").innerHTML = svg; $("results").classList.remove("hidden");
-  return {txt, svg};
-}
-
-/* ---------- Interfaz ---------- */
-function buildInputs(){
-  $("prices").innerHTML = Array.from({length: 6}, (_, i) => `<input class="num" type="number" step="0.25" min="0" aria-label="Precio ${i + 1}">`).join("");
-  let h = "<tr><th>Oferente</th><th>Mismo producto o sustituto</th><th>Dónde (tienda o en línea)</th><th>Precio (USD)</th><th>Fecha</th></tr>";
-  for (let r = 0; r < 5; r++) h += `<tr data-r="${r}"><td><input class="cell" data-f="n" aria-label="Oferente ${r + 1}"></td><td><input class="cell" data-f="t" aria-label="Tipo ${r + 1}"></td><td><input class="cell" data-f="w" aria-label="Dónde ${r + 1}"></td><td><input class="cell" data-f="p" type="number" step="0.25" min="0" aria-label="Precio ${r + 1}"></td><td><input class="cell" data-f="f" aria-label="Fecha ${r + 1}"></td></tr>`;
-  $("comp").innerHTML = h;
-}
-function save(){
-  const d = {prod: $("prod").value}; for (const k of ["c", "m", "H", "w1", "w2"]) d[k] = $(k).value;
-  d.P = [...document.querySelectorAll("#prices input")].map(i => i.value);
-  d.comp = [...document.querySelectorAll("#comp input")].map(i => i.value); d.team = $("team").value;
-  d.equipo = $("equipo").value; d.curso = $("curso").value;
-  localStorage.setItem(KEY + "datos", JSON.stringify(d));
-  const dir = document.querySelector("input[name=dir]:checked");
-  localStorage.setItem(KEY + "borrador", JSON.stringify({cur, dir: dir ? dir.value : "", pred: $("pred").value, expl: $("expl").value}));
-}
-function load(fromEx){
-  const s = fromEx ? null : JSON.parse(localStorage.getItem(KEY + "datos") || "null"), d = s || {...EX, comp: [], team: $("team").value, equipo: $("equipo").value, curso: $("curso").value};
-  $("equipo").value = d.equipo || ""; $("curso").value = d.curso || CURSO0;
-  $("prod").value = d.prod || ""; for (const k of ["c", "m", "H", "w1", "w2"]) $(k).value = d[k];
-  document.querySelectorAll("#prices input").forEach((el, i) => el.value = d.P[i] ?? "");
-  if (d.comp) document.querySelectorAll("#comp input").forEach((el, i) => el.value = d.comp[i] ?? "");
-  $("team").value = d.team || "";
-}
-function loadScenario(i){
-  cur = i; shown = false;
-  document.querySelectorAll("#tabs button").forEach((b, j) => b.classList.toggle("on", j === i));
-  const s = SC[i], d = readData();
-  $("question").textContent = s.q;
-  $("extra").innerHTML = extraHTML(d.P.length ? d : EX);
-  if (s.kind === "price" && d.P.length > 3) { $("pa").value = 2; $("pb").value = 3; }
-  $("dir").innerHTML = s.opts.map(([v, l]) => `<label><input type="radio" name="dir" value="${v}"> ${l}</label>`).join("");
-  $("expllbl").textContent = "Comparen el resultado con su predicción. " + s.ex;
-  $("pred").value = ""; $("expl").value = "";
-  $("results").classList.add("hidden"); $("save").disabled = true; $("needpred").textContent = ""; $("dataerr").textContent = "";
-}
-const getLog = () => JSON.parse(localStorage.getItem(KEY + "registro") || "[]");
-function renderLog(){
-  const log = getLog(), d = readData();
-  $("entries").innerHTML = log.length ? log.map(e => `<div class="entry"><b>Escenario ${esc(e.esc)}.</b> ${esc(e.q)}<br><b>Predicción:</b> ${e.dir ? esc(e.dir) + ". " : ""}${esc(e.pred)}<br><b>Resultado:</b> ${esc(e.res)}<br><b>Explicación:</b> ${esc(e.expl)}<svg viewBox="0 0 720 380" width="100%">${e.svg}</svg></div>`).join("") : '<div class="note">Todavía no hay escenarios guardados.</div>';
-  $("ph").innerHTML = `<b>Curso:</b> ${esc($("curso").value || "(sin curso)")}<br><b>Equipo n.º:</b> ${esc($("equipo").value || "—")} · <b>Integrantes:</b> ${esc($("team").value || "(sin nombres)")}<br><b>Producto:</b> ${esc(d.prod || "(sin nombre)")} · <b>Fecha de descarga:</b> ${new Date().toLocaleDateString("es-EC")}`;
-  $("pdata").innerHTML = `<table><tr><th>Dato</th><th>Valor</th></tr><tr><td>Costo de insumos o de compra por unidad</td><td>${isNaN(d.c) ? "—" : usd(d.c)}</td></tr><tr><td>Minutos por unidad</td><td>${isNaN(d.m) ? "—" : num(d.m, 0)}</td></tr><tr><td>Horas por semana</td><td>${isNaN(d.H) ? "—" : num(d.H, 0)}</td></tr><tr><td>Valor de la primera hora / de la última hora</td><td>${isNaN(d.w1) ? "—" : usd(d.w1)} / ${isNaN(d.w2) ? "—" : usd(d.w2)}</td></tr><tr><td>Precios de la encuesta</td><td>${d.P.map(usd).join(", ")}</td></tr></table>`;
-  const cp = comps();
-  $("pcomp").innerHTML = cp.length ? `<h2 style="margin-top:12px">Competencia</h2><table><tr><th>Oferente</th><th>Mismo producto o sustituto</th><th>Dónde</th><th>Precio</th><th>Fecha</th></tr>${cp.map(r => `<tr><td>${esc(r.n)}</td><td>${esc(r.t)}</td><td>${esc(r.w)}</td><td>${usd(r.p)}</td><td>${esc(r.f)}</td></tr>`).join("")}</table>` : "";
-}
-$("show").onclick = () => {
-  const dir = document.querySelector("input[name=dir]:checked");
-  if (!dir || $("pred").value.trim().length < 5) { $("needpred").textContent = "Primero marquen una opción y escriban su predicción."; return; }
-  $("needpred").textContent = "";
-  if (result()) { shown = true; $("save").disabled = false; }
-};
-$("save").onclick = () => {
-  if ($("expl").value.trim().length < 5) { alert("Escriban su explicación antes de guardar."); return; }
-  const r = result(); if (!r) return;
-  const dir = document.querySelector("input[name=dir]:checked");
-  const log = getLog(); log.push({esc: SC[cur].t, q: SC[cur].q, dir: dir ? dir.parentElement.textContent.trim() : "", pred: $("pred").value.trim(), res: r.txt, expl: $("expl").value.trim(), svg: r.svg});
-  localStorage.setItem(KEY + "registro", JSON.stringify(log)); renderLog(); $("save").disabled = true;
-};
-document.addEventListener("input", e => { if (e.target.closest("#prices") && SC[cur].kind === "price") { const a = $("pa").value, b = $("pb").value, d = readData(); $("extra").innerHTML = extraHTML(d.P.length ? d : EX); const n = $("pa").options.length; $("pa").value = Math.min(+a, n - 1); $("pb").value = Math.min(+b, n - 1); }
-  save(); if (shown && !e.target.closest("#log") && !["pred", "expl"].includes(e.target.id)) result(); if (e.target.closest("#comp") || e.target.id === "team" || e.target.id === "prod") renderLog(); });
-document.addEventListener("change", e => { if (shown && ["pa", "pb"].includes(e.target.id)) result(); });
-$("pdf").onclick = () => {
-  if (!$("team").value.trim() || !$("curso").value.trim()) { alert("Antes de descargar, escriban los nombres de los integrantes y el curso."); $("team").focus(); return; }
-  if (!getLog().length && !confirm("Todavía no han guardado ningún escenario. ¿Descargar igual?")) return;
-  renderLog(); window.print();
-};
-$("clear").onclick = () => { if (confirm("¿Borrar todo el registro del equipo?")) { localStorage.removeItem(KEY + "registro"); renderLog(); } };
-$("reset").onclick = () => { if (confirm("¿Volver a los datos de ejemplo? Se borran sus datos y su tabla de competencia; el registro se mantiene.")) { load(true); save(); loadScenario(cur); renderLog(); } };
-$("tabs").innerHTML = SC.map(s => `<button type="button">${s.t}</button>`).join("");
-document.querySelectorAll("#tabs button").forEach((b, i) => b.onclick = () => { loadScenario(i); save(); });
-buildInputs(); load(false);
-(() => { // recuperar el escenario en curso
-  const b = JSON.parse(localStorage.getItem(KEY + "borrador") || "null");
-  loadScenario(b && b.cur >= 0 && b.cur < SC.length ? b.cur : 0);
-  if (b) { const r = b.dir && document.querySelector(`input[name=dir][value="${b.dir}"]`); if (r) r.checked = true; $("pred").value = b.pred || ""; $("expl").value = b.expl || ""; }
-})();
-renderLog();
+<!doctype html><html lang="es"><head><script>/* Descarga directa fuera de Claude (GitHub Pages) */
+(function(){if(window.claude&&typeof window.claude.use==='function')return;
+function save(o){o=o||{};var n=o.filename||'archivo.pdf',d=o.data,t=/\.pdf$/i.test(n)?'application/pdf':(/\.json$/i.test(n)?'application/json':'application/octet-stream');
+var b=(d instanceof Blob)?d:new Blob([d],{type:t});var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;a.rel='noopener';
+document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},60000);return Promise.resolve({status:'delivered'})}
+window.claude={use:function(x){return Promise.resolve(x==='downloads'?{save:save}:null)}};})();
 </script>
-</body>
-</html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Oferta y competencia de mi MIPYME · Principios de Economía</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Avance 2 NI: oferta y competencia, 4 pasos + entrega, mismo estilo que el applet de demanda */
+:root{color-scheme:light;--bg:#EDE6F7;--card:#FFFFFF;--ink:#2B2B33;--mut:#5C5870;--pur:#3B2461;--pur2:#6B4FA0;--or:#EE7623;--ortx:#B8520F;--line:#C4B6DD;--lav:#E3D8F2;--ok:#2E7D32;--bad:#B3261E;--btn:#3B2461;--onbtn:#FFFFFF;--okbg:#E7F3E8;--badbg:#FBE9E7;
+--fd:'Space Grotesk','Segoe UI',Arial,sans-serif;--fb:'Inter','Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:15px;line-height:1.5;padding:0 0 48px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.hero{background:linear-gradient(135deg,#2E0B4A 0%,#45136C 55%,#5B2A96 100%);color:#fff;border-bottom:6px solid var(--or);padding:26px 0 22px}
+.hero .eyebrow{color:#FFB98A}.hero h1{color:#fff;margin:6px 0 8px}.hero .sub{color:#E8DFF6}
+.hero .pill{display:inline-block;margin-top:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;font-size:12px;color:#fff}
+.eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--ortx);font-weight:600}
+h1{font-family:var(--fd);font-size:30px;line-height:1.15;margin:4px 0 6px;color:var(--pur);text-wrap:balance}
+h2{font-family:var(--fd);font-size:23px;margin:0 0 6px;color:var(--pur);text-wrap:balance;padding-bottom:6px;border-bottom:3px solid var(--or);display:inline-block}
+h3{font-size:14px;margin:18px 0 6px;color:var(--pur);font-weight:600}
+p{margin:6px 0}.sub{color:var(--mut);max-width:65ch}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 18px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;border-bottom:1px solid var(--line)}
+nav button{font:inherit;font-size:13px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer}
+nav button[aria-current="true"]{background:var(--btn);color:var(--onbtn);border-color:var(--btn);box-shadow:0 2px 0 var(--or)}
+nav button[disabled]{opacity:.45;cursor:default}
+nav button .d{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin-right:6px}
+nav button .d.on{background:var(--ok)}
+section{display:none}section.act{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--pur2);border-radius:8px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(59,36,97,.10)}
+.tip{background:var(--lav);border-radius:8px;border-left:6px solid var(--or);padding:12px 14px;margin:12px 0}.tip b{color:var(--pur)}
+label.l{display:block;font-weight:600;font-size:13px;margin:12px 0 4px}
+input[type=text],input[type=number],textarea,select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);min-width:0}
+textarea{min-height:84px;resize:vertical}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--or);outline-offset:1px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.g2{grid-template-columns:1fr}}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border:1px solid var(--line);border-radius:6px;margin:6px 0;cursor:pointer;background:#fff}
+.opt:hover{border-color:var(--pur2);background:#F7F2FD}
+.opt input{margin-top:4px;accent-color:var(--btn)}.opt.dis{opacity:.75;cursor:default}
+.btn{font:inherit;font-weight:600;padding:9px 16px;border:0;border-radius:6px;background:var(--btn);color:var(--onbtn);cursor:pointer}
+.btn.sec{background:transparent;color:var(--pur);border:1px solid var(--line)}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn.or{background:#C84E08;color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.msg{font-size:13px;color:var(--mut);min-height:18px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;font-size:14px}
+th{color:var(--pur);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+td.l,th.l{text-align:left}
+.card svg,.sit svg{background:#FBF9FE;border:1px solid #E3D8F2;border-radius:6px}
+tr.hl td{background:var(--lav);font-weight:600}
+.pos{color:var(--ok);font-weight:600}.neg{color:var(--bad);font-weight:600}
+.ok{background:var(--okbg);border-radius:6px;padding:8px 12px;margin:8px 0}
+.no{background:var(--badbg);border-radius:6px;padding:8px 12px;margin:8px 0}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.charts{grid-template-columns:1fr}}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--mut);font-family:var(--fb);font-size:11px}
+.chk{list-style:none;padding:0;margin:8px 0}
+.chk li{padding:6px 0 6px 26px;position:relative;border-bottom:1px solid var(--line)}
+.chk li::before{content:"○";position:absolute;left:2px;color:var(--mut)}
+.chk li.y::before{content:"✓";color:var(--ok);font-weight:700}
+.stat{color:var(--mut);font-size:12px}
+.nx{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.how{border-left:6px solid var(--or);background:#fff;border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;box-shadow:0 1px 3px rgba(59,36,97,.10)}
+.how b{color:var(--ortx)}
+details.guia{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0}
+details.guia summary{cursor:pointer;font-weight:600;color:var(--pur)}
+details.guia ul,details.guia ol{margin:8px 0 0;padding-left:20px}details.guia li{margin:5px 0}
+.big{font-family:var(--fd);font-size:20px;color:var(--pur);font-weight:700}
+.sit{background:#fff;border:1px solid var(--line);border-left:6px solid var(--or);border-radius:8px;padding:12px 14px;margin-top:14px;box-shadow:0 1px 3px rgba(59,36,97,.10)}
+#obs .sit:first-child{border-left-color:var(--pur2)}
+#tab input,#tab2 input,#tab3 input{max-width:110px}#ctab input,#ctab select{min-width:90px}
+</style></head><body>
+<header class="hero"><div class="wrap">
+<div class="eyebrow">Principios de Economía · Negocios Internacionales</div>
+<h1>Oferta y competencia de su MIPYME</h1>
+<p class="sub">Avance 2 del trabajo práctico, en equipo. Con la encuesta averiguaron qué hacen los <b>clientes</b>; ahora averiguan qué hace el <b>vendedor</b>: cuánto vende a cada precio, contra quién compite y qué podría mover su oferta. Todos los datos salen de la entrevista al dueño y de precios que ustedes vieron.</p>
+<span class="pill">Se usa con la plantilla Excel «Oferta y competencia»</span>
+</div></header>
+<div class="wrap">
+<nav id="nav" aria-label="Pasos"></nav>
+
+<section id="s0"><h2>Equipo y MIPYME</h2>
+<div class="how"><b>Cómo funciona.</b><ol>
+<li>Antes, en la <a href="plantillas/Plantilla_oferta_competencia_MIPYME.xlsx" download>plantilla Excel (descárguenla aquí)</a>: entrevisten al dueño, copien los seis precios y las cantidades de su encuesta de demanda, y anoten la competencia.</li>
+<li>Aquí: carguen la plantilla (o escriban los datos) y avancen por los 4 pasos. En cada paso el applet les muestra un gráfico y les hace una o dos preguntas.</li>
+<li>En el paso 4 predicen antes de mirar: la predicción se bloquea.</li>
+<li>Al final descargan el PDF y lo entregan con el Excel y las evidencias. El avance se guarda solo en este navegador.</li></ol></div>
+<div class="card">
+<div class="row" style="margin-top:0"><label class="btn or" for="fx" style="margin:0">Cargar mi plantilla Excel</label><input type="file" id="fx" accept=".xlsx" hidden><span class="msg" id="mx">Opcional: llena todos los datos desde su Excel.</span></div>
+<label class="l" for="nombre">Integrantes (uno por línea)</label><textarea id="nombre" data-k="nombre" placeholder="Nombre y apellido de cada integrante"></textarea>
+<div class="g2">
+<div><label class="l" for="equipo">Número de equipo</label><input type="number" id="equipo" data-k="equipo" min="1" max="99" step="1" inputmode="numeric"></div>
+<div><label class="l" for="curso">Curso y paralelo</label><input type="text" id="curso" data-k="curso"></div>
+<div><label class="l" for="mipyme">Nombre de la MIPYME</label><input type="text" id="mipyme" data-k="mipyme"></div>
+<div><label class="l" for="prod">Producto o servicio (el de su encuesta de demanda)</label><input type="text" id="prod" data-k="prod"></div>
+</div><div id="m0" class="msg"></div></div>
+<details class="guia"><summary>Cómo se evalúa este avance</summary><ul>
+<li>Los datos son verificables: entrevista con fecha y evidencia, precios de la competencia con fecha y captura.</li>
+<li>La tabla de oferta está completa y se explica con el costo de oportunidad del dueño.</li>
+<li>Distinguen un movimiento a lo largo de la curva de un desplazamiento, con un determinante real.</li>
+<li>Comparan la oferta con su demanda y proponen una mejora para el PIS, anotando los supuestos.</li></ul></details>
+<div class="nx"><span></span><button class="btn" data-go="1">Paso 1: la oferta del dueño</button></div>
+</section>
+
+<section id="s1"><h2>Paso 1 · La oferta del dueño</h2>
+<div class="tip"><b>Qué hacer.</b> Copien de su entrevista los datos del dueño. En la tabla, escriban los <b>seis precios de su encuesta de demanda</b> (de menor a mayor) y, para cada uno, cuántas unidades por semana dijo el dueño que vendería. La columna de demanda la llenan en el paso 4; si ya la tienen, pueden escribirla ahora.</div>
+<div class="card"><div class="g2">
+<div><label class="l" for="ent">Persona entrevistada y cargo</label><input type="text" id="ent" data-k="ent"></div>
+<div><label class="l" for="fecha">Fecha de la entrevista</label><input type="text" id="fecha" data-k="fecha" placeholder="dd/mm/aaaa"></div>
+<div><label class="l" for="evid">Evidencia (foto, audio, enlace)</label><input type="text" id="evid" data-k="evid"></div>
+<div><label class="l" for="c">Costo de insumos o de compra por unidad (USD)</label><input type="number" id="c" data-k="c" step="0.01" min="0"></div>
+<div><label class="l" for="cf">Fuente del costo (factura, proveedor…)</label><input type="text" id="cf" data-k="cf"></div>
+<div><label class="l" for="min">Minutos de trabajo por unidad</label><input type="number" id="min" data-k="min" step="1" min="0"></div>
+<div><label class="l" for="cap">Capacidad máxima por semana (unidades)</label><input type="number" id="cap" data-k="cap" step="1" min="0"></div>
+<div><label class="l" for="pact">Precio actual de venta (USD)</label><input type="number" id="pact" data-k="pact" step="0.01" min="0"></div>
+<div><label class="l" for="vact">Ventas actuales por semana (unidades)</label><input type="number" id="vact" data-k="vact" step="1" min="0"></div>
+<div><label class="l" for="pmin">Precio mínimo al que todavía vendería (USD)</label><input type="number" id="pmin" data-k="pmin" step="0.01" min="0"></div>
+</div>
+<label class="l" for="porq">¿Por qué no vendería más barato? ¿A qué renuncia el dueño?</label><textarea id="porq" data-k="porq"></textarea></div>
+<div class="card"><h3>Tabla de oferta (por semana)</h3><div class="tw"><table id="tab"></table></div><div id="m1" class="msg"></div></div>
+<div class="card"><h3>Curva de oferta de su MIPYME</h3><div id="g1"></div><div id="k1"></div></div>
+<div class="card"><label class="l" for="r1">Pregunta 1. ¿La tabla cumple la ley de la oferta? Expliquen por qué el dueño ofrece más (o no) cuando sube el precio, usando su costo de insumos y el costo de oportunidad de su tiempo.</label><textarea id="r1" data-k="r1"></textarea></div>
+<div class="nx"><button class="btn sec" data-go="0">Atrás</button><button class="btn" data-go="2">Paso 2: la competencia</button></div>
+</section>
+
+<section id="s2"><h2>Paso 2 · La competencia</h2>
+<div class="tip"><b>Qué hacer.</b> Anoten de 3 a 5 negocios que venden <b>el mismo producto</b> o un <b>sustituto</b> (algo que el cliente compraría en su lugar). Cada precio con lugar, fecha y el nombre de su captura o foto.</div>
+<div class="card"><div class="tw"><table id="ctab"></table></div><div id="m2" class="msg"></div></div>
+<div class="card"><h3>Sus competidores frente a su oferta</h3><div id="g2"></div><div id="k2"></div></div>
+<div class="card"><label class="l" for="r2">Pregunta 2. A los precios de la competencia, ¿cuánto ofrecería su MIPYME? ¿Quién compite más de cerca y por qué? ¿Podría vender al precio promedio?</label><textarea id="r2" data-k="r2"></textarea></div>
+<div class="nx"><button class="btn sec" data-go="1">Atrás</button><button class="btn" data-go="3">Paso 3: un determinante</button></div>
+</section>
+
+<section id="s3"><h2>Paso 3 · Un determinante de la oferta</h2>
+<div class="tip"><b>Qué hacer.</b> Elijan <b>un</b> cambio real (o muy probable) para su MIPYME y su evidencia. <b>Primero predigan</b> y bloqueen. Después pregunten al dueño cuánto vendería a cada precio con ese cambio y escríbanlo en la tabla.</div>
+<div class="card">
+<label class="l" for="det">Determinante</label><select id="det" data-k="det"><option value="">Elijan…</option><option>Precio de los insumos</option><option>Tecnología</option><option>Expectativas</option><option>Número de vendedores</option></select>
+<label class="l" for="detq">¿Qué cambió o qué podría cambiar?</label><input type="text" id="detq" data-k="detq">
+<label class="l" for="detev">Evidencia y fuente</label><input type="text" id="detev" data-k="detev">
+<h3>Predicción: ¿qué pasa con la curva de oferta de su MIPYME?</h3><div id="opts"></div>
+<label class="l" for="predw">¿Por qué?</label><textarea id="predw" data-k="predw"></textarea>
+<div class="row"><button class="btn or" id="lock">Bloquear predicción</button><span class="msg" id="m3"></span></div></div>
+<div id="obs3" hidden>
+<div class="card"><h3>Lo que dijo el dueño después del cambio</h3><div class="tw"><table id="tab2"></table></div></div>
+<div class="card"><div id="g3"></div><div id="k3"></div></div>
+<div class="card"><label class="l" for="r3">Pregunta 3. Comparen lo que predijeron con lo que observaron. ¿Por qué este cambio desplaza la curva y un cambio del precio no?</label><textarea id="r3" data-k="r3"></textarea></div></div>
+<div class="nx"><button class="btn sec" data-go="2">Atrás</button><button class="btn" data-go="4">Paso 4: oferta frente a demanda</button></div>
+</section>
+
+<section id="s4"><h2>Paso 4 · Oferta frente a su demanda</h2>
+<div class="tip"><b>Qué hacer.</b> Escriban la cantidad demandada de su encuesta a cada precio (la misma tabla del avance 1). El applet compara, precio por precio, lo que piden los clientes con lo que ofrece el dueño.</div>
+<div class="card"><div class="tw"><table id="tab3"></table></div><div id="m4" class="msg"></div></div>
+<div class="card"><div id="g4"></div><div id="k4"></div></div>
+<div class="card">
+<label class="l" for="r4">Pregunta 4. ¿A qué precio se acercan más lo que piden los clientes y lo que ofrece el dueño? ¿Faltan o sobran unidades al precio actual?</label><textarea id="r4" data-k="r4"></textarea>
+<label class="l" for="r5">Pregunta 5. Aporte al PIS: ¿qué oportunidad de mejora comercial ven (precio, capacidad, costos, diferenciación frente a la competencia)? Apóyenla en un dato de este avance.</label><textarea id="r5" data-k="r5"></textarea>
+<label class="l" for="r6">Supuestos: ¿qué mantuvieron constante y qué limita sus datos? (por ejemplo, la encuesta es de una muestra, no de todo el mercado)</label><textarea id="r6" data-k="r6"></textarea></div>
+<div class="nx"><button class="btn sec" data-go="3">Atrás</button><button class="btn" data-go="5">Entregar</button></div>
+</section>
+
+<section id="s5"><h2>Entregar</h2>
+<div class="card"><h3>Lista de revisión</h3><ul class="chk" id="chk"></ul>
+<div class="row"><button class="btn" id="pdf">Descargar PDF</button><button class="btn sec" id="sv">Guardar archivo de avance</button><label class="btn sec" for="fj" style="margin:0">Cargar avance</label><input type="file" id="fj" accept=".json" hidden><button class="btn sec" id="rs">Empezar de cero</button></div>
+<div id="m5" class="msg"></div>
+<p class="stat">Entreguen el PDF junto con la plantilla Excel llena y las evidencias (fotos o capturas).</p></div>
+<div class="nx"><button class="btn sec" data-go="4">Atrás</button><span></span></div>
+</section>
+<p class="stat" id="saved"></p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+(function(){
+'use strict';
+var KEY='ofertaMipymeNI_v2',CURSO0='Principios de Economía · Negocios Internacionales, 2.º nivel';
+var COLS={pur:'#3B2461',lil:'#6B4FA0',or:'#EE7623',gr:'#2E7D32'};
+var PRED=[['der','Se mueve a la derecha: ofrece más a cada precio'],['izq','Se mueve a la izquierda: ofrece menos a cada precio'],['no','No se mueve: solo cambia la cantidad ofrecida']];
+var DETS=['Precio de los insumos','Tecnología','Expectativas','Número de vendedores'];
+var TXT=['nombre','equipo','curso','mipyme','prod','ent','fecha','evid','c','cf','min','cap','pact','vact','pmin','porq','r1','r2','det','detq','detev','predw','r3','r4','r5','r6'];
+function vacio(){var o={curso:CURSO0,P:['','','','','',''],Qd:['','','','','',''],Qs:['','','','','',''],Qs2:['','','','','',''],comp:[],pred:'',lock:false,ts:''};
+ TXT.forEach(function(k){if(!(k in o))o[k]=''});for(var i=0;i<5;i++)o.comp.push({n:'',t:'',w:'',p:'',f:'',e:''});return o}
+var S=vacio(),cur=0;
+function $(i){return document.getElementById(i)}
+function t(s){return String(s==null?'':s).trim().length}
+function nv(x){var v=parseFloat(String(x).replace(',','.'));return isFinite(v)?v:NaN}
+function fm(n,d){if(!isFinite(n))return '—';var r=Math.round(n*100)/100;return (d?r.toFixed(d):String(r)).replace('.',',')}
+function dn(n){return isFinite(n)?'$'+fm(n,2):'—'}
+function h(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function miembros(){return String(S.nombre||'').split(/\n|;/).map(function(x){return x.trim()}).filter(Boolean)}
+function guardar(){try{localStorage.setItem(KEY,JSON.stringify(S));$('saved').textContent='Avance guardado en este navegador a las '+new Date().toLocaleTimeString('es-EC',{hour:'2-digit',minute:'2-digit'})+'.'}catch(e){$('saved').textContent='Este navegador no permite guardar el avance. Descarguen el PDF o el archivo de avance antes de cerrar.'}}
+function cargar(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&typeof o==='object')S=Object.assign(vacio(),o)}}catch(e){}}
+
+/* ---------- datos derivados ---------- */
+function filas(){var r=[];for(var i=0;i<6;i++){var p=nv(S.P[i]);if(isFinite(p)&&p>0)r.push({i:i,p:p,qd:nv(S.Qd[i]),qs:nv(S.Qs[i]),qs2:nv(S.Qs2[i])})}return r}
+function ordenado(r){for(var i=1;i<r.length;i++)if(r[i].p<=r[i-1].p)return false;return true}
+function ley(r){var bad=[];for(var i=1;i<r.length;i++)if(isFinite(r[i].qs)&&isFinite(r[i-1].qs)&&r[i].qs<r[i-1].qs)bad.push(r[i].p);return bad}
+function qAt(r,key,P){/* cantidad ofrecida a un precio P: interpolación lineal entre los puntos del dueño */
+ var pts=r.filter(function(x){return isFinite(x[key])});if(!pts.length)return NaN;if(P<=pts[0].p)return P<pts[0].p?NaN:pts[0][key];
+ for(var i=1;i<pts.length;i++)if(P<=pts[i].p){var a=pts[i-1],b=pts[i];return a[key]+(b[key]-a[key])*(P-a.p)/(b.p-a.p)}return NaN}
+function comps(){return S.comp.filter(function(c){return t(c.n)&&nv(c.p)>0})}
+function obsDir(r){var up=0,dw=0,n=0;r.forEach(function(x){if(isFinite(x.qs)&&isFinite(x.qs2)){n++;if(x.qs2>x.qs)up++;if(x.qs2<x.qs)dw++}});if(!n)return '';return up&&dw?'forma':up?'der':dw?'izq':'no'}
+var DIRTXT={der:'se mueve a la derecha (más oferta a cada precio)',izq:'se mueve a la izquierda (menos oferta a cada precio)',no:'no se mueve',forma:'cambia de forma (sube en unos precios y baja en otros)'};
+
+/* ---------- gráfico SVG ---------- */
+function ticks(mx){var st=[.1,.2,.25,.5,1,2,2.5,5,10,20,25,50,100,200,250,500,1000],s=st[st.length-1];for(var i=0;i<st.length;i++)if(mx/st[i]<=6){s=st[i];break}var a=[];for(var v=0;v<=mx+1e-9;v+=s)a.push(Math.round(v*100)/100);return a}
+function escala(series,hl){var mq=1,mp=1;series.forEach(function(s){s.pts.forEach(function(p){mq=Math.max(mq,p.q);mp=Math.max(mp,p.p)})});(hl||[]).forEach(function(l){mp=Math.max(mp,l.p)});return{mq:mq*1.08,mp:mp*1.12}}
+function svg(series,hl,ttl){var W=640,H=330,L=54,R=18,T=30,B=46,g=escala(series,hl);
+ var X=function(q){return L+(W-L-R)*q/g.mq},Y=function(p){return T+(H-T-B)*(1-p/g.mp)},s='';
+ ticks(g.mq).forEach(function(v){s+='<line x1="'+X(v)+'" x2="'+X(v)+'" y1="'+T+'" y2="'+Y(0)+'" stroke="#E6E1EE"/><text x="'+X(v)+'" y="'+(Y(0)+15)+'" text-anchor="middle">'+fm(v)+'</text>'});
+ ticks(g.mp).forEach(function(v){s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#E6E1EE"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">$'+fm(v)+'</text>'});
+ s+='<line x1="'+L+'" x2="'+L+'" y1="'+T+'" y2="'+Y(0)+'" stroke="#2B2B33"/><line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="#2B2B33"/>';
+ s+='<text x="'+((L+W-R)/2)+'" y="'+(H-8)+'" text-anchor="middle">Cantidad por semana</text><text x="14" y="'+((T+H-B)/2)+'" text-anchor="middle" transform="rotate(-90 14 '+((T+H-B)/2)+')">Precio (USD)</text>';
+ (hl||[]).forEach(function(l,k){s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(l.p)+'" y2="'+Y(l.p)+'" stroke="'+l.col+'" stroke-dasharray="3 4"/><text x="'+(k%2?L+6:W-R-4)+'" y="'+(Y(l.p)-4)+'" text-anchor="'+(k%2?'start':'end')+'" style="fill:'+l.col+'">'+h(l.lab)+'</text>'});
+ var lx=L+8;series.forEach(function(sr,k){if(!sr.pts.length)return;var d=sr.pts.map(function(p,i){return(i?'L':'M')+X(p.q)+','+Y(p.p)}).join(' ');
+  s+='<path d="'+d+'" fill="none" stroke="'+sr.col+'" stroke-width="2.5"'+(sr.dash?' stroke-dasharray="7 5"':'')+'/>';
+  sr.pts.forEach(function(p){s+='<circle cx="'+X(p.q)+'" cy="'+Y(p.p)+'" r="4" fill="'+sr.col+'"><title>'+dn(p.p)+': '+fm(p.q)+'</title></circle>'});
+  s+='<rect x="'+lx+'" y="'+(8)+'" width="14" height="4" fill="'+sr.col+'"/><text x="'+(lx+18)+'" y="14">'+h(sr.lab)+'</text>';lx+=26+sr.lab.length*6.2});
+ return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+h(ttl)+'">'+s+'</svg>'}
+function serie(r,key){return r.filter(function(x){return isFinite(x[key])}).map(function(x){return{q:x[key],p:x.p}})}
+
+/* ---------- tablas ---------- */
+function tabla(){var h1='<tr><th>Precio (USD)</th><th>Cantidad ofrecida por la MIPYME</th><th>Margen sobre insumos</th></tr>';
+ for(var i=0;i<6;i++)h1+='<tr><td><input type="number" step="0.01" min="0" data-a="P" data-i="'+i+'" aria-label="Precio '+(i+1)+'"></td><td><input type="number" step="1" min="0" data-a="Qs" data-i="'+i+'" aria-label="Cantidad ofrecida '+(i+1)+'"></td><td id="mg'+i+'"></td></tr>';
+ $('tab').innerHTML=h1;
+ var h2='<tr><th>Precio</th><th>Antes del cambio</th><th>Después del cambio</th><th>Diferencia</th></tr>';
+ for(i=0;i<6;i++)h2+='<tr><td id="p2'+i+'"></td><td id="q2'+i+'"></td><td><input type="number" step="1" min="0" data-a="Qs2" data-i="'+i+'" aria-label="Cantidad después '+(i+1)+'"></td><td id="d2'+i+'"></td></tr>';
+ $('tab2').innerHTML=h2;
+ var h3='<tr><th>Precio</th><th>Cantidad demandada (su encuesta)</th><th>Cantidad ofrecida</th><th>Ofrecida − demandada</th><th class="l">A ese precio…</th></tr>';
+ for(i=0;i<6;i++)h3+='<tr><td id="p3'+i+'"></td><td><input type="number" step="1" min="0" data-a="Qd" data-i="'+i+'" aria-label="Cantidad demandada '+(i+1)+'"></td><td id="q3'+i+'"></td><td id="d3'+i+'"></td><td class="l" id="s3'+i+'"></td></tr>';
+ $('tab3').innerHTML=h3;
+ var hc='<tr><th class="l">Oferente</th><th>Mismo o sustituto</th><th class="l">Dónde</th><th>Precio (USD)</th><th>Fecha</th><th class="l">Evidencia</th></tr>';
+ for(i=0;i<5;i++)hc+='<tr><td><input type="text" data-c="n" data-i="'+i+'" aria-label="Oferente '+(i+1)+'"></td><td><select data-c="t" data-i="'+i+'" aria-label="Tipo '+(i+1)+'"><option value=""></option><option>Mismo producto</option><option>Sustituto</option></select></td><td><input type="text" data-c="w" data-i="'+i+'" aria-label="Dónde '+(i+1)+'"></td><td><input type="number" step="0.01" min="0" data-c="p" data-i="'+i+'" aria-label="Precio competidor '+(i+1)+'"></td><td><input type="text" data-c="f" data-i="'+i+'" aria-label="Fecha '+(i+1)+'"></td><td><input type="text" data-c="e" data-i="'+i+'" aria-label="Evidencia '+(i+1)+'"></td></tr>';
+ $('ctab').innerHTML=hc;
+ $('opts').innerHTML=PRED.map(function(o){return '<label class="opt"><input type="radio" name="pred" value="'+o[0]+'"> <span>'+o[1]+'</span></label>'}).join('')}
+
+/* ---------- pintar ---------- */
+function pintar(){var r=filas(),c=nv(S.c),cap=nv(S.cap);
+ // paso 1
+ for(var i=0;i<6;i++){var p=nv(S.P[i]);$('mg'+i).innerHTML=isFinite(p)&&isFinite(c)?'<span class="'+(p-c<0?'neg':'')+'">'+dn(p-c)+' ('+fm((p-c)/p*100,1)+' %)</span>':''}
+ var m=[];if(r.length&&!ordenado(r))m.push('Escriban los precios de menor a mayor.');var bad=ley(r);if(bad.length)m.push('A '+bad.map(dn).join(', ')+' el dueño ofrece menos que al precio anterior: revisen la respuesta o expliquen por qué.');
+ if(isFinite(cap)&&r.some(function(x){return x.qs>cap}))m.push('Alguna cantidad supera la capacidad máxima que dijo el dueño ('+fm(cap)+').');
+ $('m1').innerHTML=m.map(function(x){return '<div class="no">'+h(x)+'</div>'}).join('');
+ var hl1=[];if(isFinite(nv(S.pmin)))hl1.push({p:nv(S.pmin),lab:'Precio mínimo '+dn(nv(S.pmin)),col:COLS.or});if(isFinite(c))hl1.push({p:c,lab:'Costo de insumos '+dn(c),col:'#B3261E'});
+ $('g1').innerHTML=serie(r,'qs').length?svg([{pts:serie(r,'qs'),col:COLS.pur,lab:'Oferta (dueño)'}],hl1,'Curva de oferta'):'<p class="msg">Escriban al menos dos precios con su cantidad para ver la curva.</p>';
+ var k='';if(isFinite(nv(S.pmin))&&isFinite(c)){var dif=nv(S.pmin)-c;k+='<div class="ok">Entre el costo de insumos ('+dn(c)+') y el precio mínimo ('+dn(nv(S.pmin))+') hay '+dn(dif)+' por unidad: es lo que el dueño exige por su tiempo y su esfuerzo.';
+  if(nv(S.min)>0)k+=' Con '+fm(nv(S.min))+' minutos por unidad, equivale a <b>'+dn(dif/(nv(S.min)/60))+' por hora</b>. Compárenlo con lo que ganaría en su mejor alternativa: ese es su costo de oportunidad.';k+='</div>'}
+ $('k1').innerHTML=k;
+ // paso 2
+ var cp=comps(),ps=cp.map(function(x){return nv(x.p)});
+ var hl2=cp.map(function(x){return{p:nv(x.p),lab:(x.n.length>16?x.n.slice(0,15)+'…':x.n)+' '+dn(nv(x.p)),col:x.t==='Sustituto'?COLS.lil:COLS.gr}});
+ $('g2').innerHTML=serie(r,'qs').length?svg([{pts:serie(r,'qs'),col:COLS.pur,lab:'Oferta (dueño)'}],hl2,'Competencia'):'<p class="msg">Primero completen la tabla del paso 1.</p>';
+ var k2='';if(ps.length){var av=ps.reduce(function(a,b){return a+b},0)/ps.length,pa=nv(S.pact);
+  k2='<div class="ok">'+ps.length+(ps.length===1?' precio anotado':' precios anotados')+': de '+dn(Math.min.apply(null,ps))+' a '+dn(Math.max.apply(null,ps))+', promedio <b>'+dn(av)+'</b>.';
+  if(isFinite(pa)&&pa>0)k2+=' Su MIPYME vende a '+dn(pa)+': '+fm(Math.abs(pa-av)/av*100,1)+' % '+(pa>=av?'sobre':'bajo')+' el promedio; '+ps.filter(function(x){return x<pa}).length+' competidor(es) venden más barato.';
+  var qa=qAt(r,'qs',av);k2+=isFinite(qa)?' Al precio promedio, según su tabla, el dueño ofrecería unas <b>'+fm(Math.round(qa))+' unidades</b> por semana (aproximación entre los precios de la tabla).':' El precio promedio queda fuera de los precios de su tabla: no se puede leer la cantidad.';k2+='</div>'}
+ $('k2').innerHTML=k2;$('m2').textContent=cp.length<3?'Anoten al menos 3 oferentes con nombre y precio.':'';
+ // paso 3
+ document.querySelectorAll('input[name=pred]').forEach(function(x){x.checked=x.value===S.pred;x.disabled=S.lock;x.parentNode.classList.toggle('dis',S.lock)});
+ ['det','detq','detev','predw'].forEach(function(k){$(k).disabled=S.lock});
+ $('lock').disabled=S.lock;$('m3').textContent=S.lock?'Predicción bloqueada el '+S.ts+'.':'';$('obs3').hidden=!S.lock;
+ for(i=0;i<6;i++){var x=r.filter(function(z){return z.i===i})[0];$('p2'+i).textContent=x?dn(x.p):'';$('q2'+i).textContent=x&&isFinite(x.qs)?fm(x.qs):'';
+  var dd=x&&isFinite(x.qs)&&isFinite(x.qs2)?x.qs2-x.qs:NaN;$('d2'+i).innerHTML=isFinite(dd)?'<span class="'+(dd<0?'neg':dd>0?'pos':'')+'">'+(dd>0?'+':'')+fm(dd)+'</span>':''}
+ var od=obsDir(r);
+ $('g3').innerHTML=svg([{pts:serie(r,'qs'),col:COLS.pur,lab:'Antes'},{pts:serie(r,'qs2'),col:COLS.or,dash:1,lab:'Después del cambio'}],[],'Desplazamiento');
+ $('k3').innerHTML=od?'<div class="'+(od===S.pred?'ok':'no')+'">Observado: la curva '+DIRTXT[od]+'. Su predicción: '+(S.pred?DIRTXT[S.pred]:'—')+'. '+(od===S.pred?'Coincide.':'No coincide: explíquenlo en la pregunta 3.')+'</div>':'<p class="msg">Escriban la cantidad después del cambio a cada precio.</p>';
+ // paso 4
+ var near=null;
+ for(i=0;i<6;i++){x=r.filter(function(z){return z.i===i})[0];$('p3'+i).textContent=x?dn(x.p):'';$('q3'+i).textContent=x&&isFinite(x.qs)?fm(x.qs):'';
+  dd=x&&isFinite(x.qs)&&isFinite(x.qd)?x.qs-x.qd:NaN;$('d3'+i).innerHTML=isFinite(dd)?fm(dd):'';
+  $('s3'+i).innerHTML=isFinite(dd)?(dd<0?'<span class="neg">Faltan unidades (exceso de demanda)</span>':dd>0?'<span class="pos">Sobran unidades (exceso de oferta)</span>':'<b>Coinciden</b>'):'';
+  if(isFinite(dd)&&(!near||Math.abs(dd)<Math.abs(near.d)))near={p:x.p,d:dd}}
+ var hl4=isFinite(nv(S.pact))?[{p:nv(S.pact),lab:'Precio actual '+dn(nv(S.pact)),col:COLS.gr}]:[];
+ $('g4').innerHTML=svg([{pts:serie(r,'qd'),col:COLS.lil,lab:'Demanda (encuesta)'},{pts:serie(r,'qs'),col:COLS.pur,lab:'Oferta (dueño)'}],hl4,'Oferta y demanda');
+ $('k4').innerHTML=near?'<div class="ok">Ofrecida y demandada están más cerca a <b>'+dn(near.p)+'</b> (diferencia de '+fm(near.d)+' unidades). Recuerden: la demanda es la de su muestra, no la de todo el mercado.</div>':'';
+ $('m4').textContent=r.length&&!r.some(function(z){return isFinite(z.qd)})?'Escriban la cantidad demandada de su encuesta.':'';
+ // checklist y nav
+ var F=falt();$('chk').innerHTML=CHK.map(function(c,j){return '<li class="'+(F.indexOf(c)<0?'y':'')+'">'+c+'</li>'}).join('');
+ nav()}
+var CHK=['Integrantes, número de equipo y curso','Datos de la entrevista (persona, fecha, evidencia, costo y su fuente, precio mínimo)','Tabla de oferta con al menos 4 precios','Pregunta 1','Al menos 3 competidores con precio','Pregunta 2','Determinante con evidencia y predicción bloqueada','Cantidades después del cambio y pregunta 3','Cantidades demandadas de su encuesta','Preguntas 4 y 5 y supuestos'];
+function falt(){var r=filas(),f=[];
+ if(!miembros().length||!(parseInt(S.equipo,10)>=1)||!t(S.curso))f.push(CHK[0]);
+ if(!t(S.ent)||!t(S.fecha)||!t(S.evid)||!isFinite(nv(S.c))||!t(S.cf)||!isFinite(nv(S.pmin)))f.push(CHK[1]);
+ if(r.filter(function(x){return isFinite(x.qs)}).length<4)f.push(CHK[2]);if(t(S.r1)<20)f.push(CHK[3]);
+ if(comps().length<3)f.push(CHK[4]);if(t(S.r2)<20)f.push(CHK[5]);
+ if(!S.det||!t(S.detev)||!S.lock)f.push(CHK[6]);if(!obsDir(r)||t(S.r3)<20)f.push(CHK[7]);
+ if(r.filter(function(x){return isFinite(x.qd)}).length<4)f.push(CHK[8]);if(t(S.r4)<20||t(S.r5)<20||t(S.r6)<10)f.push(CHK[9]);return f}
+var NAVL=['Equipo','1 · Oferta','2 · Competencia','3 · Determinante','4 · Demanda','Entregar'];
+var OKS=[[0],[1,2,3],[4,5],[6,7],[8,9],[]];
+function nav(){var F=falt();$('nav').innerHTML=NAVL.map(function(l,i){var ok=OKS[i].length&&OKS[i].every(function(j){return F.indexOf(CHK[j])<0});if(i===5)ok=!F.length;
+ return '<button data-go="'+i+'"'+(i===cur?' aria-current="true"':'')+'><span class="d'+(ok?' on':'')+'"></span>'+l+'</button>'}).join('')}
+function ir(i){cur=i;document.querySelectorAll('section').forEach(function(s,j){s.classList.toggle('act',j===i)});nav();window.scrollTo(0,0)}
+
+function llenar(){TXT.forEach(function(k){if($(k))$(k).value=S[k]==null?'':S[k]});
+ document.querySelectorAll('[data-a]').forEach(function(el){el.value=S[el.dataset.a][+el.dataset.i]});
+ document.querySelectorAll('[data-c]').forEach(function(el){el.value=S.comp[+el.dataset.i][el.dataset.c]||''})}
+
+/* ---------- Excel ---------- */
+function celda(ws,a){var c=ws&&ws[a];if(!c)return '';return c.t==='n'?c.v:(c.w!=null?c.w:c.v)}
+function leerExcel(ev){var f=ev.target.files&&ev.target.files[0];ev.target.value='';if(!f)return;var m=$('mx');
+ if(!window.XLSX){m.textContent='No se pudo cargar el lector de Excel. Revisen su conexión o escriban los datos.';return}
+ var rd=new FileReader();rd.onload=function(){try{var wb=XLSX.read(rd.result,{type:'array'}),D=wb.Sheets['1 Datos'],O=wb.Sheets['2 Oferta'],C=wb.Sheets['3 Competencia'],T=wb.Sheets['4 Determinante'];
+  if(!D||!O||!C||!T)throw 0;
+  var map={curso:'B4',equipo:'B5',nombre:'B6',mipyme:'B7',prod:'B8',ent:'B10',fecha:'B11',evid:'B12',c:'B13',cf:'B14',min:'B15',cap:'B16',pact:'B17',vact:'B18',pmin:'B19',porq:'B20'};
+  Object.keys(map).forEach(function(k){var v=celda(D,map[k]);if(k==='fecha'&&D.B11&&D.B11.t==='n')v=D.B11.w||v;if(t(v))S[k]=String(v)});
+  S.nombre=String(S.nombre).split(/;|,/).map(function(x){return x.trim()}).filter(Boolean).join('\n');
+  for(var i=0;i<6;i++){var r=5+i;S.P[i]=String(celda(O,'A'+r));S.Qd[i]=String(celda(O,'B'+r));S.Qs[i]=String(celda(O,'C'+r));S.Qs2[i]=String(celda(O,'D'+r))}
+  for(i=0;i<5;i++){r=5+i;S.comp[i]={n:String(celda(C,'A'+r)),t:String(celda(C,'B'+r)),w:String(celda(C,'C'+r)),p:String(celda(C,'D'+r)),f:String(C['E'+r]&&C['E'+r].w||celda(C,'E'+r)),e:String(celda(C,'F'+r))}}
+  if(!S.lock){var dt=String(celda(T,'B4'));if(DETS.indexOf(dt)>=0)S.det=dt;['detq:B5','detev:B6','predw:B8'].forEach(function(z){var q=z.split(':'),v=celda(T,q[1]);if(t(v))S[q[0]]=String(v)});
+   var pr=String(celda(T,'B7'));S.pred=/derecha/i.test(pr)?'der':/izquierda/i.test(pr)?'izq':/no se mueve/i.test(pr)?'no':S.pred}
+  guardar();llenar();pintar();m.textContent='Plantilla cargada. Revisen cada paso.'+(S.lock?' La predicción ya estaba bloqueada: no se cambió.':'')}
+ catch(e){m.textContent='Ese archivo no es la plantilla «Oferta y competencia». Usen la plantilla sin cambiar los nombres de las hojas.'}};rd.readAsArrayBuffer(f)}
+
+/* ---------- PDF ---------- */
+function pdfBytes(){var J=window.jspdf&&window.jspdf.jsPDF;if(!J)return null;
+ var d=new J({unit:'mm',format:'a4'}),x0=16,w=178,y=16,P=[59,36,97],r=filas();
+ function np(){d.addPage();y=16}
+ function H(s){if(y>262)np();y+=2;d.setFont('helvetica','bold');d.setFontSize(11.5);d.setTextColor(P[0],P[1],P[2]);d.text(s,x0,y);y+=5.5}
+ function T(s,b,sz,col){d.setFont('helvetica',b?'bold':'normal');d.setFontSize(sz||10);if(col)d.setTextColor(col[0],col[1],col[2]);else d.setTextColor(30,30,36);
+  d.splitTextToSize(String(t(s)?s:'—').replace(/[−–]/g,'-').replace(/…/g,'...'),w).forEach(function(l){if(y>282)np();d.text(l,x0,y);y+=4.8});y+=.8}
+ function rgb(hx){return[parseInt(hx.slice(1,3),16),parseInt(hx.slice(3,5),16),parseInt(hx.slice(5,7),16)]}
+ function plot(series,hl,ttl){var cw=150,ch=62;if(y>282-ch-14)np();var px=x0,py=y+6,g=escala(series,hl),L=12,Bt=8;
+  var X=function(q){return px+L+(cw-L)*q/g.mq},Y=function(p){return py+(ch-Bt)*(1-p/g.mp)};
+  d.setFont('helvetica','bold');d.setFontSize(9);d.setTextColor(P[0],P[1],P[2]);d.text(ttl,px,py-2);
+  d.setFont('helvetica','normal');d.setFontSize(7);d.setTextColor(90,88,112);d.setDrawColor(215,208,228);d.setLineWidth(.15);
+  ticks(g.mq).forEach(function(v){d.line(X(v),py,X(v),Y(0));d.text(fm(v),X(v),Y(0)+3.5,{align:'center'})});
+  ticks(g.mp).forEach(function(v){d.line(px+L,Y(v),px+cw,Y(v));d.text('$'+fm(v),px+L-1.5,Y(v)+1,{align:'right'})});
+  d.setDrawColor(30,30,36);d.setLineWidth(.35);d.line(px+L,Y(0),px+cw,Y(0));d.line(px+L,py,px+L,Y(0));d.text('Cantidad por semana',px+L+(cw-L)/2,Y(0)+7,{align:'center'});
+  (hl||[]).forEach(function(l,k){var c=rgb(l.col);d.setDrawColor(c[0],c[1],c[2]);d.setLineWidth(.2);d.setLineDashPattern([1,1.2],0);d.line(px+L,Y(l.p),px+cw,Y(l.p));d.setLineDashPattern([],0);d.setTextColor(c[0],c[1],c[2]);d.text(String(l.lab).replace(/…/g,'...'),k%2?px+L+1:px+cw,Y(l.p)-1,{align:k%2?'left':'right'})});
+  var lx=px+cw+3,ly=py+3;series.forEach(function(s){if(!s.pts.length)return;var c=rgb(s.col);d.setDrawColor(c[0],c[1],c[2]);d.setFillColor(c[0],c[1],c[2]);d.setLineWidth(.7);if(s.dash)d.setLineDashPattern([2,1.5],0);
+   for(var i=1;i<s.pts.length;i++)d.line(X(s.pts[i-1].q),Y(s.pts[i-1].p),X(s.pts[i].q),Y(s.pts[i].p));d.setLineDashPattern([],0);s.pts.forEach(function(p){d.circle(X(p.q),Y(p.p),.8,'F')});
+   d.line(lx,ly,lx+5,ly);d.setTextColor(c[0],c[1],c[2]);d.text(d.splitTextToSize(s.lab,20),lx,ly+3.5);ly+=10});
+  y=py+ch+8}
+ var F=falt();
+ d.setFont('helvetica','bold');d.setFontSize(13);d.setTextColor(P[0],P[1],P[2]);d.text('UNIVERSIDAD INDOAMÉRICA · PRINCIPIOS DE ECONOMÍA',x0,y);y+=6.5;d.setFontSize(11);d.text('Avance 2: oferta y competencia de la MIPYME',x0,y);y+=2.5;d.setDrawColor(P[0],P[1],P[2]);d.setLineWidth(.4);d.line(x0,y,x0+w,y);y+=6;
+ T('Curso: '+S.curso);T('Equipo n.º: '+(S.equipo||'—'));T('Integrantes: '+miembros().join('; '));T('MIPYME: '+S.mipyme+' · Producto: '+S.prod);T('Fecha de descarga: '+new Date().toLocaleDateString('es-EC'));
+ T('Estado: '+(F.length?'INCOMPLETO. Falta: '+F.join('; ')+'.':'COMPLETO'),true,10,F.length?[179,38,30]:[46,125,50]);
+ H('Paso 1. La oferta del dueño');
+ T('Entrevista: '+S.ent+' · '+S.fecha+' · Evidencia: '+S.evid);
+ T('Costo de insumos por unidad: '+dn(nv(S.c))+' (fuente: '+(S.cf||'—')+'). Minutos por unidad: '+fm(nv(S.min))+'. Capacidad máxima: '+fm(nv(S.cap))+' por semana. Precio actual: '+dn(nv(S.pact))+'; ventas actuales: '+fm(nv(S.vact))+' por semana. Precio mínimo: '+dn(nv(S.pmin))+'.');
+ T('Por qué no vendería más barato: '+S.porq);
+ T('Tabla de oferta: '+(r.map(function(x){return dn(x.p)+' -> '+fm(x.qs)}).join('; ')||'—'));
+ var hl1=[];if(isFinite(nv(S.pmin)))hl1.push({p:nv(S.pmin),lab:'Precio mínimo',col:COLS.or});if(isFinite(nv(S.c)))hl1.push({p:nv(S.c),lab:'Costo de insumos',col:'#B3261E'});
+ if(serie(r,'qs').length)plot([{pts:serie(r,'qs'),col:COLS.pur,lab:'Oferta (dueño)'}],hl1,'Curva de oferta de la MIPYME');
+ T('Pregunta 1: '+S.r1);
+ H('Paso 2. La competencia');comps().forEach(function(c){T('- '+c.n+' ('+(c.t||'—')+'), '+(c.w||'—')+': '+dn(nv(c.p))+', visto el '+(c.f||'—')+'. Evidencia: '+(c.e||'—'),false,9.5)});
+ var k2=$('k2').textContent;if(t(k2))T(k2,false,9.5);
+ if(serie(r,'qs').length&&comps().length)plot([{pts:serie(r,'qs'),col:COLS.pur,lab:'Oferta (dueño)'}],comps().map(function(c){return{p:nv(c.p),lab:c.n.slice(0,18),col:c.t==='Sustituto'?COLS.lil:COLS.gr}}),'Competidores frente a la oferta');
+ T('Pregunta 2: '+S.r2);
+ H('Paso 3. Un determinante de la oferta');T('Determinante: '+(S.det||'—')+'. Cambio: '+S.detq+'. Evidencia: '+S.detev);
+ T('Predicción (bloqueada el '+(S.ts||'sin bloquear')+'): la curva '+(S.pred?DIRTXT[S.pred]:'—')+'. Por qué: '+S.predw);
+ var od=obsDir(r);if(S.lock&&od){T('Después del cambio: '+r.map(function(x){return dn(x.p)+' -> '+fm(x.qs)+' a '+fm(x.qs2)}).join('; '));T('Observado: la curva '+DIRTXT[od]+'. '+(od===S.pred?'Coincide con la predicción.':'No coincide con la predicción.'),true);
+  plot([{pts:serie(r,'qs'),col:COLS.pur,lab:'Antes'},{pts:serie(r,'qs2'),col:COLS.or,dash:1,lab:'Después'}],[],'Desplazamiento de la oferta')}
+ T('Pregunta 3: '+S.r3);
+ H('Paso 4. Oferta frente a la demanda de la encuesta');
+ T(r.map(function(x){return dn(x.p)+': demandada '+fm(x.qd)+', ofrecida '+fm(x.qs)}).join('; '),false,9.5);
+ if(serie(r,'qd').length)plot([{pts:serie(r,'qd'),col:COLS.lil,lab:'Demanda (encuesta)'},{pts:serie(r,'qs'),col:COLS.pur,lab:'Oferta (dueño)'}],isFinite(nv(S.pact))?[{p:nv(S.pact),lab:'Precio actual',col:COLS.gr}]:[],'Oferta y demanda');
+ T('Pregunta 4: '+S.r4);T('Pregunta 5 (aporte al PIS): '+S.r5);T('Supuestos: '+S.r6);
+ var n=d.getNumberOfPages();for(var i=1;i<=n;i++){d.setPage(i);d.setFont('helvetica','italic');d.setFontSize(8);d.setTextColor(90,88,112);d.text('Equipo '+(S.equipo||'—')+' · '+S.curso.replace(/·/g,'-')+' · página '+i+' de '+n,x0,291)}
+ return d.output('arraybuffer')}
+async function descargar(){var m=$('m5');m.textContent='';
+ if(!miembros().length||!t(S.curso)){m.textContent='Antes de descargar, escriban los integrantes y el curso (pantalla «Equipo»).';return}
+ var b=pdfBytes();if(!b){m.textContent='No se pudo generar el PDF (sin conexión al generador). Revisen su internet y vuelvan a intentar.';return}
+ var dl=null;try{dl=await window.claude.use('downloads')}catch(e){}
+ if(!dl){m.textContent='La descarga directa no está disponible aquí. Abran el enlace en Chrome o Safari.';return}
+ try{await dl.save({filename:'Avance2_oferta_equipo_'+(parseInt(S.equipo,10)||'sin_numero')+'.pdf',data:new Blob([b],{type:'application/pdf'})});m.textContent='PDF descargado.'+(falt().length?' Ojo: todavía está incompleto.':'')}catch(e){m.textContent='No se pudo descargar el PDF.'}}
+async function archivo(){var m=$('m5'),dl=null;try{dl=await window.claude.use('downloads')}catch(e){}
+ if(!dl){m.textContent='La descarga directa no está disponible aquí.';return}
+ try{await dl.save({filename:'Avance2_oferta_equipo'+(S.equipo||'')+'.json',data:JSON.stringify({app:'oferta-mipyme-ni',v:2,S:S})});m.textContent='Archivo de avance guardado: sirve para seguir en otro computador con «Cargar avance».'}catch(e){m.textContent='No se pudo guardar el archivo.'}}
+function leerJSON(ev){var f=ev.target.files&&ev.target.files[0];ev.target.value='';if(!f)return;var rd=new FileReader();rd.onload=function(){try{var o=JSON.parse(rd.result);if(!o||o.app!=='oferta-mipyme-ni'||!o.S)throw 0;S=Object.assign(vacio(),o.S);guardar();llenar();pintar();ir(0);$('m5').textContent='Avance cargado.'}catch(e){$('m5').textContent='Ese archivo no es un avance de este applet.'}};rd.readAsText(f)}
+
+/* ---------- eventos ---------- */
+document.addEventListener('input',function(e){var el=e.target;
+ if(el.dataset.k){S[el.dataset.k]=el.value}else if(el.dataset.a){S[el.dataset.a][+el.dataset.i]=el.value}else if(el.dataset.c){S.comp[+el.dataset.i][el.dataset.c]=el.value}else if(el.name==='pred'&&!S.lock){S.pred=el.value}else return;
+ guardar();pintar()});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)ir(+b.dataset.go)});
+$('lock').onclick=function(){var m=$('m3');if(!S.det||!t(S.detq)||!t(S.detev)){m.textContent='Elijan el determinante y escriban qué cambió y su evidencia.';return}
+ if(!S.pred||t(S.predw)<15){m.textContent='Marquen una predicción y expliquen por qué.';return}
+ if(!confirm('Después de bloquear no podrán cambiar la predicción. ¿Bloquear?'))return;
+ S.lock=true;S.ts=new Date().toLocaleString('es-EC');guardar();pintar()};
+$('fx').onchange=leerExcel;$('fj').onchange=leerJSON;$('pdf').onclick=descargar;$('sv').onclick=archivo;
+$('rs').onclick=function(){if(confirm('Se borra todo el avance de este navegador. ¿Seguir?')){S=vacio();guardar();llenar();pintar();ir(0)}};
+tabla();cargar();llenar();pintar();ir(0);
+})();
+</script>
+</body></html>
