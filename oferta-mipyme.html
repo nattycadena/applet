@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applet de oferta de mi MIPYME</title>
+<style>
+:root{--pur:#3B2461;--ora:#EE7623;--mut:#6B4FA0;--bd:#CFC6DD;--soft:#F4F1F9;--txt:#2B2B33;--neg:#B3261E}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--txt);background:#fff}
+header{background:var(--pur);color:#fff;padding:18px 24px}header h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:#E9E1F5;font-size:14px}
+main{max-width:1180px;margin:0 auto;padding:18px;display:grid;grid-template-columns:400px 1fr;gap:18px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+main>section{min-width:0}
+.card{border:1px solid var(--bd);border-radius:8px;padding:14px;background:#fff;margin-bottom:14px;overflow-x:auto}
+h2{font-size:16px;color:var(--pur);margin:0 0 10px}
+label{font-size:13px;font-weight:bold;color:var(--pur);display:block;margin:8px 0 4px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs button{flex:1 0 auto;border:1px solid var(--bd);background:#fff;color:var(--pur);padding:8px 10px;border-radius:6px;cursor:pointer;font-weight:bold}
+.tabs button.on{background:var(--pur);color:#fff;border-color:var(--pur)}
+.q{background:var(--soft);border-radius:6px;padding:10px;font-size:14px;margin:10px 0}
+textarea,input[type=text]{width:100%;border:1px solid var(--bd);border-radius:6px;padding:8px;font:inherit;font-size:14px}textarea{min-height:64px;resize:vertical}
+.choice{display:flex;flex-direction:column;gap:6px;font-size:14px}.choice label{display:block;font-weight:normal;color:var(--txt);margin:0}
+.btn{background:var(--ora);color:#fff;border:0;border-radius:6px;padding:9px 14px;font-weight:bold;cursor:pointer;margin-top:10px}.btn.sec{background:#fff;color:var(--pur);border:1px solid var(--pur)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+table{border-collapse:collapse;width:100%;font-size:13px}th{background:var(--pur);color:#fff;padding:6px;font-weight:bold}td{border:1px solid var(--bd);padding:5px;text-align:center}
+td:first-child{text-align:left}tr:nth-child(even) td{background:#FAF8FD}
+input.num{width:80px;border:1px solid var(--bd);border-radius:4px;padding:5px;text-align:right;font:inherit}
+input.cell{width:100%;border:1px solid var(--bd);border-radius:4px;padding:4px;font:inherit;font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;font-size:14px}
+.grid2 span small{display:block;color:var(--mut);font-size:12px}
+.prices{display:flex;gap:6px;flex-wrap:wrap}.prices input{width:64px}
+.neg{color:var(--neg);font-weight:bold}.pos{color:#1E6B3A;font-weight:bold}
+.hidden{display:none}.note{font-size:12px;color:var(--mut);margin-top:6px}.warn{font-size:13px;color:var(--neg);font-weight:bold;margin-top:6px}
+.kpis{display:flex;gap:10px;flex-wrap:wrap}.kpi{flex:1;min-width:150px;background:var(--soft);border-radius:8px;padding:10px}.kpi b{display:block;font-size:22px;color:var(--pur)}
+.kpi span{font-size:12px;color:var(--mut)}
+.shock{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;margin-top:6px}
+.entry{border-left:4px solid var(--ora);padding:6px 10px;margin:8px 0;background:#FFFAF6;font-size:13px;break-inside:avoid}
+.entry svg{max-width:520px;display:block;margin-top:6px}
+#printhead{display:none}
+@media print{header,main>section:first-child,#results,.noprint{display:none!important}main{display:block;padding:0}.card{border:0;padding:0}#printhead{display:block!important}.entry{background:#fff}}
+</style>
+</head>
+<body>
+<header><h1>Applet de oferta de mi MIPYME</h1><p>Principios de Economía · Negocios Internacionales · Universidad Indoamérica</p></header>
+<main>
+<section>
+  <div class="card">
+    <h2>1. Datos de su MIPYME</h2>
+    <label for="prod">Producto o servicio (el mismo de la tarea de demanda)</label>
+    <input type="text" id="prod" placeholder="Ejemplo: pulseras tejidas">
+    <div class="grid2" style="margin-top:10px">
+      <span>Costo de insumos o de compra por unidad (USD)<small>Lo que pagan por los materiales o por el producto.</small></span><input class="num" type="number" step="0.25" min="0" id="c">
+      <span>Minutos que les toma cada unidad<small>Hacerla o conseguirla, empacarla y entregarla.</small></span><input class="num" type="number" step="1" min="1" id="m">
+      <span>Horas por semana que pueden dedicar<small>El máximo que pueden trabajar en el negocio.</small></span><input class="num" type="number" step="1" min="1" id="H">
+      <span>Valor de su primera hora (USD)<small>La sacan de su tiempo libre: renuncian a poco.</small></span><input class="num" type="number" step="0.25" min="0" id="w1">
+      <span>Valor de su última hora (USD)<small>La sacan de estudiar, de otro trabajo o de dormir: renuncian a más.</small></span><input class="num" type="number" step="0.25" min="0" id="w2">
+    </div>
+    <label>Los seis precios de su encuesta de demanda (USD)</label>
+    <div class="prices" id="prices"></div>
+    <div class="warn" id="dataerr"></div>
+    <div class="note">Los datos de ejemplo son inventados. Cámbienlos por los de su MIPYME y anoten de dónde sale cada uno.</div>
+  </div>
+  <div class="card">
+    <h2>2. Elijan un escenario</h2>
+    <div class="tabs" id="tabs"></div>
+    <div class="q" id="question"></div>
+    <div id="extra"></div>
+  </div>
+  <div class="card">
+    <h2>3. Predigan antes de mirar</h2>
+    <div class="choice" id="dir"></div>
+    <label for="pred">¿Qué esperan y por qué?</label>
+    <textarea id="pred" placeholder="Escriban su predicción con sus palabras."></textarea>
+    <button class="btn" id="show">Ver resultado</button>
+    <div class="note" id="needpred"></div>
+  </div>
+  <div class="card">
+    <h2>4. Expliquen</h2>
+    <label for="expl" id="expllbl">Comparen el resultado con su predicción.</label>
+    <textarea id="expl"></textarea>
+    <button class="btn" id="save" disabled>Guardar en el registro</button>
+  </div>
+</section>
+<section>
+  <div class="card noprint" id="compcard">
+    <h2>Su competencia: oferentes y sustitutos</h2>
+    <table id="comp"></table>
+    <div class="note">Anoten de 3 a 5, con el precio que vieron y la fecha. Guarden una foto o captura de cada precio para su informe.</div>
+  </div>
+  <div id="results" class="hidden">
+    <div class="card"><div class="kpis" id="kpis"></div></div>
+    <div class="card"><h2>Curva de oferta (por semana)</h2><svg id="chart" viewBox="0 0 720 380" width="100%" role="img" aria-label="Curva de oferta de la MIPYME"></svg>
+      <div class="note">Cada escalón es una unidad más. La curva sube porque cada unidad extra usa horas que valen más para ustedes. La parte vertical es el máximo que pueden ofrecer con sus horas.</div></div>
+    <div class="card"><h2>Tabla de oferta</h2><table id="out"></table></div>
+  </div>
+  <div class="card" id="log">
+    <div id="printhead"><h2>Registro del equipo: applet de oferta</h2><p id="ph"></p><div id="pdata"></div><div id="pcomp"></div><h2>Escenarios</h2></div>
+    <h2 class="noprint">Registro del equipo</h2>
+    <div class="noprint"><label for="team">Nombres de los integrantes</label><input type="text" id="team" placeholder="Nombre 1, Nombre 2, Nombre 3, Nombre 4, Nombre 5">
+      <div class="grid2" style="margin-top:8px"><span>Número de equipo</span><input class="num" type="number" id="equipo" min="1" max="99" step="1" inputmode="numeric"></div>
+      <label for="curso">Curso y paralelo</label><input type="text" id="curso" value="Principios de Economía · Negocios Internacionales, 2.º nivel"></div>
+    <div id="entries"></div>
+    <button class="btn sec noprint" id="pdf">Descargar registro en PDF</button>
+    <button class="btn sec noprint" id="clear">Borrar registro</button>
+    <button class="btn sec noprint" id="reset">Volver a los datos de ejemplo</button>
+    <div class="note noprint">Al descargar, elijan «Guardar como PDF» en la ventana de impresión. El PDF lleva sus datos, su competencia y los escenarios guardados.</div>
+  </div>
+</section>
+</main>
+<script>
+const EX = {prod: "", c: 10, m: 60, H: 12, w1: 2, w2: 14, P: [8, 12, 16, 20, 25, 30]};
+const MOVE = [["der", "La curva se mueve a la derecha: ofrecen más a cada precio"], ["izq", "La curva se mueve a la izquierda: ofrecen menos a cada precio"], ["no", "La curva no se mueve: es un movimiento a lo largo de la curva"]];
+const SC = [
+ {t: "1. Su oferta", q: "Con sus datos, ¿ofrecen más unidades cuando el precio es más alto? ¿Desde qué precio empezarían a vender?", opts: [["mas", "A mayor precio, ofrecen más"], ["menos", "A mayor precio, ofrecen menos"], ["igual", "Ofrecen lo mismo a cualquier precio"]], ex: "¿Por qué ofrecen más a mayor precio? Usen el costo de oportunidad de sus horas. ¿Qué les impide ofrecer más que el máximo?"},
+ {t: "2. Sube el precio", q: "El precio de su producto sube. ¿Qué pasa con la curva de oferta?", opts: MOVE, ex: "¿Por qué un cambio del precio no mueve la curva? ¿Qué cambió en la tabla?", kind: "price"},
+ {t: "3. Suben los costos", q: "Sube el costo de los insumos o del producto que compran. ¿Qué pasa con la curva de oferta?", opts: MOVE, ex: "¿Cuántas unidades menos ofrecen a cada precio? ¿Desde qué precio empiezan a vender ahora?", kind: "cost"},
+ {t: "4. Nueva tecnología", q: "Consiguen una herramienta o un proveedor que les ahorra tiempo en cada unidad. ¿Qué pasa con la curva de oferta?", opts: MOVE, ex: "¿Por qué cambia el máximo que pueden ofrecer? ¿A qué precios cambia más la cantidad?", kind: "tech"},
+ {t: "5. Su competencia", q: "Llenen la tabla de su competencia (a la derecha). Comparen esos precios con su curva: ¿a esos precios les conviene ofrecer?", opts: [["dentro", "Los precios de la competencia caen en la parte de nuestra curva donde ya ofrecemos"], ["abajo", "Los precios de la competencia están por debajo del precio desde el que empezamos a vender"], ["arriba", "Los precios de la competencia están por encima del precio en el que ofrecemos el máximo"]], ex: "¿Quién compite más de cerca con ustedes y por qué? ¿Podrían vender al precio de la competencia?", kind: "comp"},
+ {t: "6. Su propio cambio", q: "Inventen un cambio que podría pasarle a su MIPYME (costos, tecnología u horas) y escriban los nuevos valores abajo.", opts: MOVE, ex: "¿Qué determinante de la oferta cambiaron? ¿Coincidió con su predicción?", kind: "free"}
+];
+let cur = 0, shown = false;
+const $ = id => document.getElementById(id);
+const num = (x, d = 2) => Number(x).toLocaleString("es-EC", {minimumFractionDigits: d, maximumFractionDigits: d});
+const usd = x => "$" + num(x);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const KEY = "oferta_mipyme_ni_v1_";
+const CURSO0 = "Principios de Economía · Negocios Internacionales, 2.º nivel";
+
+/* ---------- Modelo ----------
+   Unidad k usa las horas hasta k·m/60. El valor de la hora sube en línea recta de w1 (primera) a w2 (última hora disponible, H).
+   Costo de la unidad k = c + (m/60)·[w1 + (w2 − w1)·(k·m/60)/H].
+   Cantidad ofrecida a un precio P = número de unidades cuyo costo es ≤ P, hasta el máximo floor(H·60/m). */
+function units(d){
+  const qmax = Math.floor(d.H * 60 / d.m + 1e-9), mc = [];
+  for (let k = 1; k <= qmax; k++) mc.push(d.c + d.m / 60 * (d.w1 + (d.w2 - d.w1) * (k * d.m / 60) / d.H));
+  return {qmax, mc};
+}
+const qty = (u, P) => { let q = 0; for (const v of u.mc) { if (v <= P + 1e-9) q++; else break; } return q; };
+
+function readData(){
+  const d = {prod: $("prod").value.trim()};
+  for (const k of ["c", "m", "H", "w1", "w2"]) d[k] = parseFloat($(k).value);
+  d.P = [...document.querySelectorAll("#prices input")].map(i => parseFloat(i.value)).filter(v => !isNaN(v) && v > 0).sort((a, b) => a - b);
+  return d;
+}
+function checkData(d){
+  if ([d.c, d.m, d.H, d.w1, d.w2].some(v => isNaN(v))) return "Completen todos los datos de su MIPYME.";
+  if (d.c < 0 || d.w1 < 0 || d.w2 < 0) return "Los costos y los valores de la hora no pueden ser negativos.";
+  if (d.m <= 0 || d.H <= 0) return "Los minutos por unidad y las horas por semana deben ser mayores que cero.";
+  if (d.w2 < d.w1) return "La última hora debe valer igual o más que la primera: es la que más les cuesta.";
+  if (d.H * 60 / d.m < 1) return "Con esas horas no alcanzan a hacer ni una unidad por semana.";
+  if (d.H * 60 / d.m > 2000) return "Son más de 2000 unidades por semana: revisen los minutos por unidad.";
+  if (d.P.length < 2) return "Escriban al menos dos precios.";
+  return "";
+}
+function comps(){
+  return [...document.querySelectorAll("#comp tr[data-r]")].map(tr => {
+    const g = n => tr.querySelector(`[data-f=${n}]`).value.trim();
+    return {n: g("n"), t: g("t"), w: g("w"), p: parseFloat(g("p")), f: g("f")};
+  }).filter(r => r.n && !isNaN(r.p) && r.p > 0);
+}
+
+/* ---------- Escenario: datos nuevos ---------- */
+function shocked(d){
+  const s = SC[cur], n = {...d};
+  if (s.kind === "cost") n.c = d.c * (1 + (parseFloat($("pc").value) || 0) / 100);
+  if (s.kind === "tech") n.m = d.m * (1 - (parseFloat($("pt").value) || 0) / 100);
+  if (s.kind === "free") for (const k of ["c", "m", "H", "w1", "w2"]) { const v = parseFloat($("f" + k).value); if (!isNaN(v)) n[k] = v; }
+  return n;
+}
+function extraHTML(d){
+  const s = SC[cur];
+  if (s.kind === "price") {
+    const o = d.P.map((p, i) => `<option value="${i}">${usd(p)}</option>`).join("");
+    return `<div class="shock">El precio pasa de <select id="pa">${o}</select> a <select id="pb">${o}</select></div>`;
+  }
+  if (s.kind === "cost") return `<div class="shock">El costo por unidad sube <input class="num" type="number" id="pc" value="20" step="5"> %</div>`;
+  if (s.kind === "tech") return `<div class="shock">Cada unidad les toma <input class="num" type="number" id="pt" value="25" step="5" min="0" max="90"> % menos de tiempo</div>`;
+  if (s.kind === "free") return `<div class="grid2" style="margin-top:6px">` + [["c", "Costo por unidad (USD)"], ["m", "Minutos por unidad"], ["H", "Horas por semana"], ["w1", "Valor de la primera hora"], ["w2", "Valor de la última hora"]].map(([k, l]) => `<span>${l}</span><input class="num" type="number" id="f${k}" value="${d[k]}">`).join("") + "</div>";
+  return "";
+}
+
+/* ---------- Gráfico ---------- */
+function stairs(u, x, y, top){
+  if (!u.mc.length) return "";
+  let s = `M${x(0)},${y(u.mc[0])}`;
+  u.mc.forEach((v, i) => { s += ` L${x(i + 1)},${y(v)}`; if (i + 1 < u.mc.length) s += ` L${x(i + 1)},${y(u.mc[i + 1])}`; });
+  return s + ` L${x(u.qmax)},${y(top)}`;
+}
+function draw(d, n, extra){
+  const W = 720, H = 380, L = 60, R = 24, T = 18, B = 48;
+  const u0 = units(d), u1 = n ? units(n) : null, cp = extra.comp || [];
+  const allP = [...d.P, ...u0.mc, ...(u1 ? u1.mc : []), ...cp.map(r => r.p)];
+  const top = Math.ceil(Math.max(...allP) * 1.1), qx = Math.max(u0.qmax, u1 ? u1.qmax : 0) * 1.35 + 1;
+  const x = q => L + q * (W - L - R) / qx, y = p => T + (top - p) * (H - T - B) / top;
+  let s = "";
+  const ps = niceStep(top), qs = Math.max(1, niceStep(qx));
+  for (let v = 0; v <= top; v += ps) s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#E6E1EE"/><text x="${L - 8}" y="${y(v) + 4}" font-size="12" text-anchor="end" fill="#6B4FA0">$${+v.toFixed(2)}</text>`;
+  for (let v = 0; v <= qx; v += qs) s += `<text x="${x(v)}" y="${H - 28}" font-size="12" text-anchor="middle" fill="#2B2B33">${v}</text>`;
+  s += `<line x1="${L}" x2="${L}" y1="${T}" y2="${H - B}" stroke="#9C94B0"/><line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="#9C94B0"/>`;
+  s += `<text x="${(L + W - R) / 2}" y="${H - 8}" font-size="12" text-anchor="middle" fill="#6B4FA0">Cantidad ofrecida (unidades por semana)</text>`;
+  s += `<text x="14" y="${(T + H - B) / 2}" font-size="12" text-anchor="middle" fill="#6B4FA0" transform="rotate(-90 14 ${(T + H - B) / 2})">Precio (USD)</text>`;
+  cp.forEach((r, i) => { s += `<line x1="${L}" x2="${W - R}" y1="${y(r.p)}" y2="${y(r.p)}" stroke="#1E6B3A" stroke-dasharray="2 4"/><text x="${W - R - 4}" y="${y(r.p) - 4}" font-size="11" text-anchor="end" fill="#1E6B3A">${esc(r.n.length > 13 ? r.n.slice(0, 12) + "…" : r.n)} ${usd(r.p)}</text>`; });
+  s += `<path d="${stairs(u0, x, y, top)}" fill="none" stroke="#3B2461" stroke-width="3"/>`;
+  if (u1) s += `<path d="${stairs(u1, x, y, top)}" fill="none" stroke="#EE7623" stroke-width="3" stroke-dasharray="7 5"/>`;
+  d.P.forEach(p => { const q = qty(u0, p); s += `<circle cx="${x(q)}" cy="${y(p)}" r="5" fill="#3B2461"><title>${usd(p)}: ${q} unidades</title></circle>`; });
+  if (u1) n.P.forEach(p => { const q = qty(u1, p); s += `<circle cx="${x(q)}" cy="${y(p)}" r="5" fill="#EE7623"><title>${usd(p)}: ${q} unidades</title></circle>`; });
+  if (extra.move) { const [a, b] = extra.move; s += `<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#EE7623"/></marker></defs><line x1="${x(qty(u0, a))}" y1="${y(a)}" x2="${x(qty(u0, b))}" y2="${y(b)}" stroke="#EE7623" stroke-width="2.5" marker-end="url(#ar)"/>`; }
+  const lx = L + 12; s += `<rect x="${lx}" y="${T + 4}" width="14" height="4" fill="#3B2461"/><text x="${lx + 20}" y="${T + 10}" font-size="12" fill="#2B2B33">Oferta con sus datos</text>`;
+  if (u1) s += `<rect x="${lx}" y="${T + 20}" width="14" height="4" fill="#EE7623"/><text x="${lx + 20}" y="${T + 26}" font-size="12" fill="#2B2B33">Oferta después del cambio</text>`;
+  return s;
+}
+function niceStep(r){ const raw = r / 6, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; }
+
+/* ---------- Resultado ---------- */
+function result(){
+  const d = readData(), err = checkData(d);
+  if (err) { $("dataerr").textContent = err; return null; }
+  $("dataerr").textContent = "";
+  const s = SC[cur], u0 = units(d);
+  let n = null, extra = {}, txt = "";
+  if (["cost", "tech", "free"].includes(s.kind)) { n = shocked(d); n.P = d.P; const e2 = checkData(n); if (e2) { $("dataerr").textContent = "Cambio: " + e2; return null; } }
+  const u1 = n ? units(n) : null;
+  if (s.kind === "price") { const a = d.P[+$("pa").value], b = d.P[+$("pb").value]; extra.move = [a, b]; txt = `El precio pasa de ${usd(a)} a ${usd(b)}: la cantidad ofrecida pasa de ${qty(u0, a)} a ${qty(u0, b)} unidades. La curva no se mueve.`; }
+  if (s.kind === "comp") { const cp = comps(); if (cp.length < 1) { $("dataerr").textContent = "Escriban al menos un oferente con nombre y precio en la tabla de la competencia."; return null; } extra.comp = cp;
+    const ps = cp.map(r => r.p), avg = ps.reduce((a, b) => a + b, 0) / ps.length;
+    txt = `Competencia: ${cp.length} ${cp.length === 1 ? "oferente, precio" : "oferentes, precios"}, precios de ${usd(Math.min(...ps))} a ${usd(Math.max(...ps))} (promedio ${usd(avg)}). Al precio promedio, su MIPYME ofrecería ${qty(u0, avg)} unidades por semana. ` + cp.map(r => `${r.n}: ${usd(r.p)}, ${qty(u0, r.p)} u.`).join("; "); }
+  // KPIs
+  const k = (u, lab) => `<div class="kpi"><span>${lab}: empiezan a vender desde</span><b>${usd(u.mc[0])}</b><span>Ofrecen el máximo (${u.qmax} u.) desde ${usd(u.mc[u.mc.length - 1])}</span></div>`;
+  $("kpis").innerHTML = k(u0, "Con sus datos") + (u1 ? k(u1, "Después del cambio") : "") +
+    `<div class="kpi"><span>Costo de la primera unidad</span><b style="font-size:16px">${usd(d.c)} insumos + ${usd(d.m / 60 * (d.w1 + (d.w2 - d.w1) * (d.m / 60) / d.H))} de su tiempo</b><span>El tiempo también es un costo: el de oportunidad</span></div>`;
+  // Tabla
+  let h = `<tr><th>Precio</th><th>Cantidad ofrecida</th>${u1 ? "<th>Después del cambio</th><th>Diferencia</th>" : ""}</tr>`;
+  d.P.forEach(p => { const a = qty(u0, p); h += `<tr><td>${usd(p)}</td><td>${a}</td>`; if (u1) { const b = qty(u1, p), df = b - a; h += `<td>${b}</td><td class="${df < 0 ? "neg" : df > 0 ? "pos" : ""}">${df > 0 ? "+" : ""}${df}</td>`; } h += "</tr>"; });
+  $("out").innerHTML = h;
+  if (u1) { const ch = d.P.map(p => qty(u1, p) - qty(u0, p)); txt = (s.kind === "cost" ? `El costo por unidad sube de ${usd(d.c)} a ${usd(n.c)}. ` : s.kind === "tech" ? `Los minutos por unidad bajan de ${num(d.m, 0)} a ${num(n.m, 1)}. ` : `Cambio: ${["c", "m", "H", "w1", "w2"].filter(q => n[q] !== d[q]).map(q => q + " de " + num(d[q]) + " a " + num(n[q])).join(", ") || "ninguno"}. `) +
+    `Cantidades a sus precios: ${d.P.map((p, i) => usd(p) + " → " + qty(u0, p) + " a " + qty(u1, p)).join("; ")}. Empiezan a vender desde ${usd(u1.mc[0])} (antes ${usd(u0.mc[0])}); máximo ${u1.qmax} u. (antes ${u0.qmax}). La curva ${ch.some(v => v > 0) && !ch.some(v => v < 0) ? "se mueve a la derecha" : ch.some(v => v < 0) && !ch.some(v => v > 0) ? "se mueve a la izquierda" : ch.every(v => v === 0) ? "no cambia a estos precios" : "cambia de forma"}.`; }
+  if (!txt) txt = `Tabla: ${d.P.map(p => usd(p) + " → " + qty(u0, p) + " u").join("; ")}. Empiezan a vender desde ${usd(u0.mc[0])}; máximo ${u0.qmax} unidades por semana desde ${usd(u0.mc[u0.mc.length - 1])}.`;
+  const svg = draw(d, n ? {...n, P: d.P} : null, extra);
+  $("chart").innerHTML = svg; $("results").classList.remove("hidden");
+  return {txt, svg};
+}
+
+/* ---------- Interfaz ---------- */
+function buildInputs(){
+  $("prices").innerHTML = Array.from({length: 6}, (_, i) => `<input class="num" type="number" step="0.25" min="0" aria-label="Precio ${i + 1}">`).join("");
+  let h = "<tr><th>Oferente</th><th>Mismo producto o sustituto</th><th>Dónde (tienda o en línea)</th><th>Precio (USD)</th><th>Fecha</th></tr>";
+  for (let r = 0; r < 5; r++) h += `<tr data-r="${r}"><td><input class="cell" data-f="n" aria-label="Oferente ${r + 1}"></td><td><input class="cell" data-f="t" aria-label="Tipo ${r + 1}"></td><td><input class="cell" data-f="w" aria-label="Dónde ${r + 1}"></td><td><input class="cell" data-f="p" type="number" step="0.25" min="0" aria-label="Precio ${r + 1}"></td><td><input class="cell" data-f="f" aria-label="Fecha ${r + 1}"></td></tr>`;
+  $("comp").innerHTML = h;
+}
+function save(){
+  const d = {prod: $("prod").value}; for (const k of ["c", "m", "H", "w1", "w2"]) d[k] = $(k).value;
+  d.P = [...document.querySelectorAll("#prices input")].map(i => i.value);
+  d.comp = [...document.querySelectorAll("#comp input")].map(i => i.value); d.team = $("team").value;
+  d.equipo = $("equipo").value; d.curso = $("curso").value;
+  localStorage.setItem(KEY + "datos", JSON.stringify(d));
+  const dir = document.querySelector("input[name=dir]:checked");
+  localStorage.setItem(KEY + "borrador", JSON.stringify({cur, dir: dir ? dir.value : "", pred: $("pred").value, expl: $("expl").value}));
+}
+function load(fromEx){
+  const s = fromEx ? null : JSON.parse(localStorage.getItem(KEY + "datos") || "null"), d = s || {...EX, comp: [], team: $("team").value, equipo: $("equipo").value, curso: $("curso").value};
+  $("equipo").value = d.equipo || ""; $("curso").value = d.curso || CURSO0;
+  $("prod").value = d.prod || ""; for (const k of ["c", "m", "H", "w1", "w2"]) $(k).value = d[k];
+  document.querySelectorAll("#prices input").forEach((el, i) => el.value = d.P[i] ?? "");
+  if (d.comp) document.querySelectorAll("#comp input").forEach((el, i) => el.value = d.comp[i] ?? "");
+  $("team").value = d.team || "";
+}
+function loadScenario(i){
+  cur = i; shown = false;
+  document.querySelectorAll("#tabs button").forEach((b, j) => b.classList.toggle("on", j === i));
+  const s = SC[i], d = readData();
+  $("question").textContent = s.q;
+  $("extra").innerHTML = extraHTML(d.P.length ? d : EX);
+  if (s.kind === "price" && d.P.length > 3) { $("pa").value = 2; $("pb").value = 3; }
+  $("dir").innerHTML = s.opts.map(([v, l]) => `<label><input type="radio" name="dir" value="${v}"> ${l}</label>`).join("");
+  $("expllbl").textContent = "Comparen el resultado con su predicción. " + s.ex;
+  $("pred").value = ""; $("expl").value = "";
+  $("results").classList.add("hidden"); $("save").disabled = true; $("needpred").textContent = ""; $("dataerr").textContent = "";
+}
+const getLog = () => JSON.parse(localStorage.getItem(KEY + "registro") || "[]");
+function renderLog(){
+  const log = getLog(), d = readData();
+  $("entries").innerHTML = log.length ? log.map(e => `<div class="entry"><b>Escenario ${esc(e.esc)}.</b> ${esc(e.q)}<br><b>Predicción:</b> ${e.dir ? esc(e.dir) + ". " : ""}${esc(e.pred)}<br><b>Resultado:</b> ${esc(e.res)}<br><b>Explicación:</b> ${esc(e.expl)}<svg viewBox="0 0 720 380" width="100%">${e.svg}</svg></div>`).join("") : '<div class="note">Todavía no hay escenarios guardados.</div>';
+  $("ph").innerHTML = `<b>Curso:</b> ${esc($("curso").value || "(sin curso)")}<br><b>Equipo n.º:</b> ${esc($("equipo").value || "—")} · <b>Integrantes:</b> ${esc($("team").value || "(sin nombres)")}<br><b>Producto:</b> ${esc(d.prod || "(sin nombre)")} · <b>Fecha de descarga:</b> ${new Date().toLocaleDateString("es-EC")}`;
+  $("pdata").innerHTML = `<table><tr><th>Dato</th><th>Valor</th></tr><tr><td>Costo de insumos o de compra por unidad</td><td>${isNaN(d.c) ? "—" : usd(d.c)}</td></tr><tr><td>Minutos por unidad</td><td>${isNaN(d.m) ? "—" : num(d.m, 0)}</td></tr><tr><td>Horas por semana</td><td>${isNaN(d.H) ? "—" : num(d.H, 0)}</td></tr><tr><td>Valor de la primera hora / de la última hora</td><td>${isNaN(d.w1) ? "—" : usd(d.w1)} / ${isNaN(d.w2) ? "—" : usd(d.w2)}</td></tr><tr><td>Precios de la encuesta</td><td>${d.P.map(usd).join(", ")}</td></tr></table>`;
+  const cp = comps();
+  $("pcomp").innerHTML = cp.length ? `<h2 style="margin-top:12px">Competencia</h2><table><tr><th>Oferente</th><th>Mismo producto o sustituto</th><th>Dónde</th><th>Precio</th><th>Fecha</th></tr>${cp.map(r => `<tr><td>${esc(r.n)}</td><td>${esc(r.t)}</td><td>${esc(r.w)}</td><td>${usd(r.p)}</td><td>${esc(r.f)}</td></tr>`).join("")}</table>` : "";
+}
+$("show").onclick = () => {
+  const dir = document.querySelector("input[name=dir]:checked");
+  if (!dir || $("pred").value.trim().length < 5) { $("needpred").textContent = "Primero marquen una opción y escriban su predicción."; return; }
+  $("needpred").textContent = "";
+  if (result()) { shown = true; $("save").disabled = false; }
+};
+$("save").onclick = () => {
+  if ($("expl").value.trim().length < 5) { alert("Escriban su explicación antes de guardar."); return; }
+  const r = result(); if (!r) return;
+  const dir = document.querySelector("input[name=dir]:checked");
+  const log = getLog(); log.push({esc: SC[cur].t, q: SC[cur].q, dir: dir ? dir.parentElement.textContent.trim() : "", pred: $("pred").value.trim(), res: r.txt, expl: $("expl").value.trim(), svg: r.svg});
+  localStorage.setItem(KEY + "registro", JSON.stringify(log)); renderLog(); $("save").disabled = true;
+};
+document.addEventListener("input", e => { if (e.target.closest("#prices") && SC[cur].kind === "price") { const a = $("pa").value, b = $("pb").value, d = readData(); $("extra").innerHTML = extraHTML(d.P.length ? d : EX); const n = $("pa").options.length; $("pa").value = Math.min(+a, n - 1); $("pb").value = Math.min(+b, n - 1); }
+  save(); if (shown && !e.target.closest("#log") && !["pred", "expl"].includes(e.target.id)) result(); if (e.target.closest("#comp") || e.target.id === "team" || e.target.id === "prod") renderLog(); });
+document.addEventListener("change", e => { if (shown && ["pa", "pb"].includes(e.target.id)) result(); });
+$("pdf").onclick = () => {
+  if (!$("team").value.trim() || !$("curso").value.trim()) { alert("Antes de descargar, escriban los nombres de los integrantes y el curso."); $("team").focus(); return; }
+  if (!getLog().length && !confirm("Todavía no han guardado ningún escenario. ¿Descargar igual?")) return;
+  renderLog(); window.print();
+};
+$("clear").onclick = () => { if (confirm("¿Borrar todo el registro del equipo?")) { localStorage.removeItem(KEY + "registro"); renderLog(); } };
+$("reset").onclick = () => { if (confirm("¿Volver a los datos de ejemplo? Se borran sus datos y su tabla de competencia; el registro se mantiene.")) { load(true); save(); loadScenario(cur); renderLog(); } };
+$("tabs").innerHTML = SC.map(s => `<button type="button">${s.t}</button>`).join("");
+document.querySelectorAll("#tabs button").forEach((b, i) => b.onclick = () => { loadScenario(i); save(); });
+buildInputs(); load(false);
+(() => { // recuperar el escenario en curso
+  const b = JSON.parse(localStorage.getItem(KEY + "borrador") || "null");
+  loadScenario(b && b.cur >= 0 && b.cur < SC.length ? b.cur : 0);
+  if (b) { const r = b.dir && document.querySelector(`input[name=dir][value="${b.dir}"]`); if (r) r.checked = true; $("pred").value = b.pred || ""; $("expl").value = b.expl || ""; }
+})();
+renderLog();
+</script>
+</body>
+</html>
