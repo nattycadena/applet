@@ -299,21 +299,12 @@ svg .l1{stroke:var(--coral)}svg .l2{stroke:var(--teal)}svg .l3{stroke:var(--teal
   <section id="p-res" class="panel hide">
     <div class="card">
       <h2>6. Resultados</h2>
-      <div id="predBox" class="note">
-        <b>Antes de ver los resultados, predice.</b> Con lo que ya sabes de tus costos y tu precio, ¿cuántas unidades al mes crees que conviene producir?
-        <label for="predQ" style="margin-top:8px">Mi predicción (unidades al mes)</label>
-        <input type="text" inputmode="decimal" id="predQ" data-b="pred.q" style="max-width:220px">
-      </div>
       <div id="resNo" class="note hide"></div>
       <div id="resBox">
         <div class="chips" id="chipsEsc" role="group" aria-label="Escenario"></div>
         <div class="kpi" id="kpi" style="margin-top:12px"></div>
         <p id="decTxt" class="note" style="margin-top:12px"></p>
         <div id="chart" style="margin-top:12px"></div>
-        <h3 style="margin-top:14px">Mi predicción frente al resultado</h3>
-        <p id="predCmp" class="note"></p>
-        <label for="predWhy">Explica la diferencia entre tu predicción y el resultado, o por qué acertaste (mínimo 15 palabras)</label>
-        <textarea class="nopaste" data-b="pred.why" id="predWhy"></textarea><p class="wc" id="wcPred"></p>
         <h3 style="margin-top:14px">Comparación de escenarios</h3>
         <div class="scroll" id="cmpTabla"></div>
         <h3 style="margin-top:14px">Tabla de costos</h3>
@@ -910,7 +901,6 @@ function nuevo(){return{
   cap:{act:'',normal:'',t2:{desc:'',lim:'',extra:''},t3:{desc:'',lim:'',extra:''}},
   b:{qa:'',cta:'',qb:'',ctb:'',expl:''},
   pr:{loc:'',locmax:'',locfu:'',comp:[{n:'',p:''},{n:'',p:''},{n:'',p:''}],exp:'',fac:'',expfu:'',cexp:'',expmax:'',minped:''},
-  pred:{q:'',why:''},
   txt:{dec:'',mej:'',lim:''},
   ia:{usa:'',herr:'',prop:'',ver:'',aporte:''},
   blocked:0,ejemplo:false,tab:'guia',esc:'loc'
@@ -932,7 +922,6 @@ function ejemplo(){
   E.cv.forEach((r,i)=>{r.c=cv[i][0];r.u=cv[i][1];r.q=cv[i][2];r.p=cv[i][3];r.fu=i===3?'e':'doc'});
   E.cap={act:'1100',normal:'1500',t2:{desc:'Horas extra',lim:'2100',extra:'0,25'},t3:{desc:'Un trabajador temporal',lim:'2600',extra:'0,60'}};
   E.b={qa:'1200',cta:'2300',qb:'700',ctb:'1750',expl:''};
-  E.pred={q:'1200',why:'Esperaba producir algo menos porque los costos suben en el segundo tramo, pero el mercado absorbe 1.300 unidades y el costo marginal sigue por debajo del precio.'};
   E.pr={loc:'2,20',locmax:'1300',locfu:'d',comp:[{n:'Competidor A',p:'2,50'},{n:'Competidor B',p:'1,90'},{n:'',p:''}],exp:'3,10',fac:'1',expfu:'Trade Map',cexp:'0,55',expmax:'1000',minped:'1500'};
   E.ejemplo=true;E.tab='res';return E;
 }
@@ -995,8 +984,6 @@ function serie(m,R,q){return null}
 function renderRes(){
   const R=esce(),m=R.m;
   const no=$('#resNo'),box=$('#resBox');
-  const tienePred=nz(S.pred.q)>0;$('#predBox').classList.toggle('hide',false);
-  if(!tienePred){no.classList.remove('hide');no.textContent='Escribe tu predicción arriba para ver los resultados.';box.classList.add('hide');$('#fichaBox').classList.add('hide');return}
   const falta=[];
   if(!(m.CF>0))falta.push('los costos fijos (paso 1)');if(!(m.c1>0))falta.push('el costo variable por unidad (paso 2)');if(!(nz(S.cap.normal)>0))falta.push('la capacidad normal (paso 3)');
   if(!(R.pl>0))falta.push('el precio local (paso 5)');if(!(R.cl>0))falta.push('el máximo que puede vender en el mercado local (paso 5)');
@@ -1010,12 +997,7 @@ function renderRes(){
   $('#kpi').innerHTML=kp(nq(r.q)+' unid.','Cantidad que maximiza el beneficio'+(ap&&S.esc==='comb'?' ('+ap+')':''))+kp(usd(r.ing),'Ingreso total')+kp(usd(r.ct),'Costo total')+kp(usd(r.ben),'Beneficio económico (con costos implícitos)')+kp(usd(r.benC),'Beneficio contable (sin costos implícitos)')+kp(r.q>0?usd(r.cmgFin):'—','Costo marginal de la última unidad')+kp(be==null?(S.esc==='comb'?'—':'No alcanza'):nq(be)+' unid.','Punto de equilibrio (beneficio = 0)')+kp(nivel?usd(nivel.p):'—','Precio mínimo para cubrir todos los costos (CTMe más bajo hasta lo que puede vender)');
   $('#decTxt').innerHTML='<b>Decisión:</b> '+esc(r.dec)+'<br><b>Por qué se detiene:</b> '+esc(WHY[r.why]);
   $('#chart').innerHTML=chartSvg(R,r);
-  renderPred(r);renderCmp(R);renderTabla(R);renderSens(R);renderFicha(R);renderReqs();
-}
-function renderPred(r){
-  const p=nz(S.pred.q),d=r.q-p,pc=r.q>0?Math.abs(d)/r.q:null;
-  $('#predCmp').innerHTML='Tu predicción: <b>'+nq(p)+' unidades</b> · Resultado del applet: <b>'+nq(r.q)+' unidades</b> · Diferencia: <b>'+(d>0?'+':'')+nq(d)+'</b>'+(pc==null?'':' ('+nf(pc*100,0)+' % del resultado)')+'. '+(Math.abs(d)<=Math.max(1,r.q*0.05)?'Tu predicción fue muy cercana.':(d>0?'Producir más de lo que predijiste convenía.':'Producir tanto como predijiste era demasiado.'));
-  const w=$('#wcPred');if(w)w.textContent=words(S.pred.why)+' de 15 palabras'+(words(S.pred.why)>=15?' ✔':'');
+  renderCmp(R);renderTabla(R);renderSens(R);renderFicha(R);renderReqs();
 }
 function renderCmp(R){
   const rows=[['Mercado local',R.loc],['Exportación',R.exp],['Local + exportación',R.comb]].filter(x=>x[1]);
@@ -1099,7 +1081,6 @@ function reqs(){
    ['Producción actual y capacidad normal',nz(S.cap.act)>0&&nz(S.cap.normal)>0],
    ['Precio local, máximo de ventas y su fuente',nz(S.pr.loc)>0&&nz(S.pr.locmax)>0&&!!S.pr.locfu],
    ['Contraste: '+(b?'explicación (30 palabras)':'datos del mes alto y bajo, o explica por qué no los tienes (15 palabras)'),b?words(S.b.expl)>=30:words(S.b.expl)>=15],
-   ['Predicción antes de calcular y explicación de la diferencia (15 palabras)',nz(S.pred.q)>0&&words(S.pred.why)>=15],
    ['Decisión de producción (80 palabras)',words(S.txt.dec)>=80],
    ['Costos que pesan más y mejoras (50 palabras)',words(S.txt.mej)>=50],
    ['Límites de los datos (40 palabras)',words(S.txt.lim)>=40],
@@ -1203,11 +1184,9 @@ function buildPdf(){
   if(R.hayExp){P.kv('Referencia de exportación',usd(nz(S.pr.exp))+' por unidad de la fuente ('+S.pr.expfu+'), factor '+nq(nz(S.pr.fac)||1)+'; costo de exportar '+usd(nz(S.pr.cexp))+' por unidad; precio neto '+usd(R.pe));
     if(nz(S.pr.expmax)>0)P.kv('Tope de pedido externo',nq(nz(S.pr.expmax))+' unidades al mes');if(nz(S.pr.minped)>0)P.kv('Pedido mínimo',nq(nz(S.pr.minped))+' unidades al mes')}
   P.h2('6. Resultados');
-  P.kv('Predicción del equipo',nq(nz(S.pred.q))+' unidades al mes (hecha antes de ver los resultados)');
   const escs=[['Mercado local',R.loc],['Exportación',R.exp],['Local + exportación',R.comb]].filter(x=>x[1]);
   P.table(['Escenario','Unidades','Ingreso','Costo total','Beneficio económico','Beneficio contable'],escs.map(([n,x])=>[n,nq(x.q),usd(x.ing),usd(x.ct),usd(x.ben),usd(x.benC)]),[36,26,24,28,32,28]);
   const r=R[S.esc];P.p('Escenario graficado: '+({loc:'Mercado local',exp:'Exportación',comb:'Local + exportación'}[S.esc])+'. '+r.dec+' '+WHY[r.why]);
-  P.p('Predicción frente al resultado: el equipo predijo '+nq(nz(S.pred.q))+' unidades y el applet dio '+nq(r.q)+'. '+S.pred.why.trim());
   pdfChart(P,R,r);
   P.p('Tabla de costos',{bold:true,gap:0.5});
   P.table(['Q','CF','CV','CT','CFMe','CVMe','CTMe','CMg'],tabla(m,nz(S.cap.act)).map(t=>[nq(t.q),usd(t.cf),usd(t.cv),usd(t.ct),t.cfme==null?'-':usd(t.cfme),t.cvme==null?'-':usd(t.cvme),t.ctme==null?'-':usd(t.ctme),t.cmg==null?'-':usd(t.cmg)]),[16,24,24,24,22,22,22,20]);
