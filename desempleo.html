@@ -119,20 +119,31 @@ td input,td select{padding:5px 6px;font-size:14px;text-align:center;min-width:70
 <section class="act"><h2>1. La empresa</h2>
 <div class="card">
 <div class="g2">
-<div><label class="l" for="emp">Nombre de la empresa elegida</label><input type="text" id="emp"></div>
+<div><label class="l" for="emp">Empresa o emprendimiento del PIS</label><input type="text" id="emp"></div>
 <div><label class="l" for="sec">Sector y producto principal</label><input type="text" id="sec" placeholder="Ej.: alimentos · chocolate"></div>
 </div>
 <div class="g2">
 <div><label class="l" for="uv">Unidad de las ventas</label><input type="text" id="uv" placeholder="Ej.: miles de USD"></div>
-<div><label class="l" for="fv">¿De dónde salen los datos de la empresa?</label><select id="fv"><option value="">Elegir…</option><option>Dato real de la empresa</option><option>Dato público (Superintendencia de Compañías, informe anual)</option><option>Estimación con supuestos anotados</option></select></div>
-</div></div>
-<div class="tip"><b>Dónde buscar el desempleo y el subempleo.</b> INEC → Estadísticas laborales (ENEMDU): tasa de desempleo y tasa de subempleo nacionales de diciembre de cada año (o el promedio anual). Escríbanlas en porcentaje, por ejemplo 3,1.</div>
+<div><label class="l" for="fv">¿De dónde salen los datos de la empresa?</label><select id="fv"><option value="">Elegir…</option><option>Registros contables de la empresa (PIS)</option><option>Dato público (Superintendencia de Compañías, informe anual)</option><option>Estimación con supuestos anotados</option></select></div>
+</div>
+<div class="g2">
+<div><label class="l" for="per">Periodicidad de los datos</label><select id="per"><option>Anual</option><option>Trimestral</option><option>Mensual</option></select></div>
+<div><label class="l" for="fe_doc">Documento de origen de los datos de la empresa</label><input type="text" id="fe_doc" placeholder="Ej.: estados de resultados 2019-2025 (Contabilidad, PIS)"></div>
+</div>
+<div class="tip"><b>Empresa del PIS.</b> Usen la misma empresa o emprendimiento del PIS y, si existen, sus datos contables (los que trabajan en Contabilidad Empresarial). Si no hay 5 años de datos, cambien la periodicidad a trimestral o mensual y usen el indicador del mismo período. En la tabla marquen cada período como dato real o estimado.</div></div>
+<div class="tip"><b>Dónde buscar el desempleo y el subempleo.</b> INEC → Estadísticas laborales (ENEMDU): tasa de desempleo y tasa de subempleo nacionales de diciembre de cada año (o el promedio anual). Escríbanlas en porcentaje, por ejemplo 3,1. Si trabajan por trimestres o meses, usen las tasas que el INEC publique para ese período; si falta alguno, déjenlo vacío y anótenlo en los supuestos.</div>
 </section>
 <section class="act"><h2>2. Datos y cálculos</h2>
-<div class="card"><p class="sub">Completen al menos 5 años. Escriban la tasa de desempleo y la de subempleo del INEC (en %), las ventas de la empresa y su número de empleados. El applet calcula la variación de las ventas y del personal.</p>
+<div class="card"><p class="sub">Completen al menos 5 períodos y marquen si cada uno es dato real o estimado. Escriban la tasa de desempleo y la de subempleo del INEC (en %), las ventas de la empresa y su número de empleados. El applet calcula la variación de las ventas y del personal.</p>
 <div class="tw"><table id="tbl"></table></div>
 <div id="graf"></div>
-<label class="l" for="fte">Fuente exacta de los datos (enlace o documento) y supuestos usados</label><textarea id="fte"></textarea><div class="stat" id="c_fte"></div>
+<div class="g2">
+<div><label class="l" for="fi_url">Enlace exacto de la fuente del indicador (BCE o INEC)</label><input type="url" id="fi_url" placeholder="https://…"></div>
+<div><label class="l" for="fi_fch">Fecha de consulta</label><input type="date" id="fi_fch"></div>
+</div>
+<label class="l" for="fte">Supuestos y preparación de los datos: qué períodos estimaron y cómo, qué unidades convirtieron, qué datos faltaron</label><textarea id="fte"></textarea><div class="stat" id="c_fte"></div>
+<div class="row"><button class="btn sec" id="csv">Descargar datos (CSV)</button></div><p class="msg" id="mcsv"></p>
+<div class="tip"><b>Datos para el PIS.</b> El CSV trae una fila por período y variable, con su unidad, el tipo de dato (oficial, real, estimado o calculado) y la fuente. Lo pueden abrir en Excel, Python o Power BI para Programación para el Análisis de Datos y Estadística.</div>
 </div></section>
 <section class="act"><h2>3. Análisis</h2>
 <div class="card">
@@ -140,7 +151,12 @@ td input,td select{padding:5px 6px;font-size:14px;text-align:center;min-width:70
 <label class="l" for="a2">b) Efecto en la demanda: ¿las ventas de la empresa se movieron en sentido contrario al desempleo y al subempleo? ¿En qué años sí y en cuáles no?</label><textarea id="a2"></textarea><div class="stat" id="c_a2"></div>
 <label class="l" for="a3">c) Mano de obra y decisión: ¿cómo afecta el mercado laboral a la contratación de la empresa? ¿Qué le recomiendan?</label><textarea id="a3"></textarea><div class="stat" id="c_a3"></div>
 </div></section>
-<section class="act"><h2>4. Entregar (Mi empresa)</h2>
+<section class="act"><h2>4. Uso de la IA</h2>
+<div class="card">
+<label class="l" for="ia">¿Usaron inteligencia artificial en esta tarea?</label><select id="ia"><option value="">Elegir…</option><option value="no">No usamos IA</option><option value="si">Sí usamos IA</option></select>
+<label class="l" for="iad">Si la usaron: ¿en qué parte, con qué herramienta y cómo revisaron lo que generó? (Los datos deben venir del BCE o del INEC, no de la IA.)</label><textarea id="iad"></textarea><div class="stat" id="c_iad"></div>
+</div></section>
+<section class="act"><h2>5. Entregar (Mi empresa)</h2>
 <div class="card"><h3 style="margin-top:0">Lista de verificación</h3><ul class="chk" id="chk1"></ul></div>
 <div class="row"><button class="btn or" id="pdf1">Descargar PDF de Mi empresa</button></div><p class="msg" id="m1"></p>
 </section></div>
@@ -153,8 +169,8 @@ td input,td select{padding:5px 6px;font-size:14px;text-align:center;min-width:70
 <script>
 (function(){
 'use strict';
-var KEY='appDesempleoINEG_v1',APPID='desempleo-ineg',NY=7,TITULO="Applet de desempleo",TAREA="Desempleo y la empresa",FN0='Applet_desempleo_clase',FN1='Desempleo_y_la_empresa';
-var EXPL=["", "¿Por qué cambió (o no) la tasa de desempleo? Usen la fórmula desempleados ÷ PEA × 100 y digan qué pasó con el numerador y con el denominador.", "¿Este cambio es una buena noticia para una empresa que vende en el mercado local? ¿Y para una que necesita contratar?"],ANA=[["Evolución del desempleo y del subempleo", "Evolución: ¿cómo cambiaron el desempleo y el subempleo en estos años? ¿Qué tipo de desempleo creen que predominó (friccional, estructural o cíclico) y por qué?"], ["Efecto en la demanda", "Efecto en la demanda: ¿las ventas de la empresa se movieron en sentido contrario al desempleo y al subempleo? ¿En qué años sí y en cuáles no?"], ["Efecto en la mano de obra y decisión", "Mano de obra y decisión: ¿cómo afecta el mercado laboral a la contratación de la empresa? ¿Qué le recomiendan?"]],PDFCW=[14, 24, 24, 26, 24, 32, 32];
+var KEY='appDesempleoINEG_v1',APPID='desempleo-ineg',NY=7,TITULO="Applet de desempleo",TAREA="Desempleo y la empresa",FN0='Applet_desempleo_clase',FN1='Desempleo_y_la_empresa',FNCSV='Datos_Desempleo_y_la_empresa';
+var EXPL=["", "¿Por qué cambió (o no) la tasa de desempleo? Usen la fórmula desempleados ÷ PEA × 100 y digan qué pasó con el numerador y con el denominador.", "¿Este cambio es una buena noticia para una empresa que vende en el mercado local? ¿Y para una que necesita contratar?"],ANA=[["Evolución del desempleo y del subempleo", "Evolución: ¿cómo cambiaron el desempleo y el subempleo en estos años? ¿Qué tipo de desempleo creen que predominó (friccional, estructural o cíclico) y por qué?"], ["Efecto en la demanda", "Efecto en la demanda: ¿las ventas de la empresa se movieron en sentido contrario al desempleo y al subempleo? ¿En qué años sí y en cuáles no?"], ["Efecto en la mano de obra y decisión", "Mano de obra y decisión: ¿cómo afecta el mercado laboral a la contratación de la empresa? ¿Qué le recomiendan?"]],PDFCW=[20, 22, 22, 26, 24, 30, 32];
 var S;
 
 function $(i){return document.getElementById(i)}
@@ -212,16 +228,19 @@ function num(s){var x=String(s||'').trim().replace(/\s/g,'').replace('%','');if(
 function serie(k){return S.rows.map(function(r){return num(r[k])})}
 function tasas(v){return v.map(function(x,j){return (j>0&&x!==null&&v[j-1]!==null&&v[j-1]!==0)?g(v[j-1],x):null})}
 function cel(v,f){return v===null||v===undefined||isNaN(v)?'—':f(v)}
-function pintarTabla(){var D=derivadas(),h='<tr><th>Año</th>'+INC.map(function(c){return '<th>'+esH(c.l+(c.u==='uv'&&S.uv?' ('+S.uv+')':''))+'</th>'}).join('')+D.map(function(d){return '<th>'+esH(d.l)+'</th>'}).join('')+'</tr>';
- S.rows.forEach(function(r,j){h+='<tr><td><input type="text" data-r="'+j+'" data-k="a" value="'+esH(r.a)+'" style="width:64px;min-width:0"></td>'+INC.map(function(c){return '<td><input type="text" inputmode="decimal" data-r="'+j+'" data-k="'+c.k+'" value="'+esH(r[c.k])+'"></td>'}).join('')+
-  D.map(function(d,di){var v=d.v[j];return '<td data-d="'+di+'" class="'+(d.col&&v!==null&&!isNaN(v)?(v>=0?'pos':'neg'):'')+'">'+cel(v,d.f)+'</td>'}).join('')+'</tr>'});
+function pintarTabla(){var D=derivadas(),h='<tr><th>Período</th>'+INC.map(function(c){return '<th>'+esH(c.l+(c.u==='uv'&&S.uv?' ('+S.uv+')':''))+'</th>'}).join('')+D.map(function(d){return '<th>'+esH(d.l)+'</th>'}).join('')+'<th>Tipo de dato</th></tr>';
+ S.rows.forEach(function(r,j){h+='<tr><td><input type="text" data-r="'+j+'" data-k="a" value="'+esH(r.a)+'" style="width:78px;min-width:0"></td>'+INC.map(function(c){return '<td><input type="text" inputmode="decimal" data-r="'+j+'" data-k="'+c.k+'" value="'+esH(r[c.k])+'"></td>'}).join('')+
+  D.map(function(d,di){var v=d.v[j];return '<td data-d="'+di+'" class="'+(d.col&&v!==null&&!isNaN(v)?(v>=0?'pos':'neg'):'')+'">'+cel(v,d.f)+'</td>'}).join('')+tipoSel(r,j)+'</tr>'});
  $('tbl').innerHTML=h;
- Array.prototype.forEach.call($('tbl').querySelectorAll('input'),function(el){el.addEventListener('input',function(){S.rows[+el.dataset.r][el.dataset.k]=el.value;guardar();refrescar()});el.addEventListener('change',pintarTabla)});pintarGraf()}
+ Array.prototype.forEach.call($('tbl').querySelectorAll('input'),function(el){el.addEventListener('input',function(){S.rows[+el.dataset.r][el.dataset.k]=el.value;guardar();refrescar()})});
+ Array.prototype.forEach.call($('tbl').querySelectorAll('select'),function(el){el.addEventListener('change',function(){S.rows[+el.dataset.r].t=el.value;guardar();pintarChk()})});pintarGraf()}
+function filaTiene(j){var r=S.rows[j];return INC.some(function(c){return num(r[c.k])!==null})}
+function csvSeries(){var o=INC.map(function(c){return {n:c.l.replace(/ \(%\)$/,''),u:c.u==='uv'?(S.uv||''):(c.o?'%':(c.un||'')),k:c.o?'o':'e',v:serie(c.k)}});derivadas().forEach(function(d){o.push({n:d.l,u:d.u==='uv'?(S.uv||''):'%',k:'c',v:d.v})});return o}
 function refrescar(){var D=derivadas(),rows=$('tbl').rows;for(var j=0;j<S.rows.length;j++){D.forEach(function(d,di){var c=rows[j+1].querySelector('[data-d="'+di+'"]'),v=d.v[j];c.textContent=cel(v,d.f);c.className=d.col&&v!==null&&!isNaN(v)?(v>=0?'pos':'neg'):''})}pintarGraf();pintarChk()}
 function pintarGraf(){var G=grafico();$('graf').innerHTML=G.s.some(function(s){return s.v.some(function(x){return x!==null})})?'<div style="margin-top:12px">'+lineas(S.rows.map(function(r){return r.a}),G.s.map(function(s,i){return {n:s.n,v:s.v,col:COLS[i]}}),G.t)+'</div>':''}
 function completos(k){return serie(k).filter(function(x){return x!==null}).length}
 function items1(){return[['Integrantes y número de equipo',datosOk()],['Empresa, sector, unidad y origen de los datos de la empresa',t(S.emp)>=2&&t(S.sec)>=3&&t(S.uv)>=1&&!!S.fv]].concat(
- INC.map(function(c){return [c.l+': al menos 5 años',completos(c.k)>=5]}),[['Fuente y supuestos',t(S.fte)>=15],['a) '+ANA[0][0],t(S.a1)>=40],['b) '+ANA[1][0],t(S.a2)>=40],['c) '+ANA[2][0],t(S.a3)>=40]])}
+ INC.map(function(c){return [c.l+': al menos 5 períodos',completos(c.k)>=5]}),pisItems(),[['a) '+ANA[0][0],t(S.a1)>=40],['b) '+ANA[1][0],t(S.a2)>=40],['c) '+ANA[2][0],t(S.a3)>=40]])}
 
 /* ---------- comunes ---------- */
 function falt(it){return it.filter(function(i){return !i[1]}).map(function(i){return i[0]})}
@@ -229,20 +248,20 @@ function pintarChk(){[['chk0',items0()],['chk1',items1()]].forEach(function(x){$
 function tab(i){S.tab=i;[0,1].forEach(function(k){$('tab'+k).className='tab'+(k===i?' act':'');$('tb'+k).setAttribute('aria-selected',k===i?'true':'false')});guardar()}
 function guardar(){try{localStorage.setItem(KEY,JSON.stringify(S));$('saved').textContent='Avance guardado en este navegador · '+new Date().toLocaleTimeString('es-EC',{hour:'2-digit',minute:'2-digit'})}catch(e){$('saved').textContent='Este navegador no permite guardar el avance. Descarga el PDF antes de cerrar.'}}
 function cargar(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&typeof o==='object'){S=Object.assign(vacio(),o);if(!Array.isArray(S.rows)||S.rows.length!==NY)S.rows=vacio().rows}}}catch(e){}}
-var TXF=['nombre','equipo','curso','e1','e2','e3','emp','sec','uv','fv','fte','a1','a2','a3'],MIN={e1:30,e2:30,e3:30,fte:15,a1:40,a2:40,a3:40};
+var TXF=['nombre','equipo','curso','e1','e2','e3','emp','sec','uv','fv','fte','a1','a2','a3','per','fe_doc','fi_url','fi_fch','ia','iad'],MIN={e1:30,e2:30,e3:30,fte:15,a1:40,a2:40,a3:40,iad:20};
 function todo(){TXF.forEach(function(k){var el=$(k);if(el)el.value=S[k]||''});Object.keys(MIN).forEach(function(k){cuenta(k,MIN[k])});pintarEsc();pintarPred();pintarObs();pintarTabla();pintarChk();tab(S.tab||0)}
-function enlazar(){TXF.forEach(function(k){var el=$(k);if(!el)return;el.addEventListener(el.tagName==='SELECT'?'change':'input',function(){var prev=S.equipo;
+function enlazar(){TXF.forEach(function(k){var el=$(k);if(!el)return;el.addEventListener(el.tagName==='SELECT'?'change':'input',function(){if(k==='per'){var pv=S.per;S.per=el.value;cambiarPer(pv);return}var prev=S.equipo;
   if(k==='equipo'&&S.lock&&prev!==el.value){el.value=prev;$('saved').textContent='La predicción ya está bloqueada: el número de equipo no se puede cambiar. Usa «Borrar todo» para empezar de nuevo.';return}
   S[k]=el.value;if(MIN[k])cuenta(k,MIN[k]);if(k==='equipo'){pintarEsc();pintarPred();pintarObs()}if(k==='uv')pintarTabla();guardar();pintarChk()})});
  $('tb0').onclick=function(){tab(0)};$('tb1').onclick=function(){tab(1)};
- $('pdf0').onclick=function(){descargar(0)};$('pdf1').onclick=function(){descargar(1)};
+ $('pdf0').onclick=function(){descargar(0)};$('pdf1').onclick=function(){descargar(1)};$('csv').onclick=descargarCSV;
  $('gua').onclick=archivo;$('car').addEventListener('change',leerArchivo);
  var cc=false;$('clr').onclick=function(){if(!cc){cc=true;$('clr').textContent='¿Seguro? Se borra todo. Pulsa otra vez';setTimeout(function(){cc=false;$('clr').textContent='Borrar todo'},5000);return}cc=false;$('clr').textContent='Borrar todo';S=vacio();try{localStorage.removeItem(KEY)}catch(e){}todo();$('mg').textContent='Se borró el avance.'}}
 async function archivo(){var m=$('mg'),dl=null;try{dl=await window.claude.use('downloads')}catch(e){}if(!dl){m.textContent='La descarga directa no está disponible aquí. Abre el enlace en Chrome o Safari.';return}
  try{await dl.save({filename:'Avance_'+APPID+'_equipo'+(S.equipo||'')+'.json',data:JSON.stringify({app:APPID,v:1,S:S})});m.textContent='Archivo de avance guardado. Sirve para continuar en otro dispositivo con «Cargar avance».'}catch(e){m.textContent='No se pudo guardar el archivo.'}}
 function leerArchivo(ev){var f=ev.target.files&&ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o||o.app!==APPID||!o.S)throw 0;S=Object.assign(vacio(),o.S);guardar();todo();$('mg').textContent='Avance cargado.'}catch(e){$('mg').textContent='Ese archivo no es un avance de este applet.'}};r.readAsText(f);ev.target.value=''}
-function vacio(){var r=[];for(var j=0;j<NY;j++){var o={a:String(2019+j)};INC.forEach(function(c){o[c.k]=''});r.push(o)}return{nombre:'',equipo:'',curso:'Principios de Economía · Inteligencia de Negocios, 3.er nivel',tab:0,
- p1:'',p2:'',p3:'',pt:'',lock:false,ts:'',e1:'',e2:'',e3:'',emp:'',sec:'',uv:'',fv:'',rows:r,fte:'',a1:'',a2:'',a3:''}}
+function vacio(){var r=[];for(var j=0;j<NY;j++){var o={a:String(2019+j),t:''};INC.forEach(function(c){o[c.k]=''});r.push(o)}return{nombre:'',equipo:'',curso:'Principios de Economía · Inteligencia de Negocios, 3.er nivel',tab:0,
+ p1:'',p2:'',p3:'',pt:'',lock:false,ts:'',e1:'',e2:'',e3:'',emp:'',sec:'',uv:'',fv:'',rows:r,fte:'',per:'Anual',fe_doc:'',fi_url:'',fi_fch:'',ia:'',iad:'',a1:'',a2:'',a3:''}}
 
 /* ---------- PDF ---------- */
 function pdfBytes(modo){var J=window.jspdf&&window.jspdf.jsPDF;if(!J)return null;
@@ -272,11 +291,11 @@ function pdfBytes(modo){var J=window.jspdf&&window.jspdf.jsPDF;if(!J)return null
    H('1. Predicción (fijada el '+(S.ts||'sin bloquear')+')');Q.forEach(function(q,i){var o=q.o.filter(function(x){return x[0]===S[q.k]})[0];T((i+1)+'. '+q.c+': '+(o?o[1]:'—')+(S.lock&&S[q.k]?(S[q.k]===c[q.k]?' (coincide)':' (no coincide)'):''))});T('Justificación: '+S.pt);
    if(S.lock){H('2. Observación');pdfObs(e,T)}}else{H('Escenario');T('Sin número de equipo: no se asignó escenario.')}
   H('3. Explicación');T('a) Predicho frente a observado: '+S.e1);T('b) '+EXPL[1]+': '+S.e2);T('c) '+EXPL[2]+': '+S.e3)}
- else{H('Empresa');T('Empresa: '+S.emp+' · Sector y producto: '+S.sec);T('Unidad: '+S.uv+' · Origen de los datos de la empresa: '+(S.fv||'—'));
+ else{H('Empresa');T('Empresa: '+S.emp+' · Sector y producto: '+S.sec);T('Unidad: '+S.uv+' · Origen de los datos de la empresa: '+(S.fv||'—'));T('Periodicidad: '+(S.per||'Anual'));
   var D=derivadas();H('Datos y cálculos');
-  tabla(['Año'].concat(INC.map(function(c){return c.s}),D.map(function(x){return x.s})),S.rows.map(function(r,j){return [r.a].concat(INC.map(function(c){var v=num(r[c.k]);return v===null?'—':fm(v,c.d)}),D.map(function(x){return cel(x.v[j],x.f)}))}),PDFCW);
+  tabla(['Período'].concat(INC.map(function(c){return c.s}),D.map(function(x){return x.s})),S.rows.map(function(r,j){return [etq(r)].concat(INC.map(function(c){var v=num(r[c.k]);return v===null?'—':fm(v,c.d)}),D.map(function(x){return cel(x.v[j],x.f)}))}),PDFCW);
   var G=grafico();lin(S.rows.map(function(r){return r.a}),G.s,G.t);
-  T('Fuente y supuestos: '+S.fte,false,9.5);H('Análisis');ANA.forEach(function(a,i){T(String.fromCharCode(97+i)+') '+a[0]+': '+S['a'+(i+1)])})}
+  pisPDF1(T);H('Análisis');ANA.forEach(function(a,i){T(String.fromCharCode(97+i)+') '+a[0]+': '+S['a'+(i+1)])});pisPDF2(H,T)}
  var pg=d.getNumberOfPages();for(var i=1;i<=pg;i++){d.setPage(i);d.setFont('helvetica','italic');d.setFontSize(8);d.setTextColor(90,88,112);d.text(cl(TITULO+' · Principios de Economía · Equipo '+(S.equipo||'—')+' · pág. '+i+' de '+pg),x0,291)}
  return d.output('arraybuffer')}
 async function descargar(modo){var m=$('m'+modo);m.textContent='';var b=pdfBytes(modo);if(!b){m.textContent='No se pudo generar el PDF (revisa tu conexión a internet y recarga la página).';return}
@@ -302,9 +321,32 @@ function obsHTML(e){var msg={emp:'La PEA no cambia: las personas solo pasan de d
  '<p style="margin-top:10px"><b>Paso a paso.</b> PEA = '+fi(e.O2)+' + '+fi(e.D2)+' = '+fi(e.P2)+'. Desempleo = '+fi(e.D2)+' ÷ '+fi(e.P2)+' × 100 = <b>'+fm(e.u2)+' %</b>. Participación = '+fi(e.P2)+' ÷ '+fi(e.PET)+' × 100 = <b>'+fm(e.tp2)+' %</b>. '+msg+'</p>'}
 function pdfEsc(e,n,H,T,tabla){H('Escenario (equipo '+n+'): cantón ilustrativo');tabla(['Dato','Antes','Después'],[['PET',fi(e.PET),fi(e.PET)],['Ocupados',fi(e.O),S.lock?fi(e.O2):'(tras bloquear)'],['Desempleados',fi(e.D),S.lock?fi(e.D2):''],['PEA',fi(e.P1),S.lock?fi(e.P2):''],['Tasa de desempleo',fm(e.u1)+' %',S.lock?fm(e.u2)+' %':''],['Tasa de participación',fm(e.tp1)+' %',S.lock?fm(e.tp2)+' %':'']],[60,40,40]);T('Cambio: '+TXT[e.k](e))}
 function pdfObs(e,T){T('PEA = '+fi(e.O2)+' + '+fi(e.D2)+' = '+fi(e.P2)+'. Desempleo = '+fi(e.D2)+' / '+fi(e.P2)+' x 100 = '+fm(e.u2)+' %. Participación = '+fi(e.P2)+' / '+fi(e.PET)+' x 100 = '+fm(e.tp2)+' %.')}
-var INC=[{k:'des',l:'Desempleo INEC (%)',s:'Desempleo %',d:1},{k:'sub',l:'Subempleo INEC (%)',s:'Subempleo %',d:1},{k:'ven',l:'Ventas',u:'uv',s:'Ventas',d:1},{k:'emp',l:'N.º de empleados',s:'Empleados',d:0}];
+var INC=[{k:'des',l:'Desempleo INEC (%)',s:'Desempleo %',d:1,o:1},{k:'sub',l:'Subempleo INEC (%)',s:'Subempleo %',d:1,o:1},{k:'ven',l:'Ventas',u:'uv',s:'Ventas',d:1},{k:'emp',l:'N.º de empleados',s:'Empleados',d:0,un:'personas'}];
 function derivadas(){var v=serie('ven'),e=serie('emp');return[{l:'Variación de las ventas',s:'Var. ventas',v:tasas(v),f:pc,col:true},{l:'Variación del personal',s:'Var. personal',v:tasas(e),f:pc,col:true}]}
 function grafico(){return{t:'Desempleo y subempleo (%) frente a la variación de las ventas (%)',s:[{n:'Desempleo INEC',v:serie('des')},{n:'Subempleo INEC',v:serie('sub')},{n:'Variación de las ventas',v:tasas(serie('ven'))}]}}
+
+/* ---------- PIS: periodicidad, tipo de dato, fuentes, IA y CSV ---------- */
+function etiquetas(per){var o=[],j;for(j=0;j<NY;j++){if(per==='Trimestral'){var q=j;o.push(String(2024+Math.floor(q/4))+'-T'+(q%4+1))}else if(per==='Mensual'){var m=5+j;o.push('2026-'+(m<10?'0':'')+m)}else o.push(String(2019+j))}return o}
+function cambiarPer(prev){var old=etiquetas(prev||'Anual'),nu=etiquetas(S.per);if(S.rows.every(function(r,j){return !t(r.a)||r.a===old[j]})){S.rows.forEach(function(r,j){r.a=nu[j]})}guardar();pintarTabla();pintarChk()}
+function tipoSel(r,j){return '<td><select data-r="'+j+'" data-k="t" aria-label="Tipo de dato"><option value="">Elegir…</option><option value="R"'+(r.t==='R'?' selected':'')+'>Real</option><option value="E"'+(r.t==='E'?' selected':'')+'>Estimado</option></select></td>'}
+function etq(r){return (r.a||'')+(r.t==='E'?' (E)':'')}
+function tiposOk(){var n=0;for(var j=0;j<NY;j++){if(filaTiene(j)){n++;if(!S.rows[j].t)return false}}return n>0}
+function urlOk(){return /^https?:\/\/\S+\.\S+/.test(String(S.fi_url||'').trim())}
+function fch(){if(!S.fi_fch)return '—';var p=S.fi_fch.split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:S.fi_fch}
+function pisItems(){return[['Periodicidad y documento de origen de los datos de la empresa',!!S.per&&t(S.fe_doc)>=5],['Tipo de dato (real o estimado) en cada período con datos',tiposOk()],
+ ['Enlace de la fuente del indicador y fecha de consulta',urlOk()&&!!S.fi_fch],['Supuestos y preparación de los datos',t(S.fte)>=15],['Registro del uso de la IA',S.ia==='no'||(S.ia==='si'&&t(S.iad)>=20)]]}
+function pisPDF1(T){T('Fuente del indicador: '+(S.fi_url||'—')+' (consultada el '+fch()+')',false,9.5);T('Datos de la empresa: '+(S.fe_doc||'—')+'. (E) = período estimado; los demás son datos reales.',false,9.5);T('Supuestos y preparación de los datos: '+S.fte,false,9.5)}
+function pisPDF2(H,T){H('Uso de la IA');T(S.ia==='si'?'Sí usaron IA. '+S.iad:(S.ia==='no'?'No usaron IA.':'Sin responder.'))}
+function csvTxt(){var Q=function(s){s=String(s===null||s===undefined?'':s);return /[",\n;]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+ var L=[['equipo','empresa','periodicidad','periodo','variable','valor','unidad','tipo_dato','fuente'].join(',')],SE=csvSeries();
+ S.rows.forEach(function(r,j){SE.forEach(function(se){var v=se.v[j];if(v===null||v===undefined||isNaN(v))return;
+  var tipo=se.k==='o'?'oficial':(se.k==='c'?'calculado':(r.t==='E'?'estimado':(r.t==='R'?'real':'sin marcar')));
+  var fu=se.k==='o'?(S.fi_url||''):(se.k==='c'?'calculado en el applet':(S.fe_doc||''));
+  L.push([S.equipo||'',S.emp||'',S.per||'Anual',r.a||'',se.n,Math.round(v*10000)/10000,se.u||'',tipo,fu].map(Q).join(','))})});
+ return '﻿'+L.join('\n')+'\n'}
+async function descargarCSV(){var m=$('mcsv');if(csvTxt().split('\n').length<3){m.textContent='Primero llenen la tabla.';return}var dl=null;try{dl=await window.claude.use('downloads')}catch(e){}
+ if(!dl){m.textContent='La descarga directa no está disponible en esta vista. Abre el enlace en Chrome o Safari.';return}
+ try{await dl.save({filename:FNCSV+'_equipo_'+(S.equipo||'sin_numero')+'.csv',data:csvTxt()});m.textContent='CSV guardado.'}catch(e){m.textContent=(e&&e.code==='declined')?'Cancelaste la descarga.':'No se pudo guardar el CSV.'}}
 
 S=vacio();cargar();enlazar();todo();
 window.__test={S:function(){return S},construir:construir,pdf:pdfBytes};
