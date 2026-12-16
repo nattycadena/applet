@@ -1,0 +1,324 @@
+<!doctype html><html lang="es"><head><script>/* Descarga directa fuera de Claude (GitHub Pages) */
+(function(){if(window.claude&&typeof window.claude.use==='function')return;
+function save(o){o=o||{};var n=o.filename||'archivo.pdf',d=o.data,t=/\.pdf$/i.test(n)?'application/pdf':(/\.json$/i.test(n)?'application/json':'application/octet-stream');
+var b=(d instanceof Blob)?d:new Blob([d],{type:t});var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;a.rel='noopener';
+document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},60000);return Promise.resolve({status:'delivered'})}
+window.claude={use:function(x){return Promise.resolve(x==='downloads'?{save:save}:null)}};})();
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Applet de inflación · Principios de Economía</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#EDE6F7;--card:#FFFFFF;--ink:#2B2B33;--mut:#5C5870;--pur:#3B2461;--pur2:#6B4FA0;--or:#EE7623;--ortx:#B8520F;--line:#C4B6DD;--lav:#E3D8F2;--ok:#2E7D32;--bad:#B3261E;--btn:#3B2461;--onbtn:#FFFFFF;--okbg:#E7F3E8;--badbg:#FBE9E7;
+--fd:'Space Grotesk','Segoe UI',Arial,sans-serif;--fb:'Inter','Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:15px;line-height:1.5;padding:0 0 48px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.hero{background:linear-gradient(135deg,#2E0B4A 0%,#45136C 55%,#5B2A96 100%);color:#fff;border-bottom:6px solid var(--or);padding:26px 0 22px}
+.hero .eyebrow{color:#FFB98A}.hero h1{color:#fff;margin:6px 0 8px}.hero .sub{color:#E8DFF6}
+.hero .pill{display:inline-block;margin-top:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;font-size:12px;color:#fff}
+.eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--ortx);font-weight:600}
+h1{font-family:var(--fd);font-size:30px;line-height:1.15;margin:4px 0 6px;color:var(--pur);text-wrap:balance}
+h2{font-family:var(--fd);font-size:23px;margin:0 0 6px;color:var(--pur);text-wrap:balance;padding-bottom:6px;border-bottom:3px solid var(--or);display:inline-block}
+h3{font-size:14px;margin:18px 0 6px;color:var(--pur);font-weight:600}
+p{margin:6px 0}.sub{color:var(--mut);max-width:65ch}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 18px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;border-bottom:1px solid var(--line)}
+nav button{font:inherit;font-size:13px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer}
+nav button[aria-current="true"]{background:var(--btn);color:var(--onbtn);border-color:var(--btn);box-shadow:0 2px 0 var(--or)}
+nav button[disabled]{opacity:.45;cursor:default}
+nav button .d{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin-right:6px}
+nav button .d.on{background:var(--ok)}
+section{display:none}section.act{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--pur2);border-radius:8px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(59,36,97,.10)}
+.tip{background:var(--lav);border-radius:8px;border-left:6px solid var(--or);padding:12px 14px;margin:12px 0}.tip b{color:var(--pur)}
+label.l{display:block;font-weight:600;font-size:13px;margin:12px 0 4px}
+input[type=text],input[type=number],textarea,select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);min-width:0}
+textarea{min-height:84px;resize:vertical}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--or);outline-offset:1px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.g2{grid-template-columns:1fr}}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border:1px solid var(--line);border-radius:6px;margin:6px 0;cursor:pointer;background:#fff}
+.opt:hover{border-color:var(--pur2);background:#F7F2FD}
+.opt input{margin-top:4px;accent-color:var(--btn)}.opt.dis{opacity:.75;cursor:default}
+.btn{font:inherit;font-weight:600;padding:9px 16px;border:0;border-radius:6px;background:var(--btn);color:var(--onbtn);cursor:pointer}
+.btn.sec{background:transparent;color:var(--pur);border:1px solid var(--line)}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn.or{background:#C84E08;color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.msg{font-size:13px;color:var(--mut);min-height:18px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;font-size:14px}
+th{color:var(--pur);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+td.l,th.l{text-align:left}
+.card svg,.sit svg{background:#FBF9FE;border:1px solid #E3D8F2;border-radius:6px}
+tr.hl td{background:var(--lav);font-weight:600}
+.pos{color:var(--ok);font-weight:600}.neg{color:var(--bad);font-weight:600}
+.ok{background:var(--okbg);border-radius:6px;padding:8px 12px;margin:8px 0}
+.no{background:var(--badbg);border-radius:6px;padding:8px 12px;margin:8px 0}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.charts{grid-template-columns:1fr}}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--mut);font-family:var(--fb);font-size:11px}
+.chk{list-style:none;padding:0;margin:8px 0}
+.chk li{padding:6px 0 6px 26px;position:relative;border-bottom:1px solid var(--line)}
+.chk li::before{content:"○";position:absolute;left:2px;color:var(--mut)}
+.chk li.y::before{content:"✓";color:var(--ok);font-weight:700}
+.stat{color:var(--mut);font-size:12px}
+.nx{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.how{border-left:6px solid var(--or);background:#fff;border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;box-shadow:0 1px 3px rgba(59,36,97,.10)}
+.how b{color:var(--ortx)}
+details.guia{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0}
+details.guia summary{cursor:pointer;font-weight:600;color:var(--pur)}
+details.guia ul,details.guia ol{margin:8px 0 0;padding-left:20px}details.guia li{margin:5px 0}
+.big{font-family:var(--fd);font-size:20px;color:var(--pur);font-weight:700}
+.sit{background:#fff;border:1px solid var(--line);border-left:6px solid var(--or);border-radius:8px;padding:12px 14px;margin-top:14px;box-shadow:0 1px 3px rgba(59,36,97,.10)}
+#obs .sit:first-child{border-left-color:var(--pur2)}
+.tabs{display:flex;gap:8px;margin:16px 0 4px}
+.tabs button{flex:1;font:inherit;font-weight:600;padding:12px 10px;border:2px solid var(--line);background:#fff;color:var(--pur);border-radius:10px 10px 0 0;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--pur);color:#fff;border-color:var(--pur);box-shadow:inset 0 -4px 0 var(--or)}
+.tabs small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.tab{display:none}.tab.act{display:block}
+td input,td select{padding:5px 6px;font-size:14px;text-align:center;min-width:70px}
+</style></head><body><header class="hero"><div class="wrap">
+<div class="eyebrow">Principios de Economía · Inteligencia de Negocios</div>
+<h1>Applet de inflación</h1>
+<p class="sub">Pestaña «Clase»: en equipos, predicen cómo cambia la tasa de inflación cuando cambia el precio de un producto de la canasta; lo comprueban y lo explican. Pestaña «Mi empresa»: tarea en casa con la inflación del INEC y los costos y precios de la empresa elegida.</p>
+<span class="pill">Sesión 5 · Causas y efectos de la inflación</span>
+</div></header>
+<div class="wrap">
+<div class="card">
+<h3 style="margin-top:0">Datos del equipo (sirven para las dos pestañas)</h3>
+<label class="l" for="nombre">Integrantes (uno por línea, hasta 6)</label>
+<textarea id="nombre" placeholder="Nombre y apellido de cada integrante"></textarea>
+<div class="g2">
+<div><label class="l" for="equipo">Número de equipo</label><input type="number" id="equipo" min="1" max="99" step="1" inputmode="numeric" placeholder="Ej.: 3"></div>
+<div><label class="l" for="curso">Curso</label><select id="curso"><option>Principios de Economía · Inteligencia de Negocios, 3.er nivel</option><option>Otro curso</option></select></div>
+</div>
+<p class="msg" id="saved"></p>
+</div>
+<div class="tabs" role="tablist">
+<button role="tab" id="tb0" aria-selected="true">Clase<small>Predecir, observar y explicar</small></button>
+<button role="tab" id="tb1" aria-selected="false">Mi empresa<small>Tarea en casa · datos del INEC</small></button>
+</div>
+<div class="tab act" id="tab0">
+<section class="act"><h2>1. Escenario</h2><div id="esc"></div></section>
+<section class="act"><h2>2. Predecir</h2><p class="sub">Respondan antes de simular. Cuando estén de acuerdo, pulsen «Bloquear y simular».</p><div id="pred"></div></section>
+<section class="act"><h2>3. Observar</h2><div id="obs"></div></section>
+<section class="act"><h2>4. Explicar</h2>
+<div class="card">
+<label class="l" for="e1">a) ¿Coincidió lo que predijeron con lo observado? Expliquen el razonamiento (si acertaron todo, expliquen por qué).</label><textarea id="e1"></textarea><div class="stat" id="c_e1"></div>
+<label class="l" for="e2">b) ¿Por qué la inflación cambió menos (o más) que el precio de ese producto? Usen la idea de canasta y su peso.</label><textarea id="e2"></textarea><div class="stat" id="c_e2"></div>
+<label class="l" for="e3">c) Si fueran una empresa que usa ese producto como insumo, ¿qué harían con su precio de venta y por qué?</label><textarea id="e3"></textarea><div class="stat" id="c_e3"></div>
+</div></section>
+<section class="act"><h2>5. Entregar (clase)</h2>
+<div class="card"><h3 style="margin-top:0">Lista de verificación</h3><ul class="chk" id="chk0"></ul></div>
+<div class="row"><button class="btn or" id="pdf0">Descargar PDF de la clase</button></div><p class="msg" id="m0"></p>
+</section></div>
+<div class="tab" id="tab1">
+<section class="act"><h2>1. La empresa</h2>
+<div class="card">
+<div class="g2">
+<div><label class="l" for="emp">Nombre de la empresa elegida</label><input type="text" id="emp"></div>
+<div><label class="l" for="sec">Sector y producto principal</label><input type="text" id="sec" placeholder="Ej.: alimentos · chocolate"></div>
+</div>
+<div class="g2">
+<div><label class="l" for="uv">Unidad del costo y del precio</label><input type="text" id="uv" placeholder="Ej.: USD por unidad, USD por kg"></div>
+<div><label class="l" for="fv">¿De dónde salen los datos de la empresa?</label><select id="fv"><option value="">Elegir…</option><option>Dato real de la empresa</option><option>Dato público (Superintendencia de Compañías, informe anual)</option><option>Estimación con supuestos anotados</option></select></div>
+</div></div>
+<div class="tip"><b>Dónde buscar la inflación.</b> INEC → Estadísticas económicas → Índice de Precios al Consumidor (IPC): inflación anual de diciembre de cada año (variación de diciembre frente a diciembre del año anterior). Escríbanla en porcentaje, por ejemplo 1,05.</div>
+</section>
+<section class="act"><h2>2. Datos y cálculos</h2>
+<div class="card"><p class="sub">Completen al menos 5 años. Escriban la inflación anual del INEC (en %), el costo del insumo principal y el precio de venta de su producto. El applet calcula cuánto variaron el costo y el precio, y el margen por unidad.</p>
+<div class="tw"><table id="tbl"></table></div>
+<div id="graf"></div>
+<label class="l" for="fte">Fuente exacta de los datos (enlace o documento) y supuestos usados</label><textarea id="fte"></textarea><div class="stat" id="c_fte"></div>
+</div></section>
+<section class="act"><h2>3. Análisis</h2>
+<div class="card">
+<label class="l" for="a1">a) Evolución de la inflación: ¿cómo cambió en estos años? ¿En qué año fue más alta y por qué creen que fue así (demanda o costos)?</label><textarea id="a1"></textarea><div class="stat" id="c_a1"></div>
+<label class="l" for="a2">b) Efecto en la empresa: ¿el costo del insumo subió más o menos que la inflación? ¿La empresa trasladó el alza a su precio? ¿Qué pasó con el margen?</label><textarea id="a2"></textarea><div class="stat" id="c_a2"></div>
+<label class="l" for="a3">c) Decisión: con la inflación actual, ¿qué le recomiendan a la empresa sobre sus precios, compras de insumos o contratos?</label><textarea id="a3"></textarea><div class="stat" id="c_a3"></div>
+</div></section>
+<section class="act"><h2>4. Entregar (Mi empresa)</h2>
+<div class="card"><h3 style="margin-top:0">Lista de verificación</h3><ul class="chk" id="chk1"></ul></div>
+<div class="row"><button class="btn or" id="pdf1">Descargar PDF de Mi empresa</button></div><p class="msg" id="m1"></p>
+</section></div>
+<div class="card">
+<div class="row" style="margin-top:0"><button class="btn sec" id="gua">Guardar avance en un archivo</button><label class="btn sec" style="margin:0" for="car">Cargar avance</label><input type="file" id="car" accept=".json,application/json" style="display:none"><button class="btn sec" id="clr">Borrar todo</button></div>
+<p class="msg" id="mg"></p>
+<div class="tip"><b>Tu avance se guarda solo en este navegador.</b> Usa Chrome o Safari: el navegador interno de WhatsApp o Teams no descarga archivos. Antes de subir el PDF, revisa que el estado diga COMPLETO.</div>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+'use strict';
+var KEY='appInflacionINEG_v1',APPID='inflacion-ineg',NY=7,TITULO="Applet de inflaci\u00f3n",TAREA="Inflaci\u00f3n y la empresa",FN0='Applet_inflacion_clase',FN1='Inflacion_y_la_empresa';
+var EXPL=["", "¿Por qué la inflación cambió menos (o más) que el precio de ese producto? Usen la idea de canasta y su peso.", "Si fueran una empresa que usa ese producto como insumo, ¿qué harían con su precio de venta y por qué?"],ANA=[["Evolución de la inflación", "Evolución de la inflación: ¿cómo cambió en estos años? ¿En qué año fue más alta y por qué creen que fue así (demanda o costos)?"], ["Efecto en costos y precios", "Efecto en la empresa: ¿el costo del insumo subió más o menos que la inflación? ¿La empresa trasladó el alza a su precio? ¿Qué pasó con el margen?"], ["Decisión recomendada", "Decisión: con la inflación actual, ¿qué le recomiendan a la empresa sobre sus precios, compras de insumos o contratos?"]],PDFCW=[14, 22, 22, 22, 24, 24, 26, 24];
+var S;
+
+function $(i){return document.getElementById(i)}
+function t(s){return String(s||'').trim().length}
+function fm(n,d){if(n===null||n===undefined||isNaN(n))return '—';d=(d===undefined?1:d);return Number(n).toLocaleString('es-EC',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function fi(n){return Number(n).toLocaleString('es-EC')}
+function m2(n){return '$'+fm(n,2)}
+function esH(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function miembros(){return S.nombre.split(/\n+/).map(function(s){return s.trim()}).filter(Boolean)}
+function eq(){var n=parseInt(S.equipo,10);return (n>=1&&n<=99)?n:null}
+function datosOk(){var m=miembros().length;return m>=1&&m<=6&&!!eq()}
+function ahora(){var d=new Date(),p=function(n){return (n<10?'0':'')+n};return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes())}
+function sg(x){return x>0?'+':''}
+function pc(x){return x===null||isNaN(x)?'—':sg(x)+fm(x)+' %'}
+function g(a,b){return (b-a)/a*100}
+function cuenta(id,min){var el=$('c_'+id);if(!el)return;var n=t(S[id]);el.textContent=n+' caracteres'+(n<min?' (mínimo '+min+')':'');el.className='stat'+(n>=min?'':' neg')}
+function lineas(labels,series,ttl){var W=560,H=250,L=48,R=14,T=26,B=34,w=W-L-R,h=H-T-B,vals=[];
+ series.forEach(function(s){s.v.forEach(function(v){if(v!==null&&!isNaN(v))vals.push(v)})});if(!vals.length)return '';
+ var mn=Math.min.apply(null,vals.concat([0])),mx=Math.max.apply(null,vals.concat([0]));if(mx===mn)mx=mn+1;var pad=(mx-mn)*.12;mn-=pad;mx+=pad;
+ function X(j){return L+(labels.length===1?w/2:w*j/(labels.length-1))}function Y(v){return T+h*(1-(v-mn)/(mx-mn))}
+ var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esH(ttl)+'"><text x="'+L+'" y="15" style="font-weight:600;fill:#3B2461;font-size:12px">'+esH(ttl)+'</text>';
+ for(var k=0;k<=4;k++){var v=mn+(mx-mn)*k/4;s+='<line x1="'+L+'" y1="'+Y(v)+'" x2="'+(L+w)+'" y2="'+Y(v)+'" stroke="#E3DDEE" stroke-width=".6"/><text x="'+(L-5)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+fm(v)+'</text>'}
+ if(mn<0&&mx>0)s+='<line x1="'+L+'" y1="'+Y(0)+'" x2="'+(L+w)+'" y2="'+Y(0)+'" stroke="#2B2B33" stroke-width="1"/>';
+ labels.forEach(function(l,j){s+='<text x="'+X(j)+'" y="'+(T+h+16)+'" text-anchor="middle">'+esH(l)+'</text>'});
+ series.forEach(function(se,si){var d='',pen=false;se.v.forEach(function(v,j){if(v===null||isNaN(v)){pen=false;return}d+=(pen?'L':'M')+X(j)+' '+Y(v)+' ';pen=true});
+  s+='<path d="'+d+'" fill="none" stroke="'+se.col+'" stroke-width="2.4"/>';se.v.forEach(function(v,j){if(v!==null&&!isNaN(v))s+='<circle cx="'+X(j)+'" cy="'+Y(v)+'" r="3.5" fill="'+se.col+'"/>'});
+  s+='<rect x="'+(L+6+si*175)+'" y="'+(H-12)+'" width="10" height="10" fill="'+se.col+'"/><text x="'+(L+20+si*175)+'" y="'+(H-3)+'">'+esH(se.n)+'</text>'});
+ return s+'</svg>'}
+var COLS=['#6B4FA0','#EE7623','#2E7D32'],RGB=[[107,79,160],[238,118,35],[46,125,50]];
+
+/* ---------- Clase: predicción genérica ---------- */
+function opts(name,list,dis){return list.map(function(o){return '<label class="opt'+(dis?' dis':'')+'"><input type="radio" name="'+name+'" value="'+o[0]+'"'+(S[name]===o[0]?' checked':'')+(dis?' disabled':'')+'><span>'+o[1]+'</span></label>'}).join('')}
+function pintarEsc(){var n=eq(),b=$('esc');if(!n){b.innerHTML='<div class="no">Escriban arriba el número de equipo para recibir su escenario.</div>';return}b.innerHTML=escHTML(construir(n),n)}
+function pintarPred(){var n=eq(),b=$('pred');if(!n){b.innerHTML='<div class="no">Primero el número de equipo.</div>';return}var e=construir(n),d=S.lock,Q=preguntas(e);
+ b.innerHTML='<div class="card">'+Q.map(function(q,i){return '<label class="l">'+(i+1)+'. '+q.l+'</label>'+opts(q.k,q.o,d)}).join('')+
+ '<label class="l" for="pt">Justificación del equipo: ¿por qué creen que pasará eso?</label><textarea id="pt"'+(d?' disabled':'')+'>'+esH(S.pt)+'</textarea><div class="stat" id="c_pt"></div>'+
+ (d?'<div class="ok">Predicción bloqueada el '+S.ts+'.</div>':'<div class="row"><button class="btn or" id="lock">Bloquear y simular</button><span class="msg" id="mlock"></span></div>')+'</div>';
+ if(!d){Array.prototype.forEach.call(b.querySelectorAll('input[type=radio]'),function(r){r.addEventListener('change',function(){S[r.name]=r.value;guardar()})});
+  var ta=$('pt');ta.addEventListener('input',function(){S.pt=ta.value;cuenta('pt',20);guardar()});cuenta('pt',20);$('lock').onclick=bloquear}}
+var conf=false;
+function bloquear(){var m=$('mlock'),e=construir(eq()),Q=preguntas(e);if(!datosOk()){m.className='msg neg';m.textContent='Escriban arriba los integrantes y el número de equipo.';return}
+ if(!(Q.every(function(q){return !!S[q.k]})&&t(S.pt)>=20)){m.className='msg neg';m.textContent='Respondan todas las preguntas y escriban la justificación (mínimo 20 caracteres).';return}
+ var b=$('lock');if(!conf){conf=true;b.textContent='¿Seguros? Después no se puede cambiar. Pulsen otra vez';setTimeout(function(){conf=false;var bb=$('lock');if(bb)bb.textContent='Bloquear y simular'},5000);return}
+ conf=false;S.lock=true;S.ts=ahora();guardar();pintarPred();pintarObs();pintarChk()}
+function pintarObs(){var n=eq(),b=$('obs');if(!n||!S.lock){b.innerHTML='<div class="no">Aparece cuando bloqueen la predicción.</div>';return}
+ var e=construir(n),Q=preguntas(e),c=correctas(e),ac=0;
+ var filas=Q.map(function(q,i){var ok=S[q.k]===c[q.k];if(ok)ac++;var tx=function(v){var o=q.o.filter(function(x){return x[0]===v})[0];return o?o[1]:'—'};
+  return '<tr><td class="l">'+(i+1)+'. '+q.c+'</td><td>'+tx(S[q.k])+'</td><td>'+tx(c[q.k])+'</td><td class="'+(ok?'pos':'neg')+'">'+(ok?'Acertaron':'No coincide')+'</td></tr>'}).join('');
+ b.innerHTML='<div class="card">'+obsHTML(e)+'<h3>Su predicción frente a lo observado (fijada el '+S.ts+')</h3><div class="tw"><table><tr><th class="l">Pregunta</th><th>Su predicción</th><th>Observado</th><th>Resultado</th></tr>'+filas+'</table></div>'+
+ '<div class="'+(ac===Q.length?'ok':'tip')+'">Acertaron '+ac+' de '+Q.length+'. Ahora expliquen qué pensaban y por qué coincidió o no.</div></div>'}
+function items0(){return[['Integrantes y número de equipo',datosOk()],['Predicción completa, justificada y bloqueada',S.lock],['a) Predicho frente a observado',t(S.e1)>=30],['b) '+EXPL[1],t(S.e2)>=30],['c) '+EXPL[2],t(S.e3)>=30]]}
+
+/* ---------- Mi empresa: tabla genérica ---------- */
+function num(s){var x=String(s||'').trim().replace(/\s/g,'').replace('%','');if(!x)return null;if(x.indexOf(',')>=0)x=x.replace(/\./g,'').replace(',','.');var v=parseFloat(x);return isNaN(v)?null:v}
+function serie(k){return S.rows.map(function(r){return num(r[k])})}
+function tasas(v){return v.map(function(x,j){return (j>0&&x!==null&&v[j-1]!==null&&v[j-1]!==0)?g(v[j-1],x):null})}
+function cel(v,f){return v===null||v===undefined||isNaN(v)?'—':f(v)}
+function pintarTabla(){var D=derivadas(),h='<tr><th>Año</th>'+INC.map(function(c){return '<th>'+esH(c.l+(c.u==='uv'&&S.uv?' ('+S.uv+')':''))+'</th>'}).join('')+D.map(function(d){return '<th>'+esH(d.l)+'</th>'}).join('')+'</tr>';
+ S.rows.forEach(function(r,j){h+='<tr><td><input type="text" data-r="'+j+'" data-k="a" value="'+esH(r.a)+'" style="width:64px;min-width:0"></td>'+INC.map(function(c){return '<td><input type="text" inputmode="decimal" data-r="'+j+'" data-k="'+c.k+'" value="'+esH(r[c.k])+'"></td>'}).join('')+
+  D.map(function(d,di){var v=d.v[j];return '<td data-d="'+di+'" class="'+(d.col&&v!==null&&!isNaN(v)?(v>=0?'pos':'neg'):'')+'">'+cel(v,d.f)+'</td>'}).join('')+'</tr>'});
+ $('tbl').innerHTML=h;
+ Array.prototype.forEach.call($('tbl').querySelectorAll('input'),function(el){el.addEventListener('input',function(){S.rows[+el.dataset.r][el.dataset.k]=el.value;guardar();refrescar()});el.addEventListener('change',pintarTabla)});pintarGraf()}
+function refrescar(){var D=derivadas(),rows=$('tbl').rows;for(var j=0;j<S.rows.length;j++){D.forEach(function(d,di){var c=rows[j+1].querySelector('[data-d="'+di+'"]'),v=d.v[j];c.textContent=cel(v,d.f);c.className=d.col&&v!==null&&!isNaN(v)?(v>=0?'pos':'neg'):''})}pintarGraf();pintarChk()}
+function pintarGraf(){var G=grafico();$('graf').innerHTML=G.s.some(function(s){return s.v.some(function(x){return x!==null})})?'<div style="margin-top:12px">'+lineas(S.rows.map(function(r){return r.a}),G.s.map(function(s,i){return {n:s.n,v:s.v,col:COLS[i]}}),G.t)+'</div>':''}
+function completos(k){return serie(k).filter(function(x){return x!==null}).length}
+function items1(){return[['Integrantes y número de equipo',datosOk()],['Empresa, sector, unidad y origen de los datos de la empresa',t(S.emp)>=2&&t(S.sec)>=3&&t(S.uv)>=1&&!!S.fv]].concat(
+ INC.map(function(c){return [c.l+': al menos 5 años',completos(c.k)>=5]}),[['Fuente y supuestos',t(S.fte)>=15],['a) '+ANA[0][0],t(S.a1)>=40],['b) '+ANA[1][0],t(S.a2)>=40],['c) '+ANA[2][0],t(S.a3)>=40]])}
+
+/* ---------- comunes ---------- */
+function falt(it){return it.filter(function(i){return !i[1]}).map(function(i){return i[0]})}
+function pintarChk(){[['chk0',items0()],['chk1',items1()]].forEach(function(x){$(x[0]).innerHTML=x[1].map(function(i){return '<li class="'+(i[1]?'y':'')+'">'+i[0]+'</li>'}).join('')})}
+function tab(i){S.tab=i;[0,1].forEach(function(k){$('tab'+k).className='tab'+(k===i?' act':'');$('tb'+k).setAttribute('aria-selected',k===i?'true':'false')});guardar()}
+function guardar(){try{localStorage.setItem(KEY,JSON.stringify(S));$('saved').textContent='Avance guardado en este navegador · '+new Date().toLocaleTimeString('es-EC',{hour:'2-digit',minute:'2-digit'})}catch(e){$('saved').textContent='Este navegador no permite guardar el avance. Descarga el PDF antes de cerrar.'}}
+function cargar(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&typeof o==='object'){S=Object.assign(vacio(),o);if(!Array.isArray(S.rows)||S.rows.length!==NY)S.rows=vacio().rows}}}catch(e){}}
+var TXF=['nombre','equipo','curso','e1','e2','e3','emp','sec','uv','fv','fte','a1','a2','a3'],MIN={e1:30,e2:30,e3:30,fte:15,a1:40,a2:40,a3:40};
+function todo(){TXF.forEach(function(k){var el=$(k);if(el)el.value=S[k]||''});Object.keys(MIN).forEach(function(k){cuenta(k,MIN[k])});pintarEsc();pintarPred();pintarObs();pintarTabla();pintarChk();tab(S.tab||0)}
+function enlazar(){TXF.forEach(function(k){var el=$(k);if(!el)return;el.addEventListener(el.tagName==='SELECT'?'change':'input',function(){var prev=S.equipo;
+  if(k==='equipo'&&S.lock&&prev!==el.value){el.value=prev;$('saved').textContent='La predicción ya está bloqueada: el número de equipo no se puede cambiar. Usa «Borrar todo» para empezar de nuevo.';return}
+  S[k]=el.value;if(MIN[k])cuenta(k,MIN[k]);if(k==='equipo'){pintarEsc();pintarPred();pintarObs()}if(k==='uv')pintarTabla();guardar();pintarChk()})});
+ $('tb0').onclick=function(){tab(0)};$('tb1').onclick=function(){tab(1)};
+ $('pdf0').onclick=function(){descargar(0)};$('pdf1').onclick=function(){descargar(1)};
+ $('gua').onclick=archivo;$('car').addEventListener('change',leerArchivo);
+ var cc=false;$('clr').onclick=function(){if(!cc){cc=true;$('clr').textContent='¿Seguro? Se borra todo. Pulsa otra vez';setTimeout(function(){cc=false;$('clr').textContent='Borrar todo'},5000);return}cc=false;$('clr').textContent='Borrar todo';S=vacio();try{localStorage.removeItem(KEY)}catch(e){}todo();$('mg').textContent='Se borró el avance.'}}
+async function archivo(){var m=$('mg'),dl=null;try{dl=await window.claude.use('downloads')}catch(e){}if(!dl){m.textContent='La descarga directa no está disponible aquí. Abre el enlace en Chrome o Safari.';return}
+ try{await dl.save({filename:'Avance_'+APPID+'_equipo'+(S.equipo||'')+'.json',data:JSON.stringify({app:APPID,v:1,S:S})});m.textContent='Archivo de avance guardado. Sirve para continuar en otro dispositivo con «Cargar avance».'}catch(e){m.textContent='No se pudo guardar el archivo.'}}
+function leerArchivo(ev){var f=ev.target.files&&ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o||o.app!==APPID||!o.S)throw 0;S=Object.assign(vacio(),o.S);guardar();todo();$('mg').textContent='Avance cargado.'}catch(e){$('mg').textContent='Ese archivo no es un avance de este applet.'}};r.readAsText(f);ev.target.value=''}
+function vacio(){var r=[];for(var j=0;j<NY;j++){var o={a:String(2019+j)};INC.forEach(function(c){o[c.k]=''});r.push(o)}return{nombre:'',equipo:'',curso:'Principios de Economía · Inteligencia de Negocios, 3.er nivel',tab:0,
+ p1:'',p2:'',p3:'',pt:'',lock:false,ts:'',e1:'',e2:'',e3:'',emp:'',sec:'',uv:'',fv:'',rows:r,fte:'',a1:'',a2:'',a3:''}}
+
+/* ---------- PDF ---------- */
+function pdfBytes(modo){var J=window.jspdf&&window.jspdf.jsPDF;if(!J)return null;
+ var d=new J({unit:'mm',format:'a4'}),x0=16,w=178,y=16,P=[59,36,97];
+ function np(){d.addPage();y=16}
+ function cl(s){return String(s===undefined||s===null||s===''?'—':s).replace(/−/g,'-').replace(/[^\x00-\xFF]/g,function(ch){return {'≈':'~','×':'x','÷':'/','’':"'",'“':'"','”':'"','–':'-','—':'-','…':'...','→':'->'}[ch]||''})}
+ function H(s){if(y>262)np();y+=2;d.setFont('helvetica','bold');d.setFontSize(11.5);d.setTextColor(P[0],P[1],P[2]);d.text(cl(s),x0,y);y+=5.5}
+ function T(s,b,sz,col){d.setFont('helvetica',b?'bold':'normal');d.setFontSize(sz||10);if(col)d.setTextColor(col[0],col[1],col[2]);else d.setTextColor(30,30,36);d.splitTextToSize(cl(s),w).forEach(function(l){if(y>282)np();d.text(l,x0,y);y+=4.8});y+=.8}
+ function tabla(head,rows,cw){var rh=6,tw=cw.reduce(function(a,b){return a+b},0);if(y+rh*(rows.length+1)>282)np();d.setFontSize(8);var x=x0;d.setFillColor(91,42,150);d.rect(x0,y-4.2,tw,rh,'F');d.setTextColor(255,255,255);d.setFont('helvetica','bold');
+  head.forEach(function(h,i){d.text(cl(h),x+1.2,y);x+=cw[i]});y+=rh;d.setFont('helvetica','normal');d.setTextColor(30,30,36);
+  rows.forEach(function(r,ri){x=x0;if(ri%2){d.setFillColor(243,238,248);d.rect(x0,y-4.2,tw,rh,'F')}r.forEach(function(c,i){d.text(cl(c),x+1.2,y);x+=cw[i]});y+=rh});y+=2}
+ function lin(labels,series,ttl){var px=x0,py=y+6,cw=w,ch=55,vals=[];series.forEach(function(s){s.v.forEach(function(v){if(v!==null&&!isNaN(v))vals.push(v)})});if(!vals.length)return;
+  if(y+ch+14>282){np();py=y+6}var mn=Math.min.apply(null,vals.concat([0])),mx=Math.max.apply(null,vals.concat([0]));if(mx===mn)mx=mn+1;var pd=(mx-mn)*.12;mn-=pd;mx+=pd;var L=14;
+  function X(j){return px+L+(cw-L)*(labels.length===1?.5:j/(labels.length-1))}function Y(v){return py+ch*(1-(v-mn)/(mx-mn))}
+  d.setFont('helvetica','bold');d.setFontSize(9);d.setTextColor(P[0],P[1],P[2]);d.text(cl(ttl),px,py-2);d.setFont('helvetica','normal');d.setFontSize(7);d.setTextColor(90,88,112);d.setDrawColor(215,208,228);d.setLineWidth(.15);
+  for(var k=0;k<=4;k++){var v=mn+(mx-mn)*k/4;d.line(px+L,Y(v),px+cw,Y(v));d.text(fm(v),px+L-1.5,Y(v)+1,{align:'right'})}
+  if(mn<0&&mx>0){d.setDrawColor(30,30,36);d.setLineWidth(.3);d.line(px+L,Y(0),px+cw,Y(0))}
+  labels.forEach(function(l,j){d.text(cl(l),X(j),py+ch+4,{align:'center'})});
+  series.forEach(function(se,si){var c=RGB[si],prev=null;d.setDrawColor(c[0],c[1],c[2]);d.setFillColor(c[0],c[1],c[2]);d.setLineWidth(.7);se.v.forEach(function(v,j){if(v===null||isNaN(v)){prev=null;return}if(prev)d.line(X(prev[0]),Y(prev[1]),X(j),Y(v));d.circle(X(j),Y(v),.8,'F');prev=[j,v]});
+   d.rect(px+L+si*58,py+ch+7,3,3,'F');d.setTextColor(30,30,36);d.text(cl(se.n),px+L+5+si*58,py+ch+9.5)});y=py+ch+14}
+ var it=modo?items1():items0(),F=falt(it);
+ d.setFont('helvetica','bold');d.setFontSize(13);d.setTextColor(P[0],P[1],P[2]);d.text(cl('UNIVERSIDAD INDOAMÉRICA · PRINCIPIOS DE ECONOMÍA'),x0,y);y+=6.5;d.setFontSize(11);
+ d.text(cl(TITULO+(modo?' · Mi empresa ('+TAREA+', tarea en casa)':' · Clase (predecir, observar y explicar)')),x0,y);y+=2.5;d.setDrawColor(P[0],P[1],P[2]);d.setLineWidth(.4);d.line(x0,y,x0+w,y);y+=6;
+ T('Curso: '+S.curso);T('Equipo n.º: '+(S.equipo||'—'));T('Integrantes: '+miembros().join('; '));T('Fecha de descarga: '+ahora());
+ T('Estado: '+(F.length?'INCOMPLETO. Falta: '+F.join('; ')+'.':'COMPLETO'),true,10,F.length?[179,38,30]:[46,125,50]);
+ if(!modo){var n=eq();if(n){var e=construir(n),Q=preguntas(e),c=correctas(e);pdfEsc(e,n,H,T,tabla);
+   H('1. Predicción (fijada el '+(S.ts||'sin bloquear')+')');Q.forEach(function(q,i){var o=q.o.filter(function(x){return x[0]===S[q.k]})[0];T((i+1)+'. '+q.c+': '+(o?o[1]:'—')+(S.lock&&S[q.k]?(S[q.k]===c[q.k]?' (coincide)':' (no coincide)'):''))});T('Justificación: '+S.pt);
+   if(S.lock){H('2. Observación');pdfObs(e,T)}}else{H('Escenario');T('Sin número de equipo: no se asignó escenario.')}
+  H('3. Explicación');T('a) Predicho frente a observado: '+S.e1);T('b) '+EXPL[1]+': '+S.e2);T('c) '+EXPL[2]+': '+S.e3)}
+ else{H('Empresa');T('Empresa: '+S.emp+' · Sector y producto: '+S.sec);T('Unidad: '+S.uv+' · Origen de los datos de la empresa: '+(S.fv||'—'));
+  var D=derivadas();H('Datos y cálculos');
+  tabla(['Año'].concat(INC.map(function(c){return c.s}),D.map(function(x){return x.s})),S.rows.map(function(r,j){return [r.a].concat(INC.map(function(c){var v=num(r[c.k]);return v===null?'—':fm(v,c.d)}),D.map(function(x){return cel(x.v[j],x.f)}))}),PDFCW);
+  var G=grafico();lin(S.rows.map(function(r){return r.a}),G.s,G.t);
+  T('Fuente y supuestos: '+S.fte,false,9.5);H('Análisis');ANA.forEach(function(a,i){T(String.fromCharCode(97+i)+') '+a[0]+': '+S['a'+(i+1)])})}
+ var pg=d.getNumberOfPages();for(var i=1;i<=pg;i++){d.setPage(i);d.setFont('helvetica','italic');d.setFontSize(8);d.setTextColor(90,88,112);d.text(cl(TITULO+' · Principios de Economía · Equipo '+(S.equipo||'—')+' · pág. '+i+' de '+pg),x0,291)}
+ return d.output('arraybuffer')}
+async function descargar(modo){var m=$('m'+modo);m.textContent='';var b=pdfBytes(modo);if(!b){m.textContent='No se pudo generar el PDF (revisa tu conexión a internet y recarga la página).';return}
+ var dl=null;try{dl=await window.claude.use('downloads')}catch(e){}if(!dl){m.textContent='La descarga directa no está disponible en esta vista. Abre el enlace en Chrome o Safari.';return}
+ try{await dl.save({filename:(modo?FN1:FN0)+'_equipo_'+(eq()||'sin_numero')+'.pdf',data:b});m.textContent='PDF guardado. Revisa que el estado diga COMPLETO antes de subirlo.'}catch(e){m.textContent=(e&&e.code==='declined')?'Cancelaste la descarga. Puedes intentarlo otra vez.':'No se pudo guardar el PDF.'}}
+
+/* Canasta ilustrativa: gasto mensual en dólares por grupo. El número de equipo fija los valores, el grupo que cambia y la magnitud. */
+var GR=['Alimentos','Transporte (combustibles)','Servicios básicos','Otros'];
+var SH=[20,-15,25,30,-20,15];
+function construir(n){var c=Math.floor((n-1)/3),k=(n-1)%3,
+ c0=[70+10*(c%3),30+5*((c+1)%3),40+5*(c%4),40+10*((c*2)%3)],gb=[2+(c%3),1+((c+1)%3),1+(c%2),1],
+ s=SH[(c+k)%6],c1=c0.map(function(v,i){return v*(1+gb[i]/100)}),c2=c1.slice();c2[k]=c0[k]*(1+gb[k]/100)*(1+s/100);
+ var t0=c0.reduce(function(a,b){return a+b},0),t1=c1.reduce(function(a,b){return a+b},0),t2=c2.reduce(function(a,b){return a+b},0),
+ ib=g(t0,t1),is=g(t0,t2),sx=Math.round((ib+is)/2*10)/10;
+ return{k:k,s:s,c0:c0,gb:gb,c1:c1,c2:c2,t0:t0,t1:t1,t2:t2,ib:ib,is:is,sx:sx,peso:c0[k]/t0*100,dif:is-ib}}
+function escHTML(e,n){var h='<div class="card"><div class="eyebrow">Equipo '+n+' · canasta ilustrativa</div><p>Un hogar gasta al mes en esta canasta (año 1 = año base, IPC 100). Para el año 2 se prevé que los precios suban así:</p><div class="tw"><table><tr><th class="l">Grupo</th><th>Gasto año 1</th><th>Alza prevista</th><th>Gasto año 2 (previsto)</th></tr>';
+ GR.forEach(function(gn,i){h+='<tr><td class="l">'+gn+'</td><td>'+m2(e.c0[i])+'</td><td>'+fm(e.gb[i])+' %</td><td>'+m2(e.c1[i])+'</td></tr>'});
+ h+='<tr class="hl"><td class="l">Total (costo de la canasta)</td><td>'+m2(e.t0)+'</td><td></td><td>'+m2(e.t1)+'</td></tr></table></div><p>Inflación prevista del año 2: <b>'+fm(e.ib)+' %</b>.</p>'+
+ '<div class="sit"><h3 style="margin-top:0">El cambio: el precio de «'+GR[e.k]+'» '+(e.s>0?'sube':'baja')+' además un '+fm(Math.abs(e.s),0)+' % en el año 2.</h3><p>Todo lo demás se mantiene igual. Un trabajador recibe en el año 2 un aumento de sueldo de <b>'+fm(e.sx)+' %</b>.</p></div></div>'+
+ '<div class="tip"><b>Recuerden.</b> IPC = costo de la canasta ÷ costo en el año base × 100. Inflación = variación porcentual del IPC.</div>';return h}
+function preguntas(e){var ib=fm(e.ib);return[
+ {k:'p1',c:'Inflación del año 2',l:'Con el cambio, la inflación del año 2 será… (prevista: '+ib+' %)',o:[['mayor','Mayor que '+ib+' %'],['menor','Menor que '+ib+' %'],['igual','Igual a '+ib+' %']]},
+ {k:'p2',c:'Tamaño del cambio de la inflación',l:'La inflación cambiará (en puntos)…',o:[['mas','Más que el '+fm(Math.abs(e.s),0)+' % del cambio de precio'],['menos','Menos que el '+fm(Math.abs(e.s),0)+' % del cambio de precio'],['igual','Lo mismo: '+fm(Math.abs(e.s),0)+' puntos']]},
+ {k:'p3',c:'Poder adquisitivo del sueldo',l:'Con el cambio, el trabajador cuyo sueldo sube '+fm(e.sx)+' %…',o:[['gana','Gana poder adquisitivo'],['pierde','Pierde poder adquisitivo'],['igual','Queda igual']]}]}
+function correctas(e){return{p1:e.s>0?'mayor':'menor',p2:'menos',p3:e.sx>e.is?'gana':(e.sx<e.is?'pierde':'igual')}}
+function obsHTML(e){var h='<div class="tw"><table><tr><th class="l">Grupo</th><th>Año 1</th><th>Año 2 previsto</th><th>Año 2 con el cambio</th></tr>';
+ GR.forEach(function(gn,i){h+='<tr'+(i===e.k?' class="hl"':'')+'><td class="l">'+gn+'</td><td>'+m2(e.c0[i])+'</td><td>'+m2(e.c1[i])+'</td><td>'+m2(e.c2[i])+'</td></tr>'});
+ var i1=e.t1/e.t0*100,i2=e.t2/e.t0*100;
+ h+='<tr class="hl"><td class="l">Costo de la canasta</td><td>'+m2(e.t0)+'</td><td>'+m2(e.t1)+'</td><td>'+m2(e.t2)+'</td></tr><tr><td class="l">IPC</td><td>100,0</td><td>'+fm(i1)+'</td><td>'+fm(i2)+'</td></tr><tr><td class="l">Inflación</td><td>—</td><td>'+fm(e.ib)+' %</td><td>'+fm(e.is)+' %</td></tr></table></div>'+
+ '<p style="margin-top:10px"><b>Paso a paso.</b> IPC con el cambio = '+m2(e.t2)+' ÷ '+m2(e.t0)+' × 100 = <b>'+fm(i2)+'</b>. La inflación pasa de '+fm(e.ib)+' % a <b>'+fm(e.is)+' %</b>: cambia '+fm(Math.abs(e.dif))+' puntos, mucho menos que el '+fm(Math.abs(e.s),0)+' % del precio, porque «'+GR[e.k]+'» pesa solo el '+fm(e.peso)+' % de la canasta. '+
+ 'El sueldo sube '+fm(e.sx)+' % y los precios '+fm(e.is)+' %: el trabajador <b>'+(e.sx>e.is?'gana':'pierde')+'</b> poder adquisitivo.</p>';return h}
+function pdfEsc(e,n,H,T,tabla){H('Escenario (equipo '+n+'): canasta ilustrativa');tabla(['Grupo','Año 1','Alza prevista','Año 2 previsto','Año 2 con el cambio'],GR.map(function(gn,i){return[gn,m2(e.c0[i]),fm(e.gb[i])+' %',m2(e.c1[i]),S.lock?m2(e.c2[i]):'(tras bloquear)']}).concat([['Costo de la canasta',m2(e.t0),'',m2(e.t1),S.lock?m2(e.t2):'']]),[50,28,28,34,38]);
+ T('Cambio: el precio de '+GR[e.k]+' '+(e.s>0?'sube':'baja')+' además '+Math.abs(e.s)+' %. Aumento de sueldo: '+fm(e.sx)+' %. Inflación prevista: '+fm(e.ib)+' %.')}
+function pdfObs(e,T){T('IPC con el cambio = '+m2(e.t2)+' / '+m2(e.t0)+' x 100 = '+fm(e.t2/e.t0*100)+'. Inflación: de '+fm(e.ib)+' % a '+fm(e.is)+' % (peso del grupo en la canasta: '+fm(e.peso)+' %). El trabajador '+(e.sx>e.is?'gana':'pierde')+' poder adquisitivo.')}
+var INC=[{k:'inf',l:'Inflación anual INEC (%)',s:'Inflación %',d:2},{k:'cos',l:'Costo del insumo',u:'uv',s:'Costo',d:2},{k:'pre',l:'Precio de venta',u:'uv',s:'Precio',d:2}];
+function derivadas(){var c=serie('cos'),p=serie('pre');return[{l:'Variación del costo',s:'Var. costo',v:tasas(c),f:pc,col:true},{l:'Variación del precio',s:'Var. precio',v:tasas(p),f:pc,col:true},
+ {l:'Margen por unidad',s:'Margen',v:c.map(function(x,j){return x!==null&&p[j]!==null?p[j]-x:null}),f:function(v){return m2(v)}},
+ {l:'Margen (% del precio)',s:'Margen %',v:c.map(function(x,j){return x!==null&&p[j]?(p[j]-x)/p[j]*100:null}),f:function(v){return fm(v)+' %'}}]}
+function grafico(){return{t:'Inflación frente a la variación del costo y del precio (%)',s:[{n:'Inflación INEC',v:serie('inf')},{n:'Variación del costo',v:tasas(serie('cos'))},{n:'Variación del precio',v:tasas(serie('pre'))}]}}
+
+S=vacio();cargar();enlazar();todo();
+window.__test={S:function(){return S},construir:construir,pdf:pdfBytes};
+})();
+</script>
+</body></html>
