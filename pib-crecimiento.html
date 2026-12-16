@@ -1,0 +1,365 @@
+<!doctype html><html lang="es"><head><script>/* Descarga directa fuera de Claude (GitHub Pages) */
+(function(){if(window.claude&&typeof window.claude.use==='function')return;
+function save(o){o=o||{};var n=o.filename||'archivo.pdf',d=o.data,t=/\.pdf$/i.test(n)?'application/pdf':(/\.json$/i.test(n)?'application/json':'application/octet-stream');
+var b=(d instanceof Blob)?d:new Blob([d],{type:t});var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;a.rel='noopener';
+document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},60000);return Promise.resolve({status:'delivered'})}
+window.claude={use:function(x){return Promise.resolve(x==='downloads'?{save:save}:null)}};})();
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Applet de PIB y crecimiento · Principios de Economía</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#EDE6F7;--card:#FFFFFF;--ink:#2B2B33;--mut:#5C5870;--pur:#3B2461;--pur2:#6B4FA0;--or:#EE7623;--ortx:#B8520F;--line:#C4B6DD;--lav:#E3D8F2;--ok:#2E7D32;--bad:#B3261E;--btn:#3B2461;--onbtn:#FFFFFF;--okbg:#E7F3E8;--badbg:#FBE9E7;
+--fd:'Space Grotesk','Segoe UI',Arial,sans-serif;--fb:'Inter','Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:15px;line-height:1.5;padding:0 0 48px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.hero{background:linear-gradient(135deg,#2E0B4A 0%,#45136C 55%,#5B2A96 100%);color:#fff;border-bottom:6px solid var(--or);padding:26px 0 22px}
+.hero .eyebrow{color:#FFB98A}.hero h1{color:#fff;margin:6px 0 8px}.hero .sub{color:#E8DFF6}
+.hero .pill{display:inline-block;margin-top:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;font-size:12px;color:#fff}
+.eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--ortx);font-weight:600}
+h1{font-family:var(--fd);font-size:30px;line-height:1.15;margin:4px 0 6px;color:var(--pur);text-wrap:balance}
+h2{font-family:var(--fd);font-size:23px;margin:0 0 6px;color:var(--pur);text-wrap:balance;padding-bottom:6px;border-bottom:3px solid var(--or);display:inline-block}
+h3{font-size:14px;margin:18px 0 6px;color:var(--pur);font-weight:600}
+p{margin:6px 0}.sub{color:var(--mut);max-width:65ch}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 18px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;border-bottom:1px solid var(--line)}
+nav button{font:inherit;font-size:13px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer}
+nav button[aria-current="true"]{background:var(--btn);color:var(--onbtn);border-color:var(--btn);box-shadow:0 2px 0 var(--or)}
+nav button[disabled]{opacity:.45;cursor:default}
+nav button .d{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin-right:6px}
+nav button .d.on{background:var(--ok)}
+section{display:none}section.act{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--pur2);border-radius:8px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(59,36,97,.10)}
+.tip{background:var(--lav);border-radius:8px;border-left:6px solid var(--or);padding:12px 14px;margin:12px 0}.tip b{color:var(--pur)}
+label.l{display:block;font-weight:600;font-size:13px;margin:12px 0 4px}
+input[type=text],input[type=number],textarea,select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);min-width:0}
+textarea{min-height:84px;resize:vertical}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--or);outline-offset:1px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.g2{grid-template-columns:1fr}}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border:1px solid var(--line);border-radius:6px;margin:6px 0;cursor:pointer;background:#fff}
+.opt:hover{border-color:var(--pur2);background:#F7F2FD}
+.opt input{margin-top:4px;accent-color:var(--btn)}.opt.dis{opacity:.75;cursor:default}
+.btn{font:inherit;font-weight:600;padding:9px 16px;border:0;border-radius:6px;background:var(--btn);color:var(--onbtn);cursor:pointer}
+.btn.sec{background:transparent;color:var(--pur);border:1px solid var(--line)}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn.or{background:#C84E08;color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.msg{font-size:13px;color:var(--mut);min-height:18px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;font-size:14px}
+th{color:var(--pur);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+td.l,th.l{text-align:left}
+.card svg,.sit svg{background:#FBF9FE;border:1px solid #E3D8F2;border-radius:6px}
+tr.hl td{background:var(--lav);font-weight:600}
+.pos{color:var(--ok);font-weight:600}.neg{color:var(--bad);font-weight:600}
+.ok{background:var(--okbg);border-radius:6px;padding:8px 12px;margin:8px 0}
+.no{background:var(--badbg);border-radius:6px;padding:8px 12px;margin:8px 0}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.charts{grid-template-columns:1fr}}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--mut);font-family:var(--fb);font-size:11px}
+.chk{list-style:none;padding:0;margin:8px 0}
+.chk li{padding:6px 0 6px 26px;position:relative;border-bottom:1px solid var(--line)}
+.chk li::before{content:"○";position:absolute;left:2px;color:var(--mut)}
+.chk li.y::before{content:"✓";color:var(--ok);font-weight:700}
+.stat{color:var(--mut);font-size:12px}
+.nx{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.how{border-left:6px solid var(--or);background:#fff;border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;box-shadow:0 1px 3px rgba(59,36,97,.10)}
+.how b{color:var(--ortx)}
+details.guia{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0}
+details.guia summary{cursor:pointer;font-weight:600;color:var(--pur)}
+details.guia ul,details.guia ol{margin:8px 0 0;padding-left:20px}details.guia li{margin:5px 0}
+.big{font-family:var(--fd);font-size:20px;color:var(--pur);font-weight:700}
+.sit{background:#fff;border:1px solid var(--line);border-left:6px solid var(--or);border-radius:8px;padding:12px 14px;margin-top:14px;box-shadow:0 1px 3px rgba(59,36,97,.10)}
+#obs .sit:first-child{border-left-color:var(--pur2)}
+.tabs{display:flex;gap:8px;margin:16px 0 4px}
+.tabs button{flex:1;font:inherit;font-weight:600;padding:12px 10px;border:2px solid var(--line);background:#fff;color:var(--pur);border-radius:10px 10px 0 0;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--pur);color:#fff;border-color:var(--pur);box-shadow:inset 0 -4px 0 var(--or)}
+.tabs small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.tab{display:none}.tab.act{display:block}
+td input,td select{padding:5px 6px;font-size:14px;text-align:center}
+.fase{font-size:12px;color:var(--mut)}
+</style></head><body><header class="hero"><div class="wrap">
+<div class="eyebrow">Principios de Economía · Inteligencia de Negocios</div>
+<h1>Applet de PIB y crecimiento</h1>
+<p class="sub">Pestaña «Clase»: en equipos, predicen cómo cambian el PIB y su tasa de crecimiento ante un cambio en el consumo, la inversión o el gasto público; lo comprueban y lo explican. Pestaña «Mi empresa»: tarea en casa con datos del Banco Central del Ecuador y las ventas de la empresa elegida.</p>
+<span class="pill">Sesión 3 · Crecimiento económico y ciclo</span>
+</div></header>
+<div class="wrap">
+
+<div class="card">
+<h3 style="margin-top:0">Datos del equipo (sirven para las dos pestañas)</h3>
+<label class="l" for="nombre">Integrantes (uno por línea, hasta 6)</label>
+<textarea id="nombre" placeholder="Nombre y apellido de cada integrante"></textarea>
+<div class="g2">
+<div><label class="l" for="equipo">Número de equipo</label><input type="number" id="equipo" min="1" max="99" step="1" inputmode="numeric" placeholder="Ej.: 3"></div>
+<div><label class="l" for="curso">Curso</label><select id="curso"><option>Principios de Economía · Inteligencia de Negocios, 3.er nivel</option><option>Otro curso</option></select></div>
+</div>
+<p class="msg" id="saved"></p>
+</div>
+
+<div class="tabs" role="tablist">
+<button role="tab" id="tb0" aria-selected="true" data-tab="0">Clase<small>Predecir, observar y explicar</small></button>
+<button role="tab" id="tb1" aria-selected="false" data-tab="1">Mi empresa<small>Tarea en casa · datos del BCE</small></button>
+</div>
+
+<!-- ================= CLASE ================= -->
+<div class="tab act" id="tab0">
+<section class="act"><h2>1. Escenario</h2><div id="esc"></div></section>
+<section class="act"><h2>2. Predecir</h2><p class="sub">Respondan antes de simular. Cuando estén de acuerdo, pulsen «Bloquear y simular».</p><div id="pred"></div></section>
+<section class="act"><h2>3. Observar</h2><div id="obs"></div></section>
+<section class="act"><h2>4. Explicar</h2>
+<div class="card">
+<label class="l" for="e1">a) ¿Coincidió lo que predijeron con lo observado? Expliquen el razonamiento (si acertaron todo, expliquen por qué).</label><textarea id="e1"></textarea><div class="stat" id="c_e1"></div>
+<label class="l" for="e2">b) ¿Por qué el cambio en ese componente movió el PIB y su tasa de crecimiento? Usen PIB = C + I + G + XN.</label><textarea id="e2"></textarea><div class="stat" id="c_e2"></div>
+<label class="l" for="e3">c) Si fueran una empresa que vende en el mercado local, ¿qué esperarían que pase con sus ventas en este escenario y qué decisión tomarían?</label><textarea id="e3"></textarea><div class="stat" id="c_e3"></div>
+</div></section>
+<section class="act"><h2>5. Entregar (clase)</h2>
+<div class="card"><h3 style="margin-top:0">Lista de verificación</h3><ul class="chk" id="chk0"></ul></div>
+<div class="row"><button class="btn or" id="pdf0">Descargar PDF de la clase</button></div>
+<p class="msg" id="m0"></p>
+</section>
+</div>
+
+<!-- ================= MI EMPRESA ================= -->
+<div class="tab" id="tab1">
+<section class="act"><h2>1. La empresa</h2>
+<div class="card">
+<div class="g2">
+<div><label class="l" for="emp">Nombre de la empresa elegida</label><input type="text" id="emp"></div>
+<div><label class="l" for="sec">Sector y producto principal</label><input type="text" id="sec" placeholder="Ej.: alimentos · chocolate"></div>
+</div>
+<div class="g2">
+<div><label class="l" for="uv">Unidad de las ventas</label><input type="text" id="uv" placeholder="Ej.: miles de USD, unidades por año"></div>
+<div><label class="l" for="fv">¿De dónde salen las ventas?</label><select id="fv"><option value="">Elegir…</option><option>Dato real de la empresa</option><option>Dato público (Superintendencia de Compañías, informe anual)</option><option>Estimación con supuestos anotados</option></select></div>
+</div>
+</div>
+<div class="tip"><b>Dónde buscar el PIB real.</b> Banco Central del Ecuador → Estadísticas → Cuentas Nacionales Anuales: PIB en términos reales (millones de USD, año de referencia 2018). Usen el PIB <b>real</b>, no el nominal.</div>
+</section>
+
+<section class="act"><h2>2. Datos y tasas de crecimiento</h2>
+<div class="card"><p class="sub">Completen al menos 5 años seguidos. La tasa se calcula sola: (valor del año − valor del año anterior) ÷ valor del año anterior × 100. Después elijan la fase del ciclo de cada año y pulsen «Comprobar fases».</p>
+<div class="tw"><table id="tbl"></table></div>
+<div class="row"><button class="btn sec" id="chkf">Comprobar fases</button><span class="msg" id="mf"></span></div>
+<details class="guia"><summary>Regla para identificar la fase</summary><ul>
+<li><b>Recesión:</b> el PIB real baja frente al año anterior.</li>
+<li><b>Valle:</b> el año en que el PIB toca su punto más bajo (baja y al año siguiente sube).</li>
+<li><b>Recuperación:</b> el PIB sube, pero todavía no supera su máximo anterior.</li>
+<li><b>Expansión:</b> el PIB sube y supera su máximo anterior.</li>
+<li><b>Auge (cima):</b> el año en que el PIB toca su punto más alto (sube y al año siguiente baja).</li></ul></details>
+<div id="graf"></div>
+<label class="l" for="fte">Fuente exacta de los datos del PIB y de las ventas (enlace o documento) y supuestos usados</label><textarea id="fte"></textarea><div class="stat" id="c_fte"></div>
+</div></section>
+
+<section class="act"><h2>3. Análisis</h2>
+<div class="card">
+<label class="l" for="a1">a) Evolución del PIB: ¿cómo creció la economía en estos años y qué fases del ciclo se observan? Citen las tasas.</label><textarea id="a1"></textarea><div class="stat" id="c_a1"></div>
+<label class="l" for="a2">b) Efecto en la empresa: ¿las ventas (o la demanda) se movieron en la misma dirección que el PIB? ¿En qué años sí y en cuáles no, y por qué?</label><textarea id="a2"></textarea><div class="stat" id="c_a2"></div>
+<label class="l" for="a3">c) Decisión: según la fase actual de la economía, ¿qué le recomiendan a la empresa (producción, inventarios, contratación, precios o inversión)?</label><textarea id="a3"></textarea><div class="stat" id="c_a3"></div>
+</div></section>
+
+<section class="act"><h2>4. Entregar (Mi empresa)</h2>
+<div class="card"><h3 style="margin-top:0">Lista de verificación</h3><ul class="chk" id="chk1"></ul></div>
+<div class="row"><button class="btn or" id="pdf1">Descargar PDF de Mi empresa</button></div>
+<p class="msg" id="m1"></p>
+</section>
+</div>
+
+<div class="card">
+<div class="row" style="margin-top:0"><button class="btn sec" id="gua">Guardar avance en un archivo</button><label class="btn sec" style="margin:0" for="car">Cargar avance</label><input type="file" id="car" accept=".json,application/json" style="display:none"><button class="btn sec" id="clr">Borrar todo</button></div>
+<p class="msg" id="mg"></p>
+<div class="tip"><b>Tu avance se guarda solo en este navegador.</b> Usa Chrome o Safari: el navegador interno de WhatsApp o Teams no descarga archivos. Antes de subir el PDF, revisa que el estado diga COMPLETO.</div>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+'use strict';
+var KEY='appPIBcrecINEG_v1',NY=7;
+/* Economía ilustrativa a precios del año 1 (PIB real). El número de equipo fija los valores
+   y el componente que cambia (C, I o G) con su magnitud. Todo entero, en millones. */
+var COMP=[{k:'C',n:'consumo de los hogares (C)'},{k:'I',n:'inversión de las empresas (I)'},{k:'G',n:'gasto público (G)'}];
+var SH=[-60,-90,30,-45,50,-120];
+var TXT={C:['Por la incertidumbre, los hogares reducen sus compras','Por un alza de salarios, los hogares aumentan sus compras'],
+ I:['Las empresas posponen sus proyectos de inversión','Las empresas compran más maquinaria y amplían plantas'],
+ G:['El gobierno recorta sus compras de bienes y servicios','El gobierno aumenta sus compras de bienes y servicios']};
+function construir(n){var i=(n-1)%3,c=Math.floor((n-1)/3);
+ var y1={C:600+20*(c%6),I:180+10*((c*2)%5),G:150+10*((c*3)%4),XN:-40+10*(c%5)};
+ var y2={C:y1.C+18+2*(c%4),I:y1.I+8,G:y1.G+6,XN:y1.XN+2};
+ var d=SH[(c+i)%6],k=COMP[i].k,y3={C:y2.C,I:y2.I,G:y2.G,XN:y2.XN};y3[k]+=d;
+ return{i:i,c:c,k:k,cn:COMP[i].n,d:d,y1:y1,y2:y2,y3:y3,txt:TXT[k][d>0?1:0]}}
+function pib(y){return y.C+y.I+y.G+y.XN}
+function g(a,b){return (b-a)/a*100}
+function vacio(){var r=[];for(var j=0;j<NY;j++)r.push({a:String(2019+j),p:'',v:'',f:''});return{nombre:'',equipo:'',curso:'Principios de Economía · Inteligencia de Negocios, 3.er nivel',tab:0,
+ p1:'',p2:'',p3:'',pt:'',lock:false,ts:'',e1:'',e2:'',e3:'',emp:'',sec:'',uv:'',fv:'',rows:r,fte:'',a1:'',a2:'',a3:'',chk:false}}
+var S=vacio();
+function $(i){return document.getElementById(i)}
+function t(s){return String(s||'').trim().length}
+function fm(n,d){if(n===null||n===undefined||isNaN(n))return '—';var p=Math.pow(10,d===undefined?1:d);return (Math.round(n*p)/p).toLocaleString('es-EC',{minimumFractionDigits:d===undefined?1:d,maximumFractionDigits:d===undefined?1:d})}
+function fi(n){return Number(n).toLocaleString('es-EC')}
+function esH(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function miembros(){return S.nombre.split(/\n+/).map(function(s){return s.trim()}).filter(Boolean)}
+function eq(){var n=parseInt(S.equipo,10);return (n>=1&&n<=99)?n:null}
+function datosOk(){var m=miembros().length;return m>=1&&m<=6&&!!eq()}
+function ahora(){var d=new Date(),p=function(n){return (n<10?'0':'')+n};return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes())}
+function sg(x){return x>0?'+':''}
+function cuenta(id,min){var el=$('c_'+id);if(!el)return;var n=t(S[id]);el.textContent=n+' caracteres'+(n<min?' (mínimo '+min+')':'');el.className='stat'+(n>=min?'':' neg')}
+
+/* ---------- gráfico de líneas genérico (SVG) ---------- */
+function lineas(labels,series,ttl,unit){var W=560,H=250,L=48,R=14,T=26,B=34,w=W-L-R,h=H-T-B,vals=[];
+ series.forEach(function(s){s.v.forEach(function(v){if(v!==null&&!isNaN(v))vals.push(v)})});if(!vals.length)return '';
+ var mn=Math.min.apply(null,vals.concat([0])),mx=Math.max.apply(null,vals.concat([0]));if(mx===mn)mx=mn+1;var pad=(mx-mn)*.12;mn-=pad;mx+=pad;
+ function X(j){return L+(labels.length===1?w/2:w*j/(labels.length-1))}function Y(v){return T+h*(1-(v-mn)/(mx-mn))}
+ var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esH(ttl)+'"><text x="'+L+'" y="15" style="font-weight:600;fill:#3B2461;font-size:12px">'+esH(ttl)+'</text>';
+ for(var k=0;k<=4;k++){var v=mn+(mx-mn)*k/4;s+='<line x1="'+L+'" y1="'+Y(v)+'" x2="'+(L+w)+'" y2="'+Y(v)+'" stroke="#E3DDEE" stroke-width=".6"/><text x="'+(L-5)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+fm(v)+'</text>'}
+ if(mn<0&&mx>0)s+='<line x1="'+L+'" y1="'+Y(0)+'" x2="'+(L+w)+'" y2="'+Y(0)+'" stroke="#2B2B33" stroke-width="1"/>';
+ labels.forEach(function(l,j){s+='<text x="'+X(j)+'" y="'+(T+h+16)+'" text-anchor="middle">'+esH(l)+'</text>'});
+ series.forEach(function(se,si){var d='',pen=false;se.v.forEach(function(v,j){if(v===null||isNaN(v)){pen=false;return}d+=(pen?'L':'M')+X(j)+' '+Y(v)+' ';pen=true});
+  s+='<path d="'+d+'" fill="none" stroke="'+se.col+'" stroke-width="2.4"/>';se.v.forEach(function(v,j){if(v!==null&&!isNaN(v))s+='<circle cx="'+X(j)+'" cy="'+Y(v)+'" r="3.5" fill="'+se.col+'"/>'});
+  s+='<rect x="'+(L+10+si*170)+'" y="'+(H-12)+'" width="10" height="10" fill="'+se.col+'"/><text x="'+(L+24+si*170)+'" y="'+(H-3)+'">'+esH(se.n)+'</text>'});
+ return s+'</svg>'}
+
+/* ================= CLASE ================= */
+function tablaEco(e,ver3){var r=[['C','Consumo'],['I','Inversión'],['G','Gasto público'],['XN','Exportaciones netas']];
+ var h='<div class="tw"><table><tr><th class="l">Componente</th><th>Año 1</th><th>Año 2 (previsto)</th>'+(ver3?'<th>Año 2 con el cambio</th>':'')+'</tr>';
+ r.forEach(function(x){h+='<tr'+(ver3&&x[0]===e.k?' class="hl"':'')+'><td class="l">'+x[1]+' ('+x[0]+')</td><td>'+fi(e.y1[x[0]])+'</td><td>'+fi(e.y2[x[0]])+'</td>'+(ver3?'<td>'+fi(e.y3[x[0]])+'</td>':'')+'</tr>'});
+ var p1=pib(e.y1),p2=pib(e.y2),p3=pib(e.y3);
+ h+='<tr class="hl"><td class="l">PIB real</td><td>'+fi(p1)+'</td><td>'+fi(p2)+'</td>'+(ver3?'<td>'+fi(p3)+'</td>':'')+'</tr>';
+ h+='<tr><td class="l">Tasa de crecimiento</td><td>—</td><td>'+sg(g(p1,p2))+fm(g(p1,p2))+' %</td>'+(ver3?'<td class="'+(p3>=p1?'pos':'neg')+'">'+sg(g(p1,p3))+fm(g(p1,p3))+' %</td>':'')+'</tr>';
+ return h+'</table></div>'}
+function pintarEsc(){var n=eq(),b=$('esc');if(!n){b.innerHTML='<div class="no">Escriban arriba el número de equipo para recibir su escenario.</div>';return}var e=construir(n),p1=pib(e.y1),p2=pib(e.y2);
+ b.innerHTML='<div class="card"><div class="eyebrow">Equipo '+n+' · economía ilustrativa</div>'+
+ '<p>Una economía tiene estos componentes del gasto, en <b>millones de dólares a precios del año 1</b> (es decir, PIB real). Para el año 2 se prevé que el PIB pase de <b>'+fi(p1)+'</b> a <b>'+fi(p2)+'</b>: una tasa de crecimiento de <b>'+fm(g(p1,p2))+' %</b>.</p>'+tablaEco(e,false)+
+ '<div class="sit"><h3 style="margin-top:0">El cambio: '+e.txt+'.</h3><p>En el año 2, el '+e.cn+' cambia en <b>'+sg(e.d)+fi(e.d)+' millones</b> respecto a lo previsto. Todo lo demás se mantiene igual.</p></div></div>'+
+ '<div class="tip"><b>Recuerden.</b> PIB = C + I + G + XN. Tasa de crecimiento = (PIB año 2 − PIB año 1) ÷ PIB año 1 × 100.</div>'}
+function opts(name,list,dis){return list.map(function(o){return '<label class="opt'+(dis?' dis':'')+'"><input type="radio" name="'+name+'" value="'+o[0]+'"'+(S[name]===o[0]?' checked':'')+(dis?' disabled':'')+'><span>'+o[1]+'</span></label>'}).join('')}
+function correctas(e){var p1=pib(e.y1),p3=pib(e.y3);return{p1:e.d>0?'mayor':'menor',p2:e.d>0?'mayor':'menor',p3:p3>p1?'crece':(p3<p1?'decrece':'igual')}}
+function pintarPred(){var n=eq(),b=$('pred');if(!n){b.innerHTML='<div class="no">Primero el número de equipo.</div>';return}var e=construir(n),d=S.lock,p2=pib(e.y2),gp=fm(g(pib(e.y1),p2));
+ b.innerHTML='<div class="card">'+
+ '<label class="l">1. Con el cambio, el PIB real del año 2 será… (previsto: '+fi(p2)+')</label>'+opts('p1',[['mayor','Mayor que '+fi(p2)],['menor','Menor que '+fi(p2)],['igual','Igual a '+fi(p2)]],d)+
+ '<label class="l">2. La tasa de crecimiento será… (prevista: '+gp+' %)</label>'+opts('p2',[['mayor','Mayor que '+gp+' %'],['menor','Menor que '+gp+' %'],['igual','Igual a '+gp+' %']],d)+
+ '<label class="l">3. Frente al año 1, la economía en el año 2…</label>'+opts('p3',[['crece','Crece (tasa positiva)'],['decrece','Decrece (tasa negativa: señal de recesión)'],['igual','No cambia (tasa cero)']],d)+
+ '<label class="l" for="pt">Justificación del equipo: ¿por qué creen que pasará eso?</label><textarea id="pt"'+(d?' disabled':'')+'>'+esH(S.pt)+'</textarea><div class="stat" id="c_pt"></div>'+
+ (d?'<div class="ok">Predicción bloqueada el '+S.ts+'.</div>':'<div class="row"><button class="btn or" id="lock">Bloquear y simular</button><span class="msg" id="mlock"></span></div>')+'</div>';
+ if(!d){Array.prototype.forEach.call(b.querySelectorAll('input[type=radio]'),function(r){r.addEventListener('change',function(){S[r.name]=r.value;guardar()})});
+  var ta=$('pt');ta.addEventListener('input',function(){S.pt=ta.value;cuenta('pt',20);guardar()});cuenta('pt',20);$('lock').onclick=bloquear}}
+var conf=false;
+function bloquear(){var m=$('mlock');if(!datosOk()){m.className='msg neg';m.textContent='Escriban arriba los integrantes y el número de equipo.';return}
+ if(!(S.p1&&S.p2&&S.p3&&t(S.pt)>=20)){m.className='msg neg';m.textContent='Respondan las tres preguntas y escriban la justificación (mínimo 20 caracteres).';return}
+ var b=$('lock');if(!conf){conf=true;b.textContent='¿Seguros? Después no se puede cambiar. Pulsen otra vez';setTimeout(function(){conf=false;var bb=$('lock');if(bb)bb.textContent='Bloquear y simular'},5000);return}
+ conf=false;S.lock=true;S.ts=ahora();guardar();pintarPred();pintarObs();pintarChk()}
+function pintarObs(){var n=eq(),b=$('obs');if(!n||!S.lock){b.innerHTML='<div class="no">Aparece cuando bloqueen la predicción.</div>';return}
+ var e=construir(n),c=correctas(e),p1=pib(e.y1),p2=pib(e.y2),p3=pib(e.y3),g2=g(p1,p2),g3=g(p1,p3);
+ var nm={mayor:'Mayor',menor:'Menor',igual:'Igual / sin cambio',crece:'Crece',decrece:'Decrece'};
+ function fila(q,k,real){var ok=S[k]===c[k];return '<tr><td class="l">'+q+'</td><td>'+nm[S[k]]+'</td><td>'+real+'</td><td class="'+(ok?'pos':'neg')+'">'+(ok?'Acertaron':'No coincide')+'</td></tr>'}
+ var ac=['p1','p2','p3'].filter(function(k){return S[k]===c[k]}).length;
+ b.innerHTML='<div class="card">'+tablaEco(e,true)+
+ '<p style="margin-top:10px"><b>Paso a paso.</b> El PIB del año 2 con el cambio es '+fi(p2)+' '+(e.d<0?'− '+fi(-e.d):'+ '+fi(e.d))+' = <b>'+fi(p3)+'</b>. La tasa es ('+fi(p3)+' − '+fi(p1)+') ÷ '+fi(p1)+' × 100 = <b>'+sg(g3)+fm(g3)+' %</b>, frente al '+fm(g2)+' % previsto. '+
+ (p3<p1?'La economía <b>decrece</b>: si la caída se mantiene, es una señal de recesión.':'La economía sigue <b>creciendo</b>, '+(e.d<0?'pero más despacio.':'y más rápido que lo previsto.'))+'</p>'+
+ lineas(['Año 1','Año 2'],[{n:'Previsto',v:[p1,p2],col:'#6B4FA0'},{n:'Con el cambio',v:[p1,p3],col:'#EE7623'}],'PIB real (millones)')+
+ '<h3>Su predicción frente a lo observado (fijada el '+S.ts+')</h3><div class="tw"><table><tr><th class="l">Pregunta</th><th>Su predicción</th><th>Observado</th><th>Resultado</th></tr>'+
+ fila('1. PIB real del año 2','p1',(p3>p2?'Mayor':'Menor')+' ('+fi(p3)+')')+fila('2. Tasa de crecimiento','p2',(g3>g2?'Mayor':'Menor')+' ('+sg(g3)+fm(g3)+' %)')+fila('3. La economía','p3',nm[c.p3])+'</table></div>'+
+ '<div class="'+(ac===3?'ok':'tip')+'">Acertaron '+ac+' de 3. Ahora expliquen qué pensaban y por qué coincidió o no.</div></div>'}
+function items0(){return[['Integrantes y número de equipo',datosOk()],['Predicción completa, justificada y bloqueada',S.lock],['a) Predicho frente a observado',t(S.e1)>=30],['b) Explicación con C + I + G + XN',t(S.e2)>=30],['c) Efecto en la empresa',t(S.e3)>=30]]}
+
+/* ================= MI EMPRESA ================= */
+function num(s){var x=String(s||'').trim().replace(/\s/g,'');if(!x)return null;if(x.indexOf(',')>=0)x=x.replace(/\./g,'').replace(',','.');var v=parseFloat(x);return isNaN(v)?null:v}
+function serie(k){return S.rows.map(function(r){return num(r[k])})}
+function tasas(v){return v.map(function(x,j){return (j>0&&x!==null&&v[j-1]!==null&&v[j-1]!==0)?g(v[j-1],x):null})}
+function regla(v,j){if(j===0||v[j]===null||v[j-1]===null)return '';var up=v[j]>v[j-1],nx=(j+1<v.length&&v[j+1]!==null)?v[j+1]:null;
+ if(!up){return (nx!==null&&nx>v[j])?'valle':'recesion'}
+ if(nx!==null&&nx<v[j])return 'auge';var mx=-Infinity;for(var k=0;k<j;k++)if(v[k]!==null)mx=Math.max(mx,v[k]);return v[j]>mx?'expansion':'recuperacion'}
+var FN={expansion:'Expansión',auge:'Auge (cima)',recesion:'Recesión',valle:'Valle',recuperacion:'Recuperación'};
+function pintarTabla(){var p=serie('p'),v=serie('v'),gp=tasas(p),gv=tasas(v);
+ var h='<tr><th>Año</th><th>PIB real (millones USD)</th><th>Tasa PIB</th><th>Ventas'+(S.uv?' ('+esH(S.uv)+')':'')+'</th><th>Tasa ventas</th><th>Fase del ciclo</th>'+(S.chk?'<th>Según la regla</th>':'')+'</tr>';
+ S.rows.forEach(function(r,j){var rg=regla(p,j);h+='<tr><td><input type="text" data-r="'+j+'" data-k="a" value="'+esH(r.a)+'" style="width:64px"></td>'+
+  '<td><input type="text" inputmode="decimal" data-r="'+j+'" data-k="p" value="'+esH(r.p)+'"></td><td class="'+(gp[j]===null?'':(gp[j]>=0?'pos':'neg'))+'">'+(gp[j]===null?'—':sg(gp[j])+fm(gp[j])+' %')+'</td>'+
+  '<td><input type="text" inputmode="decimal" data-r="'+j+'" data-k="v" value="'+esH(r.v)+'"></td><td class="'+(gv[j]===null?'':(gv[j]>=0?'pos':'neg'))+'">'+(gv[j]===null?'—':sg(gv[j])+fm(gv[j])+' %')+'</td>'+
+  '<td>'+(j===0?'<span class="fase">—</span>':'<select data-r="'+j+'" data-k="f"><option value="">Elegir…</option>'+Object.keys(FN).map(function(k){return '<option value="'+k+'"'+(r.f===k?' selected':'')+'>'+FN[k]+'</option>'}).join('')+'</select>')+'</td>'+
+  (S.chk?'<td class="'+(rg&&r.f===rg?'pos':(rg?'neg':''))+'">'+(rg?FN[rg]:'—')+'</td>':'')+'</tr>'});
+ $('tbl').innerHTML=h;
+ Array.prototype.forEach.call($('tbl').querySelectorAll('input,select'),function(el){el.addEventListener(el.tagName==='SELECT'?'change':'input',function(){S.rows[+el.dataset.r][el.dataset.k]=el.value;guardar();
+  if(el.tagName==='SELECT'||el.dataset.k==='a'){pintarChk();if(el.tagName==='SELECT'&&S.chk)pintarTabla();return}refrescarTasas()});
+  if(el.tagName==='INPUT')el.addEventListener('change',function(){pintarTabla()})});
+ pintarGraf()}
+function refrescarTasas(){var p=serie('p'),v=serie('v'),gp=tasas(p),gv=tasas(v),rows=$('tbl').rows;
+ for(var j=0;j<NY;j++){var c1=rows[j+1].cells[2],c2=rows[j+1].cells[4];c1.textContent=gp[j]===null?'—':sg(gp[j])+fm(gp[j])+' %';c1.className=gp[j]===null?'':(gp[j]>=0?'pos':'neg');c2.textContent=gv[j]===null?'—':sg(gv[j])+fm(gv[j])+' %';c2.className=gv[j]===null?'':(gv[j]>=0?'pos':'neg')}
+ pintarGraf();pintarChk()}
+function pintarGraf(){var gp=tasas(serie('p')),gv=tasas(serie('v'));var labs=S.rows.map(function(r){return r.a});
+ $('graf').innerHTML=(gp.some(function(x){return x!==null})?'<div style="margin-top:12px">'+lineas(labs,[{n:'Tasa del PIB real (%)',v:gp,col:'#6B4FA0'},{n:'Tasa de las ventas (%)',v:gv,col:'#EE7623'}],'Tasas de crecimiento anual (%)')+'</div>':'')}
+function completos(k){return serie(k).filter(function(x){return x!==null}).length}
+function fasesOk(){var p=serie('p');for(var j=1;j<NY;j++){if(p[j]!==null&&p[j-1]!==null&&!S.rows[j].f)return false}return true}
+function items1(){return[['Integrantes y número de equipo',datosOk()],['Empresa, sector, unidad y origen de las ventas',t(S.emp)>=2&&t(S.sec)>=3&&t(S.uv)>=2&&!!S.fv],['PIB real de al menos 5 años',completos('p')>=5],['Ventas de al menos 5 años',completos('v')>=5],['Fase del ciclo en cada año con dato',completos('p')>=2&&fasesOk()],['Fuente y supuestos',t(S.fte)>=15],['a) Evolución del PIB',t(S.a1)>=40],['b) Efecto en la empresa',t(S.a2)>=40],['c) Decisión recomendada',t(S.a3)>=40]]}
+
+/* ================= comunes ================= */
+function falt(it){return it.filter(function(i){return !i[1]}).map(function(i){return i[0]})}
+function pintarChk(){[['chk0',items0()],['chk1',items1()]].forEach(function(x){$(x[0]).innerHTML=x[1].map(function(i){return '<li class="'+(i[1]?'y':'')+'">'+i[0]+'</li>'}).join('')})}
+function tab(i){S.tab=i;[0,1].forEach(function(k){$('tab'+k).className='tab'+(k===i?' act':'');$('tb'+k).setAttribute('aria-selected',k===i?'true':'false')});guardar()}
+function guardar(){try{localStorage.setItem(KEY,JSON.stringify(S));$('saved').textContent='Avance guardado en este navegador · '+new Date().toLocaleTimeString('es-EC',{hour:'2-digit',minute:'2-digit'})}catch(e){$('saved').textContent='Este navegador no permite guardar el avance. Descarga el PDF antes de cerrar.'}}
+function cargar(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&typeof o==='object'){S=Object.assign(vacio(),o);if(!Array.isArray(S.rows)||S.rows.length!==NY)S.rows=vacio().rows}}}catch(e){}}
+var TXF=['nombre','equipo','curso','e1','e2','e3','emp','sec','uv','fv','fte','a1','a2','a3'],MIN={e1:30,e2:30,e3:30,fte:15,a1:40,a2:40,a3:40};
+function todo(){TXF.forEach(function(k){var el=$(k);if(el)el.value=S[k]||''});Object.keys(MIN).forEach(function(k){cuenta(k,MIN[k])});pintarEsc();pintarPred();pintarObs();pintarTabla();pintarChk();tab(S.tab||0)}
+function enlazar(){TXF.forEach(function(k){var el=$(k);if(!el)return;el.addEventListener(el.tagName==='SELECT'?'change':'input',function(){var prev=S.equipo;S[k]=el.value;if(MIN[k])cuenta(k,MIN[k]);
+  if(k==='equipo'&&S.lock&&prev!==el.value){S.equipo=prev;el.value=prev;$('saved').textContent='La predicción ya está bloqueada: el número de equipo no se puede cambiar. Usa «Borrar todo» para empezar de nuevo.';return}
+  if(k==='equipo'){pintarEsc();pintarPred();pintarObs()}if(k==='uv')pintarTabla();guardar();pintarChk()})});
+ $('tb0').onclick=function(){tab(0)};$('tb1').onclick=function(){tab(1)};
+ $('chkf').onclick=function(){if(completos('p')<3){$('mf').textContent='Primero completen al menos 3 años de PIB real.';return}S.chk=true;guardar();pintarTabla();var p=serie('p'),ok=0,tot=0;for(var j=1;j<NY;j++){var rg=regla(p,j);if(rg){tot++;if(S.rows[j].f===rg)ok++}}$('mf').textContent='Coinciden '+ok+' de '+tot+' con la regla. Si no coinciden, revisen o expliquen su criterio en el análisis.'};
+ $('pdf0').onclick=function(){descargar(0)};$('pdf1').onclick=function(){descargar(1)};
+ $('gua').onclick=archivo;$('car').addEventListener('change',leerArchivo);
+ var cc=false;$('clr').onclick=function(){if(!cc){cc=true;$('clr').textContent='¿Seguro? Se borra todo. Pulsa otra vez';setTimeout(function(){cc=false;$('clr').textContent='Borrar todo'},5000);return}cc=false;$('clr').textContent='Borrar todo';S=vacio();try{localStorage.removeItem(KEY)}catch(e){}todo();$('mg').textContent='Se borró el avance.'}}
+async function archivo(){var m=$('mg'),dl=null;try{dl=await window.claude.use('downloads')}catch(e){}if(!dl){m.textContent='La descarga directa no está disponible aquí. Abre el enlace en Chrome o Safari.';return}
+ try{await dl.save({filename:'Avance_PIB_equipo'+(S.equipo||'')+'.json',data:JSON.stringify({app:'pib-crec-ineg',v:1,S:S})});m.textContent='Archivo de avance guardado. Sirve para continuar en otro dispositivo con «Cargar avance».'}catch(e){m.textContent='No se pudo guardar el archivo.'}}
+function leerArchivo(ev){var f=ev.target.files&&ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o||o.app!=='pib-crec-ineg'||!o.S)throw 0;S=Object.assign(vacio(),o.S);guardar();todo();$('mg').textContent='Avance cargado.'}catch(e){$('mg').textContent='Ese archivo no es un avance de este applet.'}};r.readAsText(f);ev.target.value=''}
+
+/* ================= PDF ================= */
+function pdfBytes(modo){var J=window.jspdf&&window.jspdf.jsPDF;if(!J)return null;
+ var d=new J({unit:'mm',format:'a4'}),x0=16,w=178,y=16,P=[59,36,97];
+ function np(){d.addPage();y=16}
+ function cl(s){return String(s===undefined||s===null||s===''?'—':s).replace(/−/g,'-').replace(/[^\x00-\xFF]/g,function(ch){return {'≈':'~','×':'x','÷':'/','’':"'",'“':'"','”':'"','–':'-','—':'-','…':'...'}[ch]||''})}
+ function H(s){if(y>262)np();y+=2;d.setFont('helvetica','bold');d.setFontSize(11.5);d.setTextColor(P[0],P[1],P[2]);d.text(cl(s),x0,y);y+=5.5}
+ function T(s,b,sz,col){d.setFont('helvetica',b?'bold':'normal');d.setFontSize(sz||10);if(col)d.setTextColor(col[0],col[1],col[2]);else d.setTextColor(30,30,36);d.splitTextToSize(cl(s),w).forEach(function(l){if(y>282)np();d.text(l,x0,y);y+=4.8});y+=.8}
+ function tabla(head,rows,cw){var rh=6;if(y+rh*(rows.length+1)>282)np();d.setFontSize(8.5);var x=x0;d.setFillColor(91,42,150);d.rect(x0,y-4.2,cw.reduce(function(a,b){return a+b},0),rh,'F');d.setTextColor(255,255,255);d.setFont('helvetica','bold');
+  head.forEach(function(h,i){d.text(cl(h),x+1.5,y);x+=cw[i]});y+=rh;d.setFont('helvetica','normal');d.setTextColor(30,30,36);
+  rows.forEach(function(r,ri){x=x0;if(ri%2){d.setFillColor(243,238,248);d.rect(x0,y-4.2,cw.reduce(function(a,b){return a+b},0),rh,'F')}r.forEach(function(c,i){d.text(cl(c),x+1.5,y);x+=cw[i]});y+=rh});y+=2}
+ function lin(labels,series,ttl){var px=x0,py=y+6,cw=w,ch=55,vals=[];series.forEach(function(s){s.v.forEach(function(v){if(v!==null&&!isNaN(v))vals.push(v)})});if(!vals.length)return;
+  if(y+ch+14>282){np();py=y+6}var mn=Math.min.apply(null,vals.concat([0])),mx=Math.max.apply(null,vals.concat([0]));if(mx===mn)mx=mn+1;var pd=(mx-mn)*.12;mn-=pd;mx+=pd;var L=14;
+  function X(j){return px+L+(cw-L)*(labels.length===1?.5:j/(labels.length-1))}function Y(v){return py+ch*(1-(v-mn)/(mx-mn))}
+  d.setFont('helvetica','bold');d.setFontSize(9);d.setTextColor(P[0],P[1],P[2]);d.text(cl(ttl),px,py-2);d.setFont('helvetica','normal');d.setFontSize(7);d.setTextColor(90,88,112);d.setDrawColor(215,208,228);d.setLineWidth(.15);
+  for(var k=0;k<=4;k++){var v=mn+(mx-mn)*k/4;d.line(px+L,Y(v),px+cw,Y(v));d.text(fm(v),px+L-1.5,Y(v)+1,{align:'right'})}
+  if(mn<0&&mx>0){d.setDrawColor(30,30,36);d.setLineWidth(.3);d.line(px+L,Y(0),px+cw,Y(0))}
+  labels.forEach(function(l,j){d.text(cl(l),X(j),py+ch+4,{align:'center'})});
+  series.forEach(function(se,si){var c=se.rgb,prev=null;d.setDrawColor(c[0],c[1],c[2]);d.setFillColor(c[0],c[1],c[2]);d.setLineWidth(.7);se.v.forEach(function(v,j){if(v===null||isNaN(v)){prev=null;return}if(prev)d.line(X(prev[0]),Y(prev[1]),X(j),Y(v));d.circle(X(j),Y(v),.8,'F');prev=[j,v]});
+   d.rect(px+L+si*60,py+ch+7,3,3,'F');d.setTextColor(30,30,36);d.text(cl(se.n),px+L+5+si*60,py+ch+9.5)});y=py+ch+14}
+ var it=modo?items1():items0(),F=falt(it);
+ d.setFont('helvetica','bold');d.setFontSize(13);d.setTextColor(P[0],P[1],P[2]);d.text(cl('UNIVERSIDAD INDOAMÉRICA · PRINCIPIOS DE ECONOMÍA'),x0,y);y+=6.5;d.setFontSize(11);
+ d.text(cl(modo?'Applet de PIB y crecimiento · Mi empresa (PIB y la empresa, tarea en casa)':'Applet de PIB y crecimiento · Clase (predecir, observar y explicar)'),x0,y);y+=2.5;d.setDrawColor(P[0],P[1],P[2]);d.setLineWidth(.4);d.line(x0,y,x0+w,y);y+=6;
+ T('Curso: '+S.curso);T('Equipo n.º: '+(S.equipo||'—'));T('Integrantes: '+miembros().join('; '));T('Fecha de descarga: '+ahora());
+ T('Estado: '+(F.length?'INCOMPLETO. Falta: '+F.join('; ')+'.':'COMPLETO'),true,10,F.length?[179,38,30]:[46,125,50]);
+ if(!modo){var n=eq();if(n){var e=construir(n),c=correctas(e),p1=pib(e.y1),p2=pib(e.y2),p3=pib(e.y3);
+   H('Escenario (equipo '+n+'): economía ilustrativa, millones de USD a precios del año 1');
+   tabla(['Componente','Año 1','Año 2 previsto','Año 2 con el cambio'],[['Consumo (C)',fi(e.y1.C),fi(e.y2.C),fi(e.y3.C)],['Inversión (I)',fi(e.y1.I),fi(e.y2.I),fi(e.y3.I)],['Gasto público (G)',fi(e.y1.G),fi(e.y2.G),fi(e.y3.G)],['Exportaciones netas (XN)',fi(e.y1.XN),fi(e.y2.XN),fi(e.y3.XN)],['PIB real',fi(p1),fi(p2),fi(p3)],['Tasa de crecimiento','—',sg(g(p1,p2))+fm(g(p1,p2))+' %',S.lock?sg(g(p1,p3))+fm(g(p1,p3))+' %':'(tras bloquear)']],[60,36,40,42]);
+   T('Cambio: '+e.txt+' ('+e.cn+': '+sg(e.d)+e.d+' millones).');
+   H('1. Predicción (fijada el '+(S.ts||'sin bloquear')+')');var nm={mayor:'mayor',menor:'menor',igual:'igual',crece:'crece',decrece:'decrece'};
+   function r(k){return (S[k]?nm[S[k]]:'—')+(S.lock&&S[k]?(S[k]===c[k]?' (coincide)':' (no coincide)'):'')}
+   T('PIB del año 2: '+r('p1')+'. Tasa de crecimiento: '+r('p2')+'. La economía: '+r('p3')+'.');T('Justificación: '+S.pt);
+   if(S.lock){H('2. Observación');T('PIB año 2 con el cambio = '+fi(p2)+(e.d<0?' - '+fi(-e.d):' + '+fi(e.d))+' = '+fi(p3)+'. Tasa = ('+fi(p3)+' - '+fi(p1)+') / '+fi(p1)+' x 100 = '+sg(g(p1,p3))+fm(g(p1,p3))+' %, frente a '+fm(g(p1,p2))+' % previsto.')}}
+  else{H('Escenario');T('Sin número de equipo: no se asignó escenario.')}
+  H('3. Explicación');T('a) Predicho frente a observado: '+S.e1);T('b) Explicación con C + I + G + XN: '+S.e2);T('c) Efecto en la empresa: '+S.e3)}
+ else{H('Empresa');T('Empresa: '+S.emp+' · Sector y producto: '+S.sec);T('Unidad de ventas: '+S.uv+' · Origen de las ventas: '+(S.fv||'—'));
+  var p=serie('p'),v=serie('v'),gp=tasas(p),gv=tasas(v);H('Datos, tasas y fases del ciclo');
+  tabla(['Año','PIB real (mill. USD)','Tasa PIB','Ventas','Tasa ventas','Fase (equipo)','Según la regla'],S.rows.map(function(r,j){var rg=regla(p,j);return[r.a,p[j]===null?'—':fm(p[j],1),gp[j]===null?'—':sg(gp[j])+fm(gp[j])+' %',v[j]===null?'—':fm(v[j],1),gv[j]===null?'—':sg(gv[j])+fm(gv[j])+' %',r.f?FN[r.f]:'—',rg?FN[rg]:'—']}),[16,30,22,26,24,30,30]);
+  lin(S.rows.map(function(r){return r.a}),[{n:'Tasa del PIB real (%)',v:gp,rgb:[107,79,160]},{n:'Tasa de las ventas (%)',v:gv,rgb:[238,118,35]}],'Tasas de crecimiento anual (%)');
+  T('Fuente y supuestos: '+S.fte,false,9.5);H('Análisis');T('a) Evolución del PIB y fases: '+S.a1);T('b) Efecto en la empresa: '+S.a2);T('c) Decisión recomendada: '+S.a3)}
+ var pg=d.getNumberOfPages();for(var i=1;i<=pg;i++){d.setPage(i);d.setFont('helvetica','italic');d.setFontSize(8);d.setTextColor(90,88,112);d.text(cl('Applet de PIB y crecimiento · Principios de Economía · Equipo '+(S.equipo||'—')+' · pág. '+i+' de '+pg),x0,291)}
+ return d.output('arraybuffer')}
+async function descargar(modo){var m=$('m'+modo);m.textContent='';var b=pdfBytes(modo);if(!b){m.textContent='No se pudo generar el PDF (revisa tu conexión a internet y recarga la página).';return}
+ var dl=null;try{dl=await window.claude.use('downloads')}catch(e){}if(!dl){m.textContent='La descarga directa no está disponible en esta vista. Abre el enlace en Chrome o Safari.';return}
+ try{await dl.save({filename:(modo?'PIB_y_la_empresa':'Applet_PIB_clase')+'_equipo_'+(eq()||'sin_numero')+'.pdf',data:b});m.textContent='PDF guardado. Revisa que el estado diga COMPLETO antes de subirlo.'}catch(e){m.textContent=(e&&e.code==='declined')?'Cancelaste la descarga. Puedes intentarlo otra vez.':'No se pudo guardar el PDF.'}}
+
+cargar();enlazar();todo();
+window.__test={S:function(){return S},construir:construir,regla:regla,pdf:pdfBytes};
+})();
+</script>
+</body></html>
