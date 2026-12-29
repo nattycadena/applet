@@ -80,6 +80,10 @@ details.guia ul,details.guia ol{margin:8px 0 0;padding-left:20px}details.guia li
 .tabs small{display:block;font-weight:400;font-size:12px;opacity:.85}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}@media(max-width:640px){.g3{grid-template-columns:1fr}}
 input[type=range]{accent-color:var(--or)}
+textarea{min-height:92px}
+input[type=date]{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #CFC4E0;border-radius:8px;font:inherit;background:#fff;color:inherit}
+@media(max-width:640px){.charts svg text{font-size:17px!important}}
+@media(max-width:640px){.fch,.fch tbody,.fch tr,.fch td{display:block;width:auto}.fch tr:first-child{display:none}.fch tr{border:1px solid var(--line);border-radius:8px;margin:0 0 10px;padding:6px 10px}.fch td,.fch td.l{text-align:left;border:0;padding:4px 0}.fch td.l{font-weight:600}.fch td[data-l]:before{content:attr(data-l) ": ";font-weight:600;color:var(--pur)}}
 .tab{display:none}.tab.act{display:block}
 td input,td select{padding:5px 6px;font-size:14px;text-align:center;min-width:70px}
 </style></head><body><header class="hero"><div class="wrap">
@@ -96,11 +100,11 @@ td input,td select{padding:5px 6px;font-size:14px;text-align:center;min-width:70
 <section class="act"><h2>2. Predecir</h2><p class="sub">Respondan antes de simular. Cuando estén de acuerdo, pulsen «Bloquear y simular».</p><div id="pred"></div></section>
 <section class="act"><h2>3. Observar</h2><div id="obs"></div></section>
 <section class="act"><h2>4. Explicar</h2><div class="card">
-<label class="l" for="e1">a) ¿Coincidió lo que predijeron con lo observado? Expliquen el razonamiento (si acertaron todo, expliquen por qué).</label><textarea id="e1"></textarea><div class="stat" id="c_e1"></div>
-<label class="l" for="e2">b) ¿Qué supuesto explica la diferencia entre las escuelas? Piensen en los precios y salarios, en la demanda y en el dinero.</label><textarea id="e2"></textarea><div class="stat" id="c_e2"></div>
-<label class="l" for="e3">c) Si el caso fuera el otro (desempleo en lugar de inflación, o al revés), ¿qué cambiaría en la receta de cada escuela?</label><textarea id="e3"></textarea><div class="stat" id="c_e3"></div>
-</div></section>
-<section class="act"><h2>5. Entregar (clase)</h2><div class="card"><h3 style="margin-top:0">Lista de verificación</h3><ul class="chk" id="chk0"></ul></div>
+<label class="l" for="e1">a) ¿Coincidió lo que predijeron con lo observado? Expliquen el razonamiento (si acertaron todo, expliquen por qué).</label><textarea id="e1" placeholder="Acertamos en… porque… / No coincidió… porque pensamos que…"></textarea><div class="stat" id="c_e1"></div>
+<label class="l" for="e2">b) ¿Qué supuesto explica la diferencia entre las escuelas? Piensen en los precios y salarios, en la demanda y en el dinero.</label><textarea id="e2" placeholder="La clásica supone que los precios y salarios… La keynesiana supone… La monetarista supone…"></textarea><div class="stat" id="c_e2"></div>
+<label class="l" for="e3">c) Si el caso fuera el otro (desempleo en lugar de inflación, o al revés), ¿qué cambiaría en la receta de cada escuela?</label><textarea id="e3" placeholder="Con el otro caso, la clásica… La keynesiana… La monetarista…"></textarea><div class="stat" id="c_e3"></div>
+</div><div id="otro"></div></section>
+<section class="act"><h2>5. Entregar (clase)</h2><div class="card"><h3 style="margin-top:0">Lista de verificación</h3><ul class="chk" id="chk0"></ul></div><div id="est0" aria-live="polite"></div>
 <div class="row"><button class="btn or" id="pdf0">Descargar PDF de la clase</button></div><p class="msg" id="m0"></p></section></div>
 <div class="tab" id="tab1"><section class="act"><h2>1. La empresa y el indicador</h2><div class="card">
 <div class="g2"><div><label class="l" for="emp">Empresa o emprendimiento del PIS</label><input type="text" id="emp"></div><div><label class="l" for="sec">Sector y producto principal</label><input type="text" id="sec" placeholder="Ej.: alimentos · chocolate"></div></div>
@@ -108,26 +112,26 @@ td input,td select{padding:5px 6px;font-size:14px;text-align:center;min-width:70
 <div><label class="l" for="dato">Dato más reciente (en %)</label><input type="text" inputmode="decimal" id="dato" placeholder="Ej.: 2,1"></div></div>
 <div class="g2"><div><label class="l" for="pdo">Período del dato</label><input type="text" id="pdo" placeholder="Ej.: noviembre de 2026"></div><div><label class="l" for="fi_fch">Fecha de consulta</label><input type="date" id="fi_fch"></div></div>
 <label class="l" for="fi_url">Enlace exacto de la fuente (BCE o INEC)</label><input type="text" inputmode="url" id="fi_url" placeholder="https://…">
-<label class="l" for="why">¿Por qué es el que más afecta a la empresa? Digan si llega por los costos, las ventas o la demanda.</label><textarea id="why"></textarea><div class="stat" id="c_why"></div>
+<label class="l" for="why">¿Por qué es el que más afecta a la empresa? Digan si llega por los costos, las ventas o la demanda.</label><textarea id="why" placeholder="Este indicador afecta a la empresa porque cambia… (costos, ventas o demanda). Por ejemplo…"></textarea><div class="stat" id="c_why"></div>
 </div>
 <div class="tip"><b>Dónde buscar.</b> PIB: Banco Central del Ecuador, cuentas nacionales. Inflación: INEC, Índice de Precios al Consumidor. Desempleo: INEC, estadísticas laborales (ENEMDU). Pueden usar el mismo dato de sus tareas anteriores.</div></section>
 <section class="act"><h2>2. Cómo lo interpreta cada escuela</h2><div class="card"><p class="sub">Para cada escuela: ¿qué causa vería detrás de ese dato y qué esperaría que pase?</p>
-<label class="l" for="i1">Escuela clásica</label><textarea id="i1"></textarea><div class="stat" id="c_i1"></div>
-<label class="l" for="i2">Escuela keynesiana</label><textarea id="i2"></textarea><div class="stat" id="c_i2"></div>
-<label class="l" for="i3">Escuela monetarista</label><textarea id="i3"></textarea><div class="stat" id="c_i3"></div>
+<label class="l" for="i1">Escuela clásica</label><textarea id="i1" placeholder="La causa sería… Esperaría que los precios y salarios…"></textarea><div class="stat" id="c_i1"></div>
+<label class="l" for="i2">Escuela keynesiana</label><textarea id="i2" placeholder="La causa sería… en la demanda. Esperaría que…"></textarea><div class="stat" id="c_i2"></div>
+<label class="l" for="i3">Escuela monetarista</label><textarea id="i3" placeholder="La causa sería… en el dinero. Esperaría que…"></textarea><div class="stat" id="c_i3"></div>
 </div></section>
-<section class="act"><h2>3. Comparación</h2><div class="card"><label class="l" for="coi">¿En qué coinciden las tres escuelas (o al menos dos)?</label><textarea id="coi"></textarea><div class="stat" id="c_coi"></div>
-<label class="l" for="dif">¿En qué difieren?</label><textarea id="dif"></textarea><div class="stat" id="c_dif"></div>
+<section class="act"><h2>3. Comparación</h2><div class="card"><label class="l" for="coi">¿En qué coinciden las tres escuelas (o al menos dos)?</label><textarea id="coi" placeholder="Las escuelas… y… coinciden en que…"></textarea><div class="stat" id="c_coi"></div>
+<label class="l" for="dif">¿En qué difieren?</label><textarea id="dif" placeholder="La clásica dice…; en cambio, la keynesiana…; y la monetarista…"></textarea><div class="stat" id="c_dif"></div>
 </div></section>
 <section class="act"><h2>4. Decisión para la empresa</h2><div class="card"><p class="sub">Escriban una decisión concreta sobre precios, compras, ventas, crédito o personal.</p>
-<label class="l" for="d1">¿Qué decisión sugeriría la escuela clásica?</label><textarea id="d1"></textarea><div class="stat" id="c_d1"></div>
-<label class="l" for="d2">¿Qué decisión sugeriría la escuela keynesiana?</label><textarea id="d2"></textarea><div class="stat" id="c_d2"></div>
-<label class="l" for="d3">¿Qué decisión sugeriría la escuela monetarista?</label><textarea id="d3"></textarea><div class="stat" id="c_d3"></div>
+<label class="l" for="d1">¿Qué decisión sugeriría la escuela clásica?</label><textarea id="d1" placeholder="La empresa debería… porque los precios y salarios…"></textarea><div class="stat" id="c_d1"></div>
+<label class="l" for="d2">¿Qué decisión sugeriría la escuela keynesiana?</label><textarea id="d2" placeholder="La empresa debería… porque la demanda…"></textarea><div class="stat" id="c_d2"></div>
+<label class="l" for="d3">¿Qué decisión sugeriría la escuela monetarista?</label><textarea id="d3" placeholder="La empresa debería… porque el dinero y el crédito…"></textarea><div class="stat" id="c_d3"></div>
 </div></section>
 <section class="act"><h2>5. Uso de la IA</h2><div class="card"><label class="l" for="ia">¿Usaron inteligencia artificial en esta tarea?</label><select id="ia"><option value="">Elegir…</option><option value="no">No usamos IA</option><option value="si">Sí usamos IA</option></select>
-<label class="l" for="iad">Si la usaron: ¿en qué parte, con qué herramienta y cómo revisaron lo que generó? (El dato debe venir del BCE o del INEC, no de la IA.)</label><textarea id="iad"></textarea><div class="stat" id="c_iad"></div>
+<label class="l" for="iad">Si la usaron: ¿en qué parte, con qué herramienta y cómo revisaron lo que generó? (El dato debe venir del BCE o del INEC, no de la IA.)</label><textarea id="iad" placeholder=""></textarea><div class="stat" id="c_iad"></div>
 </div></section>
-<section class="act"><h2>6. Entregar (Mi empresa)</h2><div class="card"><h3 style="margin-top:0">Lista de verificación</h3><ul class="chk" id="chk1"></ul></div>
+<section class="act"><h2>6. Entregar (Mi empresa)</h2><div class="card"><h3 style="margin-top:0">Lista de verificación</h3><ul class="chk" id="chk1"></ul></div><div id="est1" aria-live="polite"></div>
 <div class="row"><button class="btn or" id="pdf1">Descargar PDF de Mi empresa</button><button class="btn sec" id="csv">Descargar datos (CSV)</button></div><p class="msg" id="m1"></p><p class="msg" id="mcsv"></p></section></div>
 <div class="card"><div class="row" style="margin-top:0"><button class="btn sec" id="gua">Guardar avance en un archivo</button><label class="btn sec" style="margin:0" for="car">Cargar avance</label><input type="file" id="car" accept=".json,application/json" style="display:none"><button class="btn sec" id="clr">Borrar todo</button></div>
 <p class="msg" id="mg"></p><div class="tip"><b>Su avance se guarda solo en este navegador.</b> Usen Chrome o Safari: el navegador interno de WhatsApp o Teams no descarga archivos. Antes de subir el PDF, revisen que el estado diga COMPLETO.</div></div></div>
@@ -155,10 +159,10 @@ function g(a,b){return (b-a)/a*100}
 function cuenta(id,min){var el=$('c_'+id);if(!el)return;var n=t(S[id]);el.textContent=n+' caracteres'+(n<min?' (mínimo '+min+')':'');el.className='stat'+(n>=min?'':' neg')}
 function lineas(labels,series,ttl){var W=560,H=250,L=48,R=14,T=26,B=34,w=W-L-R,h=H-T-B,vals=[];
  series.forEach(function(s){s.v.forEach(function(v){if(v!==null&&!isNaN(v))vals.push(v)})});if(!vals.length)return '';
- var mn=Math.min.apply(null,vals.concat([0])),mx=Math.max.apply(null,vals.concat([0]));if(mx===mn)mx=mn+1;var pad=(mx-mn)*.12;mn-=pad;mx+=pad;
+ var mn=Math.min.apply(null,vals.concat([0])),mx=Math.max.apply(null,vals.concat([0]));if(mx===mn)mx=mn+1;mn=0;mx=Math.ceil(mx/4)*4;
  function X(j){return L+(labels.length===1?w/2:w*j/(labels.length-1))}function Y(v){return T+h*(1-(v-mn)/(mx-mn))}
  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esH(ttl)+'"><text x="'+L+'" y="15" style="font-weight:600;fill:#3B2461;font-size:12px">'+esH(ttl)+'</text>';
- for(var k=0;k<=4;k++){var v=mn+(mx-mn)*k/4;s+='<line x1="'+L+'" y1="'+Y(v)+'" x2="'+(L+w)+'" y2="'+Y(v)+'" stroke="#E3DDEE" stroke-width=".6"/><text x="'+(L-5)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+fm(v)+'</text>'}
+ for(var k=0;k<=4;k++){var v=mn+(mx-mn)*k/4;s+='<line x1="'+L+'" y1="'+Y(v)+'" x2="'+(L+w)+'" y2="'+Y(v)+'" stroke="#E3DDEE" stroke-width=".6"/><text x="'+(L-5)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+fi(v)+'</text>'}
  if(mn<0&&mx>0)s+='<line x1="'+L+'" y1="'+Y(0)+'" x2="'+(L+w)+'" y2="'+Y(0)+'" stroke="#2B2B33" stroke-width="1"/>';
  labels.forEach(function(l,j){s+='<text x="'+X(j)+'" y="'+(T+h+16)+'" text-anchor="middle">'+esH(l)+'</text>'});
  series.forEach(function(se,si){var d='',pen=false;se.v.forEach(function(v,j){if(v===null||isNaN(v)){pen=false;return}d+=(pen?'L':'M')+X(j)+' '+Y(v)+' ';pen=true});
@@ -240,10 +244,10 @@ function pdfBytes(modo){var J=window.jspdf&&window.jspdf.jsPDF;if(!J)return null
   head.forEach(function(h,i){d.text(cl(h),x+1.2,y);x+=cw[i]});y+=rh;d.setFont('helvetica','normal');d.setTextColor(30,30,36);
   rows.forEach(function(r,ri){x=x0;if(ri%2){d.setFillColor(243,238,248);d.rect(x0,y-4.2,tw,rh,'F')}r.forEach(function(c,i){d.text(cl(c),x+1.2,y);x+=cw[i]});y+=rh});y+=2}
  function lin(labels,series,ttl){var px=x0,py=y+6,cw=w,ch=55,vals=[];series.forEach(function(s){s.v.forEach(function(v){if(v!==null&&!isNaN(v))vals.push(v)})});if(!vals.length)return;
-  if(y+ch+14>282){np();py=y+6}var mn=Math.min.apply(null,vals.concat([0])),mx=Math.max.apply(null,vals.concat([0]));if(mx===mn)mx=mn+1;var pd=(mx-mn)*.12;mn-=pd;mx+=pd;var L=14;
+  if(y+ch+14>282){np();py=y+6}var mn=Math.min.apply(null,vals.concat([0])),mx=Math.max.apply(null,vals.concat([0]));if(mx===mn)mx=mn+1;mn=0;mx=Math.ceil(mx/4)*4;var L=14;
   function X(j){return px+L+(cw-L)*(labels.length===1?.5:j/(labels.length-1))}function Y(v){return py+ch*(1-(v-mn)/(mx-mn))}
   d.setFont('helvetica','bold');d.setFontSize(9);d.setTextColor(P[0],P[1],P[2]);d.text(cl(ttl),px,py-2);d.setFont('helvetica','normal');d.setFontSize(7);d.setTextColor(90,88,112);d.setDrawColor(215,208,228);d.setLineWidth(.15);
-  for(var k=0;k<=4;k++){var v=mn+(mx-mn)*k/4;d.line(px+L,Y(v),px+cw,Y(v));d.text(fm(v),px+L-1.5,Y(v)+1,{align:'right'})}
+  for(var k=0;k<=4;k++){var v=mn+(mx-mn)*k/4;d.line(px+L,Y(v),px+cw,Y(v));d.text(fi(v),px+L-1.5,Y(v)+1,{align:'right'})}
   if(mn<0&&mx>0){d.setDrawColor(30,30,36);d.setLineWidth(.3);d.line(px+L,Y(0),px+cw,Y(0))}
   labels.forEach(function(l,j){d.text(cl(l),X(j),py+ch+4,{align:'center'})});
   series.forEach(function(se,si){var c=RGB[si],prev=null;d.setDrawColor(c[0],c[1],c[2]);d.setFillColor(c[0],c[1],c[2]);d.setLineWidth(.7);se.v.forEach(function(v,j){if(v===null||isNaN(v)){prev=null;return}if(prev)d.line(X(prev[0]),Y(prev[1]),X(j),Y(v));d.circle(X(j),Y(v),.8,'F');prev=[j,v]});
@@ -268,7 +272,11 @@ async function descargar(modo){var m=$('m'+modo);m.textContent='';var b=pdfBytes
 function urlOk(){return /^https?:\/\/\S+\.\S+/.test(String(S.fi_url||'').trim())}
 function fch(){if(!S.fi_fch)return '—';var p=S.fi_fch.split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:S.fi_fch}
 function cargar(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&typeof o==='object')S=Object.assign(vacio(),o)}}catch(e){}}
-function pintarChk(){[['chk0',items0],['chk1',items1]].forEach(function(x){var el=$(x[0]);if(el)el.innerHTML=x[1]().map(function(i){return '<li class="'+(i[1]?'y':'')+'">'+i[0]+'</li>'}).join('')})}
+function pintarChk(){[['chk0',items0],['chk1',items1]].forEach(function(x){var el=$(x[0]);var its=x[1](),f=its.filter(function(i){return !i[1]});if(el)el.innerHTML=its.map(function(i){return '<li class="'+(i[1]?'y':'')+'">'+i[0]+'</li>'}).join('');
+ var es=$(x[0].replace('chk','est'));if(es&&its.length){es.className=f.length?'tip':'ok';es.innerHTML=f.length?'<b>Van '+(its.length-f.length)+' de '+its.length+'.</b> Les falta: '+f.map(function(i){return i[0]}).join('; ')+'.':'<b>COMPLETO.</b> Ya pueden descargar y entregar.'}});if(typeof otro==='function')otro()}
+/* En el celular, cada fila de una tabla ancha se muestra como ficha */
+function fichas(){Array.prototype.forEach.call(document.querySelectorAll('.tw table'),function(tb){var h=tb.querySelectorAll('th');if(h.length<4||tb.dataset.f)return;tb.dataset.f=1;tb.className='fch';Array.prototype.forEach.call(tb.querySelectorAll('tr'),function(tr){Array.prototype.forEach.call(tr.querySelectorAll('td'),function(td,i){if(i)td.dataset.l=h[i].textContent})})})}
+new MutationObserver(fichas).observe(document.body,{childList:true,subtree:true});
 function tab(i){if(!$('tb1'))i=0;S.tab=i;[0,1].forEach(function(k){if(!$('tab'+k))return;$('tab'+k).className='tab'+(k===i?' act':'');if($('tb'+k))$('tb'+k).setAttribute('aria-selected',k===i?'true':'false')});guardar()}
 function todo(){TXF.forEach(function(k){var el=$(k);if(el)el.value=S[k]||''});Object.keys(MIN).forEach(function(k){cuenta(k,MIN[k])});pintarEsc();pintarPred();pintarObs();pintarChk();tab(S.tab||0)}
 function enlazar(){TXF.forEach(function(k){var el=$(k);if(!el)return;el.addEventListener(el.tagName==='SELECT'?'change':'input',function(){var prev=S.equipo;
@@ -300,6 +308,10 @@ function correctas(){return{p1:'c',p2:'k',p3:'m',p4:'c'}}
 function sr(v){return ES.map(function(n,i){return {n:n,v:v[i],col:COLS[i]}})}
 function obsHTML(e){var K=['c','k','m'];return '<div class="charts"'+(e.A?'':' style="grid-template-columns:1fr"')+'>'+(e.A?lineas(TR,sr(e.A),e.ind+' si nadie interviene'):'')+lineas(TR,sr(e.B),e.ind+' con la receta de cada escuela')+'</div><p class="sub">Eje horizontal: trimestres. '+(e.A?'La línea clásica es igual en los dos gráficos porque su receta es dejar que el mercado se ajuste. ':'')+'Son trayectorias de ejemplo que dibujan el supuesto de cada escuela, no pronósticos.</p>'+
  '<div class="tw"><table><tr><th class="l">Escuela</th><th>Causa que ve</th><th>Receta</th><th>Plazo</th><th>Qué pasa</th></tr>'+ES.map(function(n,i){return '<tr><td class="l"><b>'+n+'</b></td><td>'+e.T[i][0]+'</td><td>'+e.R[K[i]]+'</td><td>'+e.T[i][1]+'</td><td>'+e.T[i][2]+'</td></tr>'}).join('')+'</table></div>'}
+var verO=false;
+function otro(){var b=$('otro');if(!b)return;if(!S.lock||t(S.e3)<30){verO=false;b.innerHTML='<div class="tip">Cuando respondan la pregunta c), podrán ver aquí el otro caso para comprobarla.</div>';return}
+ if(verO){if(!$('otroT')){var o=construir(eq()+1);b.innerHTML='<div class="card" id="otroT"><h3 style="margin-top:0">El otro caso: '+o.n+' ('+o.v+')</h3>'+obsHTML(o)+'</div>'}return}
+ if(!$('bo')){b.innerHTML='<div class="row"><button class="btn sec" id="bo">Ver el otro caso y comprobar la respuesta c)</button></div>';$('bo').onclick=function(){verO=true;otro()}}}
 function pdfEsc(e,n,H,T){H('Escenario (equipo '+n+'): '+e.n);T(e.txt)}
 function pdfObs(e,T,lin){if(e.A)lin(TR,sr(e.A),e.ind+' si nadie interviene (trimestres, ejemplo)');lin(TR,sr(e.B),e.ind+' con la receta de cada escuela (trimestres, ejemplo)');
  ES.forEach(function(n,i){T(n+'. Causa: '+e.T[i][0]+'. Receta: '+e.R[['c','k','m'][i]]+'. Plazo: '+e.T[i][1]+'. Resultado: '+e.T[i][2]+'.')})}
