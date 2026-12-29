@@ -80,6 +80,10 @@ details.guia ul,details.guia ol{margin:8px 0 0;padding-left:20px}details.guia li
 .tabs small{display:block;font-weight:400;font-size:12px;opacity:.85}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}@media(max-width:640px){.g3{grid-template-columns:1fr}}
 input[type=range]{accent-color:var(--or)}
+textarea{min-height:92px}
+input[type=date]{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #CFC4E0;border-radius:8px;font:inherit;background:#fff;color:inherit}
+@media(max-width:640px){.charts svg text{font-size:17px!important}}
+@media(max-width:640px){.fch,.fch tbody,.fch tr,.fch td{display:block;width:auto}.fch tr:first-child{display:none}.fch tr{border:1px solid var(--line);border-radius:8px;margin:0 0 10px;padding:6px 10px}.fch td,.fch td.l{text-align:left;border:0;padding:4px 0}.fch td.l{font-weight:600}.fch td[data-l]:before{content:attr(data-l) ": ";font-weight:600;color:var(--pur)}}
 .tab{display:none}.tab.act{display:block}
 td input,td select{padding:5px 6px;font-size:14px;text-align:center;min-width:70px}
 </style></head><body><header class="hero"><div class="wrap">
@@ -93,15 +97,15 @@ td input,td select{padding:5px 6px;font-size:14px;text-align:center;min-width:70
 <div class="tab act" id="tab0">
 <section class="act"><h2>1. Escenario</h2><div id="esc"></div></section>
 <section class="act"><h2>2. Predecir</h2><p class="sub">Respondan antes de simular. Cuando estén de acuerdo, pulsen «Bloquear y simular».</p><div id="pred"></div></section>
-<section class="act"><h2>3. Observar</h2><div id="obs"></div><div class="card"><h3 style="margin-top:0">Lectura de los resultados</h3><label class="l" for="lp">Lectura del PIB: ¿cuánto cambió con cada medida y en qué dirección? ¿Cuál lo movió más?</label><textarea id="lp"></textarea><div class="stat" id="c_lp"></div>
-<label class="l" for="li">Lectura de la inflación: ¿cuánto cambió con cada medida y en qué dirección?</label><textarea id="li"></textarea><div class="stat" id="c_li"></div>
+<section class="act"><h2>3. Observar</h2><div id="obs"></div><div class="card"><h3 style="margin-top:0">Lectura de los resultados</h3><label class="l" for="lp">Lectura del PIB: ¿cuánto cambió con cada medida y en qué dirección? ¿Cuál lo movió más?</label><textarea id="lp" placeholder="Medida 1: el PIB sube o baja … millones (… %). Medida 2: … Medida 3: … La que más lo movió fue…"></textarea><div class="stat" id="c_lp"></div>
+<label class="l" for="li">Lectura de la inflación: ¿cuánto cambió con cada medida y en qué dirección?</label><textarea id="li" placeholder="Medida 1: la inflación pasa de … % a … %. Medida 2: … Medida 3: …"></textarea><div class="stat" id="c_li"></div>
 </div></section>
 <section class="act"><h2>4. Explicar</h2><div class="card">
-<label class="l" for="e1">a) ¿Coincidió lo que predijeron con lo observado? Expliquen el razonamiento (si acertaron todo, expliquen por qué).</label><textarea id="e1"></textarea><div class="stat" id="c_e1"></div>
-<label class="l" for="e2">b) Escriban la cadena que explica cada medida: qué pasa primero, qué pasa después y cómo llega al PIB y a los precios.</label><textarea id="e2"></textarea><div class="stat" id="c_e2"></div>
-<label class="l" for="e3">c) Si el problema de esta economía fuera la inflación, ¿qué medida usarían y qué costo tendría para el PIB?</label><textarea id="e3"></textarea><div class="stat" id="c_e3"></div>
+<label class="l" for="e1">a) ¿Coincidió lo que predijeron con lo observado? Expliquen el razonamiento (si acertaron todo, expliquen por qué).</label><textarea id="e1" placeholder="Acertamos en… porque… / No coincidió… porque pensamos que…"></textarea><div class="stat" id="c_e1"></div>
+<label class="l" for="e2">b) Escriban la cadena que explica cada medida: qué pasa primero, qué pasa después y cómo llega al PIB y a los precios.</label><textarea id="e2" placeholder="Medida 1: … → … → el PIB … → los precios …&#10;Medida 2: …&#10;Medida 3: …"></textarea><div class="stat" id="c_e2"></div>
+<label class="l" for="e3">c) Si el problema de esta economía fuera la inflación, ¿qué medida usarían y qué costo tendría para el PIB? Pruébenla con los controles del paso 3.</label><textarea id="e3" placeholder="Usaríamos… porque… El costo sería que el PIB…"></textarea><div class="stat" id="c_e3"></div>
 </div></section>
-<section class="act"><h2>5. Entregar</h2><div class="card"><h3 style="margin-top:0">Lista de verificación</h3><ul class="chk" id="chk0"></ul></div>
+<section class="act"><h2>5. Entregar</h2><div class="card"><h3 style="margin-top:0">Lista de verificación</h3><ul class="chk" id="chk0"></ul></div><div id="est0" aria-live="polite"></div>
 <div class="row"><button class="btn or" id="pdf0">Descargar PDF</button></div><p class="msg" id="m0"></p></section></div>
 
 <div class="card"><div class="row" style="margin-top:0"><button class="btn sec" id="gua">Guardar avance en un archivo</button><label class="btn sec" style="margin:0" for="car">Cargar avance</label><input type="file" id="car" accept=".json,application/json" style="display:none"><button class="btn sec" id="clr">Borrar todo</button></div>
@@ -130,10 +134,10 @@ function g(a,b){return (b-a)/a*100}
 function cuenta(id,min){var el=$('c_'+id);if(!el)return;var n=t(S[id]);el.textContent=n+' caracteres'+(n<min?' (mínimo '+min+')':'');el.className='stat'+(n>=min?'':' neg')}
 function lineas(labels,series,ttl){var W=560,H=250,L=48,R=14,T=26,B=34,w=W-L-R,h=H-T-B,vals=[];
  series.forEach(function(s){s.v.forEach(function(v){if(v!==null&&!isNaN(v))vals.push(v)})});if(!vals.length)return '';
- var mn=Math.min.apply(null,vals.concat([0])),mx=Math.max.apply(null,vals.concat([0]));if(mx===mn)mx=mn+1;var pad=(mx-mn)*.12;mn-=pad;mx+=pad;
+ var mn=Math.min.apply(null,vals.concat([0])),mx=Math.max.apply(null,vals.concat([0]));if(mx===mn)mx=mn+1;mn=0;mx=Math.ceil(mx/4)*4;
  function X(j){return L+(labels.length===1?w/2:w*j/(labels.length-1))}function Y(v){return T+h*(1-(v-mn)/(mx-mn))}
  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esH(ttl)+'"><text x="'+L+'" y="15" style="font-weight:600;fill:#3B2461;font-size:12px">'+esH(ttl)+'</text>';
- for(var k=0;k<=4;k++){var v=mn+(mx-mn)*k/4;s+='<line x1="'+L+'" y1="'+Y(v)+'" x2="'+(L+w)+'" y2="'+Y(v)+'" stroke="#E3DDEE" stroke-width=".6"/><text x="'+(L-5)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+fm(v)+'</text>'}
+ for(var k=0;k<=4;k++){var v=mn+(mx-mn)*k/4;s+='<line x1="'+L+'" y1="'+Y(v)+'" x2="'+(L+w)+'" y2="'+Y(v)+'" stroke="#E3DDEE" stroke-width=".6"/><text x="'+(L-5)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+fi(v)+'</text>'}
  if(mn<0&&mx>0)s+='<line x1="'+L+'" y1="'+Y(0)+'" x2="'+(L+w)+'" y2="'+Y(0)+'" stroke="#2B2B33" stroke-width="1"/>';
  labels.forEach(function(l,j){s+='<text x="'+X(j)+'" y="'+(T+h+16)+'" text-anchor="middle">'+esH(l)+'</text>'});
  series.forEach(function(se,si){var d='',pen=false;se.v.forEach(function(v,j){if(v===null||isNaN(v)){pen=false;return}d+=(pen?'L':'M')+X(j)+' '+Y(v)+' ';pen=true});
@@ -215,10 +219,10 @@ function pdfBytes(modo){var J=window.jspdf&&window.jspdf.jsPDF;if(!J)return null
   head.forEach(function(h,i){d.text(cl(h),x+1.2,y);x+=cw[i]});y+=rh;d.setFont('helvetica','normal');d.setTextColor(30,30,36);
   rows.forEach(function(r,ri){x=x0;if(ri%2){d.setFillColor(243,238,248);d.rect(x0,y-4.2,tw,rh,'F')}r.forEach(function(c,i){d.text(cl(c),x+1.2,y);x+=cw[i]});y+=rh});y+=2}
  function lin(labels,series,ttl){var px=x0,py=y+6,cw=w,ch=55,vals=[];series.forEach(function(s){s.v.forEach(function(v){if(v!==null&&!isNaN(v))vals.push(v)})});if(!vals.length)return;
-  if(y+ch+14>282){np();py=y+6}var mn=Math.min.apply(null,vals.concat([0])),mx=Math.max.apply(null,vals.concat([0]));if(mx===mn)mx=mn+1;var pd=(mx-mn)*.12;mn-=pd;mx+=pd;var L=14;
+  if(y+ch+14>282){np();py=y+6}var mn=Math.min.apply(null,vals.concat([0])),mx=Math.max.apply(null,vals.concat([0]));if(mx===mn)mx=mn+1;mn=0;mx=Math.ceil(mx/4)*4;var L=14;
   function X(j){return px+L+(cw-L)*(labels.length===1?.5:j/(labels.length-1))}function Y(v){return py+ch*(1-(v-mn)/(mx-mn))}
   d.setFont('helvetica','bold');d.setFontSize(9);d.setTextColor(P[0],P[1],P[2]);d.text(cl(ttl),px,py-2);d.setFont('helvetica','normal');d.setFontSize(7);d.setTextColor(90,88,112);d.setDrawColor(215,208,228);d.setLineWidth(.15);
-  for(var k=0;k<=4;k++){var v=mn+(mx-mn)*k/4;d.line(px+L,Y(v),px+cw,Y(v));d.text(fm(v),px+L-1.5,Y(v)+1,{align:'right'})}
+  for(var k=0;k<=4;k++){var v=mn+(mx-mn)*k/4;d.line(px+L,Y(v),px+cw,Y(v));d.text(fi(v),px+L-1.5,Y(v)+1,{align:'right'})}
   if(mn<0&&mx>0){d.setDrawColor(30,30,36);d.setLineWidth(.3);d.line(px+L,Y(0),px+cw,Y(0))}
   labels.forEach(function(l,j){d.text(cl(l),X(j),py+ch+4,{align:'center'})});
   series.forEach(function(se,si){var c=RGB[si],prev=null;d.setDrawColor(c[0],c[1],c[2]);d.setFillColor(c[0],c[1],c[2]);d.setLineWidth(.7);se.v.forEach(function(v,j){if(v===null||isNaN(v)){prev=null;return}if(prev)d.line(X(prev[0]),Y(prev[1]),X(j),Y(v));d.circle(X(j),Y(v),.8,'F');prev=[j,v]});
@@ -243,7 +247,11 @@ async function descargar(modo){var m=$('m'+modo);m.textContent='';var b=pdfBytes
 function urlOk(){return /^https?:\/\/\S+\.\S+/.test(String(S.fi_url||'').trim())}
 function fch(){if(!S.fi_fch)return '—';var p=S.fi_fch.split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:S.fi_fch}
 function cargar(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&typeof o==='object')S=Object.assign(vacio(),o)}}catch(e){}}
-function pintarChk(){[['chk0',items0],['chk1',items1]].forEach(function(x){var el=$(x[0]);if(el)el.innerHTML=x[1]().map(function(i){return '<li class="'+(i[1]?'y':'')+'">'+i[0]+'</li>'}).join('')})}
+function pintarChk(){[['chk0',items0],['chk1',items1]].forEach(function(x){var el=$(x[0]);var its=x[1](),f=its.filter(function(i){return !i[1]});if(el)el.innerHTML=its.map(function(i){return '<li class="'+(i[1]?'y':'')+'">'+i[0]+'</li>'}).join('');
+ var es=$(x[0].replace('chk','est'));if(es&&its.length){es.className=f.length?'tip':'ok';es.innerHTML=f.length?'<b>Van '+(its.length-f.length)+' de '+its.length+'.</b> Les falta: '+f.map(function(i){return i[0]}).join('; ')+'.':'<b>COMPLETO.</b> Ya pueden descargar y entregar.'}});if(typeof otro==='function')otro()}
+/* En el celular, cada fila de una tabla ancha se muestra como ficha */
+function fichas(){Array.prototype.forEach.call(document.querySelectorAll('.tw table'),function(tb){var h=tb.querySelectorAll('th');if(h.length<4||tb.dataset.f)return;tb.dataset.f=1;tb.className='fch';Array.prototype.forEach.call(tb.querySelectorAll('tr'),function(tr){Array.prototype.forEach.call(tr.querySelectorAll('td'),function(td,i){if(i)td.dataset.l=h[i].textContent})})})}
+new MutationObserver(fichas).observe(document.body,{childList:true,subtree:true});
 function tab(i){if(!$('tb1'))i=0;S.tab=i;[0,1].forEach(function(k){if(!$('tab'+k))return;$('tab'+k).className='tab'+(k===i?' act':'');if($('tb'+k))$('tb'+k).setAttribute('aria-selected',k===i?'true':'false')});guardar()}
 function todo(){TXF.forEach(function(k){var el=$(k);if(el)el.value=S[k]||''});Object.keys(MIN).forEach(function(k){cuenta(k,MIN[k])});pintarEsc();pintarPred();pintarObs();pintarChk();tab(S.tab||0)}
 function enlazar(){TXF.forEach(function(k){var el=$(k);if(!el)return;el.addEventListener(el.tagName==='SELECT'?'change':'input',function(){var prev=S.equipo;
@@ -275,9 +283,9 @@ function pintarPred(){var n=eq(),b=$('pred');if(!n){b.innerHTML='<div class="no"
 var act={m:-1,x:0},CT=[['Gasto público (millones)',-600,600,50],['Impuestos (millones)',-600,600,50],['Tasa de interés (puntos)',-2,2,0.5]];
 function vistos(){return S.vis[0]&&S.vis[1]&&S.vis[2]}
 function pintarObs(){var n=eq(),b=$('obs');if(!n||!S.lock){b.innerHTML='<div class="no">Aparece cuando bloqueen la predicción.</div>';return}
- var e=construir(n);b.innerHTML='<div class="card"><p>Pulsen cada medida para ver su efecto. Después pueden mover los controles, de uno en uno, para probar otros valores.</p><div class="row">'+[0,1,2].map(function(m){return '<button class="btn sec" id="bm'+m+'">Medida '+(m+1)+'</button>'}).join('')+'</div>'+
+ var e=construir(n);b.innerHTML='<div class="card"><p>Pulsen cada medida para ver su efecto. Después pueden mover los controles, de uno en uno, para probar otros valores.</p><div class="row">'+[0,1,2].map(function(m){return '<button class="btn sec" id="bm'+m+'">'+(S.vis[m]?'✓ ':'')+'Medida '+(m+1)+'</button>'}).join('')+'<button class="btn sec" id="bz">Volver a cero</button></div>'+
  CT.map(function(c,m){return '<label class="l" for="r'+m+'">'+c[0]+': <span id="v'+m+'">0</span></label><input type="range" id="r'+m+'" min="'+c[1]+'" max="'+c[2]+'" step="'+c[3]+'" value="0" style="width:100%">'}).join('')+'<div id="sim" aria-live="polite"></div></div><div id="cmp"></div>';
- [0,1,2].forEach(function(m){$('bm'+m).onclick=function(){S.vis[m]=1;poner(e,m,e.d[m]);guardar();pintarChk();comparar(e)};$('r'+m).addEventListener('input',function(){poner(e,m,+$('r'+m).value)})});act={m:-1,x:0};simular(e);comparar(e)}
+ [0,1,2].forEach(function(m){$('bm'+m).onclick=function(){S.vis[m]=1;$('bm'+m).textContent='✓ Medida '+(m+1);poner(e,m,e.d[m]);guardar();pintarChk();comparar(e)};$('r'+m).addEventListener('input',function(){poner(e,m,+$('r'+m).value)})});$('bz').onclick=function(){poner(e,-1,0)};act={m:-1,x:0};simular(e);comparar(e)}
 function poner(e,m,x){act={m:m,x:x};[0,1,2].forEach(function(k){$('r'+k).value=k===m?x:0});simular(e)}
 function barra(l,a,z,tx){var mx=Math.max(a,z),f=function(v,c,q,t){return '<div style="display:flex;align-items:center;gap:8px;margin:4px 0"><span style="width:58px;font-size:12px">'+q+'</span><span style="flex:1;background:#F1ECF8;border-radius:4px"><span style="display:block;height:16px;border-radius:4px;background:'+c+';width:'+Math.max(2,v/mx*100)+'%"></span></span><b style="width:92px;text-align:right">'+t+'</b></div>'};return '<div><h3>'+l+'</h3>'+f(a,'#A99BC6','Antes',tx(a))+f(z,'#EE7623','Después',tx(z))+'</div>'}
 function pasos(e,m,r){if(!r.x)return 'Sin cambios: el PIB y la inflación se quedan igual.';var s;
@@ -289,12 +297,12 @@ function simular(e){var m=act.m<0?0:act.m,r=efecto(e,m,act.m<0?0:act.x);[0,1,2].
  $('sim').innerHTML='<div class="g2">'+barra('PIB (millones)',e.P,r.P2,mil)+barra('Inflación (%)',e.inf,r.inf2,function(v){return fm(v,2)+' %'})+'</div><p style="margin-top:10px"><b>Paso a paso.</b> '+pasos(e,m,r)+'</p><p class="sub">Reglas de este ejemplo, no de Ecuador: por cada punto que sube la tasa, la inversión baja '+mil(e.X)+' millones; por cada 1 % que cambia el PIB, la inflación cambia 0,3 puntos.</p>'}
 function comparar(e){if(!vistos()){$('cmp').innerHTML='<div class="tip">Vean las tres medidas para comparar con su predicción.</div>';return}
  var Q=preguntas(e),c=correctas(e),ac=0,tx=function(q,v){var o=q.o.filter(function(x){return x[0]===v})[0];return o?o[1]:'—'};
- $('cmp').innerHTML='<div class="card"><h3 style="margin-top:0">Resultado de las tres medidas</h3><div class="tw"><table><tr><th class="l">Medida</th><th>PIB</th><th>PIB en %</th><th>Inflación</th></tr>'+e.r.map(function(r,m){return '<tr><td class="l">'+(m+1)+'. '+med(e,m)+'</td><td>'+sm(r.dp)+'</td><td>'+s1(r.pct,2)+' %</td><td>'+s1(r.di,2)+' puntos</td></tr>'}).join('')+'</table></div><h3>Su predicción frente a lo observado (fijada el '+S.ts+')</h3><div class="tw"><table><tr><th class="l">Pregunta</th><th>Su predicción</th><th>Observado</th><th>Resultado</th></tr>'+
- Q.map(function(q){var ok=S[q.k]===c[q.k];if(ok)ac++;return '<tr><td class="l">'+q.c+'</td><td>'+tx(q,S[q.k])+'</td><td>'+tx(q,c[q.k])+'</td><td class="'+(ok?'pos':'neg')+'">'+(ok?'Acertaron':'No coincide')+'</td></tr>'}).join('')+'</table></div><div class="'+(ac===9?'ok':'tip')+'">Acertaron '+ac+' de 9. Ahora lean los resultados y expliquen por qué coincidió o no.</div></div>'}
+ $('cmp').innerHTML='<div class="card"><h3 style="margin-top:0">Resultado de las tres medidas</h3><div class="tw"><table><tr><th class="l">Medida</th><th>PIB</th><th>PIB en %</th><th>Inflación</th></tr>'+e.r.map(function(r,m){return '<tr><td class="l">'+(m+1)+'. '+med(e,m)+'</td><td>'+sm(r.dp)+'</td><td>'+s1(r.pct,2)+' %</td><td>'+s1(r.di,2)+' puntos</td></tr>'}).join('')+'</table></div><h3>Su predicción frente a lo observado (fijada el '+S.ts+')</h3><div class="tw"><table><tr><th class="l">Medida</th><th>PIB</th><th>Inflación</th><th>Tipo de política</th></tr>'+
+ e.r.map(function(r,m){return '<tr><td class="l">'+(m+1)+'. '+med(e,m)+'</td>'+Q.slice(m*3,m*3+3).map(function(q){var ok=S[q.k]===c[q.k];if(ok)ac++;return '<td><span class="'+(ok?'pos':'neg')+'">'+(ok?'✓ '+tx(q,c[q.k]):'✗ Predijeron «'+tx(q,S[q.k])+'»; se observó «'+tx(q,c[q.k])+'»')+'</span></td>'}).join('')+'</tr>'}).join('')+'</table></div><div class="'+(ac===9?'ok':'tip')+'">Acertaron '+ac+' de 9. Ahora lean los resultados y expliquen por qué coincidió o no.</div></div>'}
 function items0(){return[['Integrantes y número de equipo',datosOk()],['Predicción completa, justificada y bloqueada',S.lock],['Tres medidas observadas',!!vistos()],['Lectura del PIB',t(S.lp)>=40],['Lectura de la inflación',t(S.li)>=40],['a) Predicho frente a observado',t(S.e1)>=30],['b) '+EXPL[1],t(S.e2)>=30],['c) '+EXPL[2],t(S.e3)>=30]]}
 function items1(){return []}function pdfEmp(){}
 function pdfEsc(e,n,H,T){H('Escenario (equipo '+n+'): economía ilustrativa');T('PIB: '+mil(e.P)+' millones · Inflación: '+fm(e.inf)+' % · PMC: '+fm(e.pmc,2)+' · Tasa de interés: '+fm(e.i0,0)+' %');[0,1,2].forEach(function(m){T('Medida '+(m+1)+': '+med(e,m)+'.')})}
-function pdfObs(e,T,lin,tabla){if(vistos()){tabla(['Medida','Cambio del PIB (millones)','PIB en %','Inflación (puntos)','Tipo'],e.r.map(function(r,m){return ['Medida '+(m+1),sm(r.dp),s1(r.pct,2)+' %',s1(r.di,2),r.dp>0?'Expansiva':'Contractiva']}),[30,48,30,38,32])}else T('Falta observar las tres medidas.');
+function pdfObs(e,T,lin,tabla){if(vistos()){tabla(['Medida','Cambio del PIB (millones)','PIB en %','Inflación (puntos)','Tipo'],e.r.map(function(r,m){return [(m+1)+'. '+(r.x>0?'Sube':'Baja')+[' el gasto',(r.x>0?'n':'n')+' los impuestos',' la tasa'][m],sm(r.dp),s1(r.pct,2)+' %',s1(r.di,2),r.dp>0?'Expansiva':'Contractiva']}),[42,44,26,36,30])}else T('Falta observar las tres medidas.');
  T('Lectura del PIB: '+S.lp);T('Lectura de la inflación: '+S.li)}
 
 S=vacio();cargar();enlazar();todo();
